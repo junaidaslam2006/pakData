@@ -39,3 +39,6 @@ jobs:
           name: dist
           path: dist/
       - uses: pypa/gh-action-pypi-publish@release/v1
+        with:
+          # re-publishing a release (e.g. to trigger Zenodo again) must not fail on files PyPI already has
+          skip-existing: true
