@@ -138,6 +138,11 @@ The scripts that call Open-Meteo use its free non-commercial tier. Run them one 
 - Mirrors on OpenML (so `sklearn.datasets.fetch_openml("pak-weather")` works), Hugging Face and Kaggle
 - More tabular data: PSX stocks, SBP monthly economic data, rainfall and river flows
 
+## Citing pakdata
+
+Use GitHub's **"Cite this repository"** button (from [`CITATION.cff`](CITATION.cff)), and also cite the
+original source of each dataset you use: `print(load_pak_weather().citation)`.
+
 ## Contributing
 
 To add a dataset, follow [CONTRIBUTING_DATASET.md](CONTRIBUTING_DATASET.md). The one rule: **real data from a named, openly licensed source, documented honestly.**

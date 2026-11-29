@@ -4,10 +4,11 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "pakdata"
-version = "0.1.0"
+version = "0.1.1"
 description = "Real, open, Pakistan-specific datasets for machine learning, with a scikit-learn style API."
 readme = "README.md"
 requires-python = ">=3.9"
+authors = [{ name = "Junaid Ahmad" }]
 license = "MIT"
 license-files = ["LICENSE", "DATA_LICENSES.md"]
 dependencies = ["numpy>=1.21", "pandas>=1.3"]
@@ -23,6 +24,9 @@ classifiers = [
 Homepage = "https://github.com/junaidaslam2006/pakData"
 Source = "https://github.com/junaidaslam2006/pakData"
 Issues = "https://github.com/junaidaslam2006/pakData/issues"
+Changelog = "https://github.com/junaidaslam2006/pakData/blob/main/CHANGELOG.md"
+"Hugging Face" = "https://huggingface.co/collections/junaid008/pakdata-pakistan-datasets-for-ml-6b0c7f85e1540271d1c0dfa6"
+Kaggle = "https://www.kaggle.com/junaidaslam00/datasets"
 
 [project.optional-dependencies]
 sklearn = ["scikit-learn>=1.0"]

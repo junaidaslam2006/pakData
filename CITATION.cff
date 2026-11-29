@@ -1,0 +1,24 @@
+cff-version: 1.2.0
+message: "If you use pakdata, please cite it as below, and also cite the original data source of each dataset you use (see each data card or load_<name>().citation)."
+title: "pakdata: real, open, Pakistan-specific datasets for machine learning"
+type: software
+authors:
+  - given-names: Junaid
+    family-names: Ahmad
+version: 0.1.1
+date-released: 2026-11-30
+license: MIT
+repository-code: "https://github.com/junaidaslam2006/pakData"
+url: "https://pypi.org/project/pakdata/"
+abstract: >-
+  pakdata provides real, openly licensed Pakistan-specific datasets (weather, air quality,
+  the 2023 census, economy, crops, earthquakes, the 2022 floods and cities) with a
+  scikit-learn style API, plus mirrors on Hugging Face, Kaggle and OpenML. Every value
+  comes from a named public source; each dataset ships with a reproducible build script
+  and a data card.
+keywords:
+  - Pakistan
+  - datasets
+  - machine learning
+  - open data
+  - scikit-learn

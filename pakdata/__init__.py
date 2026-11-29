@@ -14,7 +14,7 @@ import pkgutil
 
 from ._base import Bunch, list_datasets, load
 
-__version__ = "0.1.0"
+__version__ = "0.1.1"
 
 # Discover every dataset module in pakdata._datasets and re-export its loader.
 from . import _datasets as _ds_pkg
