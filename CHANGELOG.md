@@ -9,7 +9,8 @@ No data changes; the datasets are the same 2026.11 snapshot as 0.1.0.
   (with a `sklearn.datasets.fetch_openml` example and the OpenML IDs).
 - Added `CITATION.cff` so the project can be cited (GitHub "Cite this repository", Zenodo DOI).
 - Added publishing scripts for Hugging Face, Kaggle and OpenML (`scripts/publish_*.py`).
-- Tests now run automatically on GitHub for every change (Linux, Windows, macOS; Python 3.9 and 3.13).
+- Tests now run automatically on GitHub for every change (Linux, Windows, macOS; Python 3.10 and 3.13).
+- New releases are published to PyPI automatically from GitHub releases (trusted publishing).
 
 ## 0.1.0 (2026-11-29)
 
