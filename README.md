@@ -23,8 +23,28 @@ ships with a data card that gives its source, license, units, caveats and sugges
 | [PyPI](https://pypi.org/project/pakdata/) | Python | `pip install pakdata` |
 | [Hugging Face](https://huggingface.co/collections/junaid008/pakdata-pakistan-datasets-for-ml-6b0c7f85e1540271d1c0dfa6) | PyTorch / TensorFlow / pandas / DuckDB, online data viewer | `load_dataset("junaid008/pak_weather")` |
 | Kaggle | Notebooks, competitions, CSV download | coming soon |
-| OpenML | scikit-learn (`fetch_openml`), R, Julia, Java/Weka | coming soon |
+| [OpenML](https://www.openml.org/search?type=data&sort=runs&q=pak_) | scikit-learn (`fetch_openml`), R, Julia, Java/Weka | `fetch_openml("pak_census_districts", version=1)` (6 of 8, see below) |
 | This repo | Any language | CSV.gz files in [`pakdata/data/`](pakdata/data/) |
+
+### Straight from scikit-learn (no pakdata install)
+
+```python
+from sklearn.datasets import fetch_openml
+
+census = fetch_openml(data_id=48264, as_frame=True)   # same as name="pak_census_districts", version=1
+X, y = census.data, census.target
+```
+
+| Dataset | OpenML ID |
+|---|---|
+| pak_census_districts | [48264](https://www.openml.org/d/48264) |
+| pak_economy | [48265](https://www.openml.org/d/48265) |
+| pak_cities | [48266](https://www.openml.org/d/48266) |
+| pak_crops | [48267](https://www.openml.org/d/48267) |
+| pak_floods_2022 | [48268](https://www.openml.org/d/48268) |
+| pak_earthquakes | [48270](https://www.openml.org/d/48270) (compact copy: no `event_id`/`time`/`place` text columns) |
+
+`pak_weather` and `pak_air_quality` exceed OpenML's upload size limit, so use pakdata, Hugging Face or Kaggle for those.
 
 ## Install
 
