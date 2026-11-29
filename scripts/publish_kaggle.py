@@ -53,10 +53,12 @@ def kaggle_license(lic: str) -> str:
 
 
 def kaggle_username() -> str:
-    path = Path.home() / ".kaggle" / "kaggle.json"
-    if not path.exists():
-        sys.exit("No ~/.kaggle/kaggle.json found. Create a token at kaggle.com/settings -> API.")
-    return json.loads(path.read_text())["username"]  # only the username is read here
+    """Username of whoever is logged in (access_token, kaggle.json or `kaggle auth login`)."""
+    from kaggle.api.kaggle_api_extended import KaggleApi
+
+    api = KaggleApi()
+    api.authenticate()  # exits with help text if no credentials are set up
+    return api.config_values["username"]
 
 
 def stage(name: str, user: str, out: Path) -> Path:
@@ -100,9 +102,10 @@ def main():
         if not args.publish:
             print(f"[dry run] {name} -> kaggle.com/datasets/{user}/{slug}  staged {d}")
             continue
-        cmd = ["kaggle", "datasets", "version", "-p", str(d), "-m", "pakdata update"] if args.update else \
-              ["kaggle", "datasets", "create", "-p", str(d), "--public"]
-        r = subprocess.run(cmd, capture_output=True, text=True)
+        kaggle = [sys.executable, "-m", "kaggle"]
+        cmd = kaggle + ["datasets", "version", "-p", str(d), "-m", "pakdata update"] if args.update else \
+            kaggle + ["datasets", "create", "-p", str(d), "--public"]
+        r = subprocess.run(cmd, capture_output=True, text=True, encoding="utf-8", errors="replace")
         print(f"{name}: {(r.stdout or r.stderr).strip().splitlines()[-1] if (r.stdout or r.stderr) else r.returncode}")
 
 

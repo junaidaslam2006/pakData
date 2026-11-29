@@ -22,7 +22,7 @@ ships with a data card that gives its source, license, units, caveats and sugges
 |---|---|---|
 | [PyPI](https://pypi.org/project/pakdata/) | Python | `pip install pakdata` |
 | [Hugging Face](https://huggingface.co/collections/junaid008/pakdata-pakistan-datasets-for-ml-6b0c7f85e1540271d1c0dfa6) | PyTorch / TensorFlow / pandas / DuckDB, online data viewer | `load_dataset("junaid008/pak_weather")` |
-| Kaggle | Notebooks, competitions, CSV download | coming soon |
+| [Kaggle](https://www.kaggle.com/junaidaslam00/datasets) | Notebooks, competitions, CSV download | e.g. [Pakistan Census 2023](https://www.kaggle.com/datasets/junaidaslam00/pakistan-census-2023-districts) |
 | [OpenML](https://www.openml.org/search?type=data&sort=runs&q=pak_) | scikit-learn (`fetch_openml`), R, Julia, Java/Weka | `fetch_openml("pak_census_districts", version=1)` (6 of 8, see below) |
 | This repo | Any language | CSV.gz files in [`pakdata/data/`](pakdata/data/) |
 
@@ -45,6 +45,19 @@ X, y = census.data, census.target
 | pak_earthquakes | [48270](https://www.openml.org/d/48270) (compact copy: no `event_id`/`time`/`place` text columns) |
 
 `pak_weather` and `pak_air_quality` exceed OpenML's upload size limit, so use pakdata, Hugging Face or Kaggle for those.
+
+### All links per dataset
+
+| Dataset | Hugging Face | Kaggle | OpenML |
+|---|---|---|---|
+| pak_weather | [link](https://huggingface.co/datasets/junaid008/pak_weather) | [link](https://www.kaggle.com/datasets/junaidaslam00/pakistan-weather-daily) | too large |
+| pak_air_quality | [link](https://huggingface.co/datasets/junaid008/pak_air_quality) | [link](https://www.kaggle.com/datasets/junaidaslam00/pakistan-air-quality-pm25) | too large |
+| pak_census_districts | [link](https://huggingface.co/datasets/junaid008/pak_census_districts) | [link](https://www.kaggle.com/datasets/junaidaslam00/pakistan-census-2023-districts) | [48264](https://www.openml.org/d/48264) |
+| pak_economy | [link](https://huggingface.co/datasets/junaid008/pak_economy) | [link](https://www.kaggle.com/datasets/junaidaslam00/pakistan-economy-1960-2025) | [48265](https://www.openml.org/d/48265) |
+| pak_crops | [link](https://huggingface.co/datasets/junaid008/pak_crops) | [link](https://www.kaggle.com/datasets/junaidaslam00/pakistan-crop-production) | [48267](https://www.openml.org/d/48267) |
+| pak_earthquakes | [link](https://huggingface.co/datasets/junaid008/pak_earthquakes) | [link](https://www.kaggle.com/datasets/junaidaslam00/pakistan-earthquakes-1973-2025) | [48270](https://www.openml.org/d/48270) |
+| pak_floods_2022 | [link](https://huggingface.co/datasets/junaid008/pak_floods_2022) | [link](https://www.kaggle.com/datasets/junaidaslam00/pakistan-floods-2022-districts) | [48268](https://www.openml.org/d/48268) |
+| pak_cities | [link](https://huggingface.co/datasets/junaid008/pak_cities) | [link](https://www.kaggle.com/datasets/junaidaslam00/pakistan-cities-towns) | [48266](https://www.openml.org/d/48266) |
 
 ## Install
 
