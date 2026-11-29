@@ -8,3 +8,5 @@ dist/
 venv/
 .env
 .ipynb_checkpoints/
+hf_staging/
+kaggle_staging/

@@ -16,10 +16,20 @@ X, y = load_pak_weather(return_X_y=True)   # exactly like sklearn.datasets.load_
 Every value comes from a named public source, nothing is synthetic or AI-generated, and every dataset
 ships with a data card that gives its source, license, units, caveats and suggested tasks.
 
+## Get the data anywhere
+
+| Where | For | How |
+|---|---|---|
+| [PyPI](https://pypi.org/project/pakdata/) | Python | `pip install pakdata` |
+| [Hugging Face](https://huggingface.co/collections/junaid008/pakdata-pakistan-datasets-for-ml-6b0c7f85e1540271d1c0dfa6) | PyTorch / TensorFlow / pandas / DuckDB, online data viewer | `load_dataset("junaid008/pak_weather")` |
+| Kaggle | Notebooks, competitions, CSV download | coming soon |
+| OpenML | scikit-learn (`fetch_openml`), R, Julia, Java/Weka | coming soon |
+| This repo | Any language | CSV.gz files in [`pakdata/data/`](pakdata/data/) |
+
 ## Install
 
 ```bash
-pip install pakdata            # once published to PyPI
+pip install pakdata            # Python package
 pip install pakdata[sklearn]   # also installs scikit-learn
 ```
 
