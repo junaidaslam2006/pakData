@@ -1,5 +1,10 @@
 # pakdata 🇵🇰
 
+[![PyPI](https://img.shields.io/pypi/v/pakdata)](https://pypi.org/project/pakdata/)
+[![tests](https://github.com/junaidaslam2006/pakData/actions/workflows/tests.yml/badge.svg)](https://github.com/junaidaslam2006/pakData/actions/workflows/tests.yml)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24662545.svg)](https://doi.org/10.5281/zenodo.24662545)
+[![Hugging Face](https://img.shields.io/badge/%F0%9F%A4%97-Hugging%20Face-yellow)](https://huggingface.co/collections/junaid008/pakdata-pakistan-datasets-for-ml-6b0c7f85e1540271d1c0dfa6)
+
 **Real, open, Pakistan-specific datasets for machine learning, loaded the same way as `sklearn.datasets`.**
 
 Nearly every ML tutorial trains on Boston houses, California districts or Pima diabetes patients.
@@ -139,6 +144,9 @@ The scripts that call Open-Meteo use its free non-commercial tier. Run them one 
 - More tabular data: PSX stocks, SBP monthly economic data, rainfall and river flows
 
 ## Citing pakdata
+
+DOI (always the latest version): [10.5281/zenodo.24662545](https://doi.org/10.5281/zenodo.24662545).
+Version 0.1.1 specifically: [10.5281/zenodo.24662546](https://doi.org/10.5281/zenodo.24662546).
 
 Use GitHub's **"Cite this repository"** button (from [`CITATION.cff`](CITATION.cff)), and also cite the
 original source of each dataset you use: `print(load_pak_weather().citation)`.
