@@ -1,5 +1,15 @@
 # Releasing pakdata
 
+## The quick way (since 0.1.1): one GitHub release does everything
+
+1. Bump `version` in `pyproject.toml` and `__version__` in `pakdata/__init__.py`, update `CHANGELOG.md`, commit and push.
+2. On GitHub: **Releases → Draft a new release**, tag `v<version>` (e.g. `v0.1.2`), then **Publish release**.
+3. That release automatically:
+   - uploads the package to PyPI (workflow `.github/workflows/publish.yml`, trusted publishing, no token), and
+   - archives the version on Zenodo with a new DOI.
+
+The manual steps below are kept for reference.
+
 Everything below is already built and checked. You only do the parts that need **your** accounts.
 Never paste passwords or tokens into chat, code or files. Type them only into the website or terminal prompt that asks.
 
