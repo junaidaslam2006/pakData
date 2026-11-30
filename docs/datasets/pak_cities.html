@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pakistan populated places (GeoNames): location, province, elevation, population | pakdata</title><meta name="description" content="Pakistan populated places (GeoNames): location, province, elevation, population. 575 rows. Free download, CC BY 4.0.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&family=IBM+Plex+Sans:wght@400;600&family=IBM+Plex+Mono&display=swap"><style>
+:root{--bg:#f6f7f4;--surface:#fff;--sunk:#eef0ea;--fg:#18201b;--muted:#5b665e;--line:#dde1d8;--accent:#0b6b3a;--accent-soft:#e2efe6}
+@media (prefers-color-scheme:dark){:root{--bg:#0f1411;--surface:#161d18;--sunk:#1c2520;--fg:#e6ece7;--muted:#9aa79e;--line:#2a352e;--accent:#4cc98a;--accent-soft:#19352a;color-scheme:dark}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 "IBM Plex Sans","Segoe UI",system-ui,sans-serif}
+.wrap{max-width:980px;margin:0 auto;padding:28px max(16px,env(safe-area-inset-left)) 56px}
+h1,h2{font-family:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;letter-spacing:-.01em;line-height:1.2;text-wrap:balance}
+h1{font-size:2.2rem;margin:.2em 0}h1 span{color:var(--accent)}
+a{color:var(--accent)}code,pre{font-family:"IBM Plex Mono",Consolas,monospace;font-size:.86rem}
+pre{background:var(--sunk);border:1px solid var(--line);border-radius:8px;padding:12px;overflow-x:auto}
+.lead{color:var(--muted);max-width:62ch}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:14px;margin-top:18px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px;display:flex;flex-direction:column;gap:6px}
+.card h3{margin:0;font-size:1rem}.meta{color:var(--muted);font-size:.85rem}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}.chip{font-size:.8rem;padding:2px 10px;border-radius:999px;background:var(--accent-soft)}
+table{border-collapse:collapse;font-size:.9rem}td,th{border-bottom:1px solid var(--line);padding:6px 10px;text-align:left;vertical-align:top}
+.descr{white-space:pre-wrap;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px;font-size:.82rem;overflow-x:auto}
+</style><script type="application/ld+json">{
+  "@context": "https://schema.org/",
+  "@type": "Dataset",
+  "name": "Pakistan populated places (GeoNames): location, province, elevation, population",
+  "description": ".. _pak_cities_dataset:\n\nPakistan populated places (GeoNames)\n------------------------------------\n\n**Data Set Characteristics:**\n\n:Number of Instances: 575 populated places (one row per GeoNames feature)\n:Number of Attributes: 6 features (``latitude``, ``longitude``, ``feature_code``, ``province``, ``elevation_m``, ``elevation_source``) + target; 14 columns in ``frame``\n:Default target: ``log_population`` (log10 of persons)\n:Time coverage: static gazetteer snapshot; records last modified between 2011-02-08 and 2026-11-27; population figures are of mixed, mostly undated vintage\n:Geographic coverage: Pakistan (all 4 provinces, Islamabad Capital Territory, Gilgit-Baltistan, Azad Kashmir); latitude 24.1-36.5 N, longitude 61.6-76.2 E\n:Source: GeoNames geographical database, daily export https://download.geonames.org/export/dump/PK.zip and https://download.geonames.org/export/dump/admin1CodesASCII.txt (https://www.geonames.org)\n:License: Creative Commons Attribution 4.0 (CC BY 4.0), https://creativecommons.org/licenses/by/4.0/ , as stated in https://download.geonames.org/export/dump/readme.txt and https://www.geonames.org/about.html\n:Snapshot: 2026.11 (retrieved 2026-11-29)\n\n**Columns:**\n\n- ``geonameid`` (int): GeoNames feature id (identifier; excluded from features)\n- ``name`` (str): place name as in GeoNames, UTF-8 (excluded from features)\n- ``ascii_name`` (str): plain-ASCII name (excluded from features)\n- ``latitude`` (degrees, WGS84): latitude of the place point\n- ``longitude`` (degrees, WGS84): longitude of the place point\n- ``feature_code`` (category): GeoNames populated-place code. Counts in this file:\n  PPL populated place 456, PPLA2 seat of 2nd-order admin division (district) 91,\n  PPLA seat of 1st-order division (provincial capital) 6, PPLX section of populated place 6,\n  PPLL locality 4, PPLF farm village 3, PPLA3 2, PPLW destroyed place 2,\n  PPLQ abandoned place 2, PPLC capital (Islamabad) 1, PPLA4 1, PPLS populated places 1\n- ``province`` (category): province / territory mapped from the GeoNames admin1 code\n  (PK.02 Balochistan, PK.03 Khyber Pakhtunkhwa, PK.04 Punjab, PK.05 Sindh,\n  PK.06 Azad Kashmir, PK.07 Gilgit-Baltistan, PK.08 Islamabad, renamed here to\n  \"Islamabad Capital Territory\"). Counts: Punjab 285, Sindh 134, Khyber Pakhtunkhwa 77,\n  Balochistan 49, Azad Kashmir 20, Gilgit-Baltistan 7, Islamabad Capital Territory 3\n- ``population`` (persons): population as recorded in GeoNames (raw; excluded from\n  features because it determines the target)\n- ``log_population`` (log10 persons): ``log10(population)``, the default target (also\n  listed in ``exclude_from_features``, so it is never a feature when another\n  population column is chosen as target)\n- ``elevation_m`` (m): GeoNames ``elevation`` field when filled (32 rows), otherwise the\n  GeoNames ``dem`` field (543 rows; SRTM3 ~90 m or GTOPO30 ~900 m average terrain height\n  around the point)\n- ``elevation_source`` (category): ``elevation`` or ``dem``, which GeoNames field ``elevation_m`` came from\n- ``timezone`` (str): IANA timezone; ``Asia/Karachi`` for every row (excluded from features as constant)\n- ``modification_date`` (date): date the GeoNames record was last modified (excluded from features)\n- ``pop_shared_with_namesake`` (bool): True when another row with the same ``ascii_name``\n  has exactly the same ``population`` (8 rows, 4 pairs; see caveats). Computed by pakdata\n  from the source values; it is derived from ``population`` and is excluded from features\n\n**How it was built:** ``scripts/build_pak_cities.py`` downloads PK.zip (all ~230,000\nGeoNames features for Pakistan) and admin1CodesASCII.txt, keeps rows with feature class\n``P`` (populated places) and population > 0, maps the admin1 code to the province name,\ncomputes ``log_population = log10(population)``, builds ``elevation_m`` from ``elevation``\nfalling back to ``dem`` (DEM value -9999 would be treated as missing; none occurred),\nflags ``pop_shared_with_namesake``, rounds coordinates to 5 decimals and sorts rows by\n``geonameid``. No values were imputed;\nin this snapshot no column has missing values.\n\n**Caveats and known biases:**\n\n- GeoNames populations are NOT the 2023 Pakistan census (nor any single census). They come\n  from many contributors and sources of uneven vintage and accuracy; some are city-proper,\n  some metropolitan, some rounded estimates (e.g. Malir Cantonment 300000), and a few very\n  small values (4-14 persons) are user-added entries such as havelis or farmsteads.\n  Use them for ML practice, not for demographic statements.\n- Strong selection bias: only 575 of about 150,000 populated places (feature class P;\n  150,406 of the 229,987 features in this PK.txt snapshot) have a population filled in. Larger towns and district seats\n  are heavily over-represented, so the data is not a random sample of settlements.",
+  "url": "https://junaidaslam2006.github.io/pakData/datasets/pak_cities.html",
+  "sameAs": [
+    "https://huggingface.co/datasets/junaid008/pak_cities",
+    "https://www.kaggle.com/datasets/junaidaslam00/pakistan-cities-towns",
+    "https://www.openml.org/search?type=data&id=48266"
+  ],
+  "keywords": [
+    "Pakistan",
+    "machine learning",
+    "open data",
+    "geography",
+    "cities",
+    "population",
+    "geonames"
+  ],
+  "license": "https://creativecommons.org/licenses/by/4.0/",
+  "isAccessibleForFree": true,
+  "creator": {
+    "@type": "Organization",
+    "name": "GeoNames"
+  },
+  "citation": "GeoNames geographical database (https://www.geonames.org), Pakistan export PK.zip and admin1CodesASCII.txt, retrieved 2026-11-29. Licensed under the Creative Commons Attribution 4.0 License (https://creativecommons.org/licenses/by/4.0/). Data provided \"as is\" without warranty or any representation of accuracy, timeliness or completeness. Modified by pakdata: filtered to populated places with population > 0, province names mapped from admin1 codes, log10 population and merged elevation column added.",
+  "version": "2026.11",
+  "spatialCoverage": {
+    "@type": "Place",
+    "name": "Pakistan"
+  },
+  "includedInDataCatalog": {
+    "@type": "DataCatalog",
+    "name": "pakdata",
+    "url": "https://junaidaslam2006.github.io/pakData"
+  },
+  "isPartOf": {
+    "@type": "SoftwareSourceCode",
+    "name": "pakdata",
+    "codeRepository": "https://github.com/junaidaslam2006/pakData",
+    "identifier": "https://doi.org/10.5281/zenodo.24662545"
+  },
+  "distribution": [
+    {
+      "@type": "DataDownload",
+      "encodingFormat": "text/csv",
+      "contentUrl": "https://huggingface.co/datasets/junaid008/pak_cities/resolve/main/csv/pak_cities.csv"
+    },
+    {
+      "@type": "DataDownload",
+      "encodingFormat": "application/vnd.apache.parquet",
+      "contentUrl": "https://huggingface.co/datasets/junaid008/pak_cities/resolve/main/data/train.parquet"
+    },
+    {
+      "@type": "DataDownload",
+      "encodingFormat": "application/gzip",
+      "contentUrl": "https://raw.githubusercontent.com/junaidaslam2006/pakData/main/pakdata/data/pak_cities.csv.gz"
+    }
+  ]
+}</script></head>
+<body><div class="wrap">
+<p><a href="../index.html">← pakdata</a></p>
+<h1>Pakistan populated places (GeoNames): location, province, elevation, population</h1>
+<div class="chips"><span class="chip">575 rows</span><span class="chip">target: log_population</span>
+<span class="chip">CC BY 4.0</span><span class="chip">snapshot 2026.11</span></div>
+<p class="lead">Source: GeoNames (geonames.org daily export PK.zip + admin1CodesASCII.txt)</p>
+<p>Get it: <a href="https://github.com/junaidaslam2006/pakData#datasets-v010-snapshot-202611">pakdata (Python)</a> · <a href="https://huggingface.co/datasets/junaid008/pak_cities">Hugging Face</a> · <a href="https://www.kaggle.com/datasets/junaidaslam00/pakistan-cities-towns">Kaggle</a> · <a href="https://www.openml.org/search?type=data&id=48266">OpenML</a> · <a href="https://huggingface.co/datasets/junaid008/pak_cities/resolve/main/csv/pak_cities.csv">CSV</a></p>
+<h2>Load it</h2>
+<pre>pip install pakdata
+
+from pakdata import load_pak_cities
+X, y = load_pak_cities(return_X_y=True)</pre>
+<p>More ways (pandas, Polars, DuckDB, PyTorch, R, Excel, JavaScript): <a href="https://github.com/junaidaslam2006/pakData/blob/main/docs/USING.md">usage guide</a>.</p>
+<h2>Data card</h2>
+<div class="descr">.. _pak_cities_dataset:
+
+Pakistan populated places (GeoNames)
+------------------------------------
+
+**Data Set Characteristics:**
+
+:Number of Instances: 575 populated places (one row per GeoNames feature)
+:Number of Attributes: 6 features (``latitude``, ``longitude``, ``feature_code``, ``province``, ``elevation_m``, ``elevation_source``) + target; 14 columns in ``frame``
+:Default target: ``log_population`` (log10 of persons)
+:Time coverage: static gazetteer snapshot; records last modified between 2011-02-08 and 2026-11-27; population figures are of mixed, mostly undated vintage
+:Geographic coverage: Pakistan (all 4 provinces, Islamabad Capital Territory, Gilgit-Baltistan, Azad Kashmir); latitude 24.1-36.5 N, longitude 61.6-76.2 E
+:Source: GeoNames geographical database, daily export https://download.geonames.org/export/dump/PK.zip and https://download.geonames.org/export/dump/admin1CodesASCII.txt (https://www.geonames.org)
+:License: Creative Commons Attribution 4.0 (CC BY 4.0), https://creativecommons.org/licenses/by/4.0/ , as stated in https://download.geonames.org/export/dump/readme.txt and https://www.geonames.org/about.html
+:Snapshot: 2026.11 (retrieved 2026-11-29)
+
+**Columns:**
+
+- ``geonameid`` (int): GeoNames feature id (identifier; excluded from features)
+- ``name`` (str): place name as in GeoNames, UTF-8 (excluded from features)
+- ``ascii_name`` (str): plain-ASCII name (excluded from features)
+- ``latitude`` (degrees, WGS84): latitude of the place point
+- ``longitude`` (degrees, WGS84): longitude of the place point
+- ``feature_code`` (category): GeoNames populated-place code. Counts in this file:
+  PPL populated place 456, PPLA2 seat of 2nd-order admin division (district) 91,
+  PPLA seat of 1st-order division (provincial capital) 6, PPLX section of populated place 6,
+  PPLL locality 4, PPLF farm village 3, PPLA3 2, PPLW destroyed place 2,
+  PPLQ abandoned place 2, PPLC capital (Islamabad) 1, PPLA4 1, PPLS populated places 1
+- ``province`` (category): province / territory mapped from the GeoNames admin1 code
+  (PK.02 Balochistan, PK.03 Khyber Pakhtunkhwa, PK.04 Punjab, PK.05 Sindh,
+  PK.06 Azad Kashmir, PK.07 Gilgit-Baltistan, PK.08 Islamabad, renamed here to
+  &quot;Islamabad Capital Territory&quot;). Counts: Punjab 285, Sindh 134, Khyber Pakhtunkhwa 77,
+  Balochistan 49, Azad Kashmir 20, Gilgit-Baltistan 7, Islamabad Capital Territory 3
+- ``population`` (persons): population as recorded in GeoNames (raw; excluded from
+  features because it determines the target)
+- ``log_population`` (log10 persons): ``log10(population)``, the default target (also
+  listed in ``exclude_from_features``, so it is never a feature when another
+  population column is chosen as target)
+- ``elevation_m`` (m): GeoNames ``elevation`` field when filled (32 rows), otherwise the
+  GeoNames ``dem`` field (543 rows; SRTM3 ~90 m or GTOPO30 ~900 m average terrain height
+  around the point)
+- ``elevation_source`` (category): ``elevation`` or ``dem``, which GeoNames field ``elevation_m`` came from
+- ``timezone`` (str): IANA timezone; ``Asia/Karachi`` for every row (excluded from features as constant)
+- ``modification_date`` (date): date the GeoNames record was last modified (excluded from features)
+- ``pop_shared_with_namesake`` (bool): True when another row with the same ``ascii_name``
+  has exactly the same ``population`` (8 rows, 4 pairs; see caveats). Computed by pakdata
+  from the source values; it is derived from ``population`` and is excluded from features
+
+**How it was built:** ``scripts/build_pak_cities.py`` downloads PK.zip (all ~230,000
+GeoNames features for Pakistan) and admin1CodesASCII.txt, keeps rows with feature class
+``P`` (populated places) and population &gt; 0, maps the admin1 code to the province name,
+computes ``log_population = log10(population)``, builds ``elevation_m`` from ``elevation``
+falling back to ``dem`` (DEM value -9999 would be treated as missing; none occurred),
+flags ``pop_shared_with_namesake``, rounds coordinates to 5 decimals and sorts rows by
+``geonameid``. No values were imputed;
+in this snapshot no column has missing values.
+
+**Caveats and known biases:**
+
+- GeoNames populations are NOT the 2023 Pakistan census (nor any single census). They come
+  from many contributors and sources of uneven vintage and accuracy; some are city-proper,
+  some metropolitan, some rounded estimates (e.g. Malir Cantonment 300000), and a few very
+  small values (4-14 persons) are user-added entries such as havelis or farmsteads.
+  Use them for ML practice, not for demographic statements.
+- Strong selection bias: only 575 of about 150,000 populated places (feature class P;
+  150,406 of the 229,987 features in this PK.txt snapshot) have a population filled in. Larger towns and district seats
+  are heavily over-represented, so the data is not a random sample of settlements.
+- Some population figures appear to be copied between different, same-named places in
+  GeoNames, so a few rows are wrong at the source (pakdata keeps the source values
+  unchanged). Pairs in this snapshot: Sahiwal 1166548 (PPLA2, district city, 30.67 N)
+  and Sahiwal 1166547 (small town in Sargodha district, 31.97 N) both carry 538344;
+  Bahawalnagar 1183883 (PPLA2) and 1332083 (PPL, 30.55 N) both carry 241873;
+  Talagang 1164069 and 1335232 (33.07 N 71.93 E) both carry 79431; Noorabad 1453226
+  (Khyber Pakhtunkhwa) and 11027195 (Sindh) both carry 1100. These rows are marked by
+  ``pop_shared_with_namesake``; consider dropping them, or at least the smaller
+  non-seat member of each pair, e.g.
+  ``df = df[~df.pop_shared_with_namesake]``. Some other figures describe a tehsil or
+  metropolitan area rather than the town itself (e.g. Chunian 634236).
+- Coverage is very uneven by region (Punjab 285 rows vs Gilgit-Baltistan 7, ICT 3).
+- ``elevation_source == &quot;elevation&quot;`` rows are mostly recently hand-added small places, so
+  that column partly encodes &quot;who entered the record&quot; rather than geography.
+- Includes a few sections of cities (PPLX, e.g. Wah Cantt, Malir Cantonment) and destroyed
+  or abandoned places (PPLW, PPLQ) whose population figures may be historical. Places can
+  overlap (a PPLX section inside a city is counted separately from that city).
+- Coordinates are single points (often the town centre); DEM elevation is an area average.
+- GeoNames is a crowd-edited wiki; rerunning the build script later may give different rows.
+
+**Suggested tasks:**
+
+1. Regression: predict ``log_population`` from location, elevation, province and
+   ``feature_code``; compare LinearRegression with a RandomForest (5-fold CV R^2 is about
+   0.26 and 0.31 respectively in this snapshot, so the task is hard and not leaked).
+2. Classification: ``load_pak_cities(target=&quot;province&quot;)`` and predict the province from
+   coordinates (plus elevation); a RandomForest reaches roughly 0.94 accuracy vs a 0.50
+   majority baseline. Visualise the decision boundaries on a lat/long plot.
+3. Clustering: run k-means or DBSCAN on ``latitude``/``longitude`` (optionally weighted by
+   population) and compare clusters with provinces.
+4. Exploration: plot rank vs population on log-log axes to check Zipf&#x27;s law for Pakistani
+   cities, and discuss how the selection bias above affects the result.
+
+**Citation / attribution:** GeoNames geographical database (https://www.geonames.org),
+Pakistan export PK.zip and admin1CodesASCII.txt, retrieved 2026-11-29. Licensed under the
+Creative Commons Attribution 4.0 License (https://creativecommons.org/licenses/by/4.0/).
+Data provided &quot;as is&quot; without warranty or any representation of accuracy, timeliness or
+completeness. Modified by pakdata: filtered to populated places with population &gt; 0,
+province names mapped from admin1 codes, log10 population and merged elevation column added.</div>
+<h2>Cite</h2>
+<p>GeoNames geographical database (https://www.geonames.org), Pakistan export PK.zip and admin1CodesASCII.txt, retrieved 2026-11-29. Licensed under the Creative Commons Attribution 4.0 License (https://creativecommons.org/licenses/by/4.0/). Data provided &quot;as is&quot; without warranty or any representation of accuracy, timeliness or completeness. Modified by pakdata: filtered to populated places with population &gt; 0, province names mapped from admin1 codes, log10 population and merged elevation column added.<br>Packaged by pakdata, DOI <a href="https://doi.org/10.5281/zenodo.24662545">10.5281/zenodo.24662545</a>.</p>
+</div></body></html>

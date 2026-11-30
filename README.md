@@ -21,6 +21,8 @@ X, y = load_pak_weather(return_X_y=True)   # exactly like sklearn.datasets.load_
 Every value comes from a named public source, nothing is synthetic or AI-generated, and every dataset
 ships with a data card that gives its source, license, units, caveats and suggested tasks.
 
+**Website:** https://junaidaslam2006.github.io/pakData/ · **Use it from any language or tool:** [docs/USING.md](docs/USING.md)
+
 ## Get the data anywhere
 
 | Where | For | How |

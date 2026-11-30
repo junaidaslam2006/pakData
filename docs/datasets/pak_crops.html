@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pakistan crop statistics: area, production and yield of 79 crops, 1961-2024 (FAOSTAT) | pakdata</title><meta name="description" content="Pakistan crop statistics: area, production and yield of 79 crops, 1961-2024 (FAOSTAT). 4,202 rows. Free download, CC BY 4.0 (FAO Statistical Database Terms of Use).">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&family=IBM+Plex+Sans:wght@400;600&family=IBM+Plex+Mono&display=swap"><style>
+:root{--bg:#f6f7f4;--surface:#fff;--sunk:#eef0ea;--fg:#18201b;--muted:#5b665e;--line:#dde1d8;--accent:#0b6b3a;--accent-soft:#e2efe6}
+@media (prefers-color-scheme:dark){:root{--bg:#0f1411;--surface:#161d18;--sunk:#1c2520;--fg:#e6ece7;--muted:#9aa79e;--line:#2a352e;--accent:#4cc98a;--accent-soft:#19352a;color-scheme:dark}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 "IBM Plex Sans","Segoe UI",system-ui,sans-serif}
+.wrap{max-width:980px;margin:0 auto;padding:28px max(16px,env(safe-area-inset-left)) 56px}
+h1,h2{font-family:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;letter-spacing:-.01em;line-height:1.2;text-wrap:balance}
+h1{font-size:2.2rem;margin:.2em 0}h1 span{color:var(--accent)}
+a{color:var(--accent)}code,pre{font-family:"IBM Plex Mono",Consolas,monospace;font-size:.86rem}
+pre{background:var(--sunk);border:1px solid var(--line);border-radius:8px;padding:12px;overflow-x:auto}
+.lead{color:var(--muted);max-width:62ch}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:14px;margin-top:18px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px;display:flex;flex-direction:column;gap:6px}
+.card h3{margin:0;font-size:1rem}.meta{color:var(--muted);font-size:.85rem}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}.chip{font-size:.8rem;padding:2px 10px;border-radius:999px;background:var(--accent-soft)}
+table{border-collapse:collapse;font-size:.9rem}td,th{border-bottom:1px solid var(--line);padding:6px 10px;text-align:left;vertical-align:top}
+.descr{white-space:pre-wrap;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px;font-size:.82rem;overflow-x:auto}
+</style><script type="application/ld+json">{
+  "@context": "https://schema.org/",
+  "@type": "Dataset",
+  "name": "Pakistan crop statistics: area, production and yield of 79 crops, 1961-2024 (FAOSTAT)",
+  "description": ".. _pak_crops_dataset:\n\nPakistan crop statistics (FAOSTAT), 1961-2024\n---------------------------------------------\n\nHarvested area, production and yield of every primary crop FAO reports for\nPakistan, one row per (crop, year), with FAO's data-quality flag on every value.\n\n**Data Set Characteristics:**\n\n:Number of Instances: 4202 (79 crops x up to 64 years)\n:Number of Attributes: 5 features (``crop``, ``crop_group``, ``year``, ``area_harvested_ha``, ``area_harvested_flag``) + target; 4 more columns kept in ``frame`` only\n:Default target: ``yield_kg_per_ha`` (kg per hectare)\n:Time coverage: 1961-2024 (annual; coverage varies by crop, see Caveats)\n:Geographic coverage: Pakistan, national totals (FAO area code 165); no provincial breakdown\n:Source: Food and Agriculture Organization of the United Nations (FAO), FAOSTAT domain QCL \"Production: Crops and livestock products\", last updated 2025-12-31. https://www.fao.org/faostat/en/#data/QCL ; bulk file https://bulks-faostat.fao.org/production/Production_Crops_Livestock_E_Asia.zip\n:License: CC BY 4.0, complemented by the FAO Statistical Database Terms of Use, https://www.fao.org/contact-us/terms/db-terms-of-use/en/ (redistribution permitted with attribution; no implied FAO endorsement; no commercial promotion)\n:Snapshot: 2026.11 (retrieved 2026-11-29)\n\n**Columns:**\n\n- ``crop`` (category): FAO item name exactly as published, e.g. ``Wheat``, ``Rice`` (= rice paddy), ``Seed cotton, unginned``, ``Sugar cane``, ``Maize (corn)``, ``Chick peas, dry``, ``Mangoes, guavas and mangosteens``, ``Tangerines, mandarins, clementines`` (FAO's item for kinnow), ``Oranges``, ``Dates``, ``Potatoes``, ``Onions and shallots, dry (excluding dehydrated)``.\n- ``crop_group`` (category): pakdata grouping of the FAO item, following FAOSTAT's commodity aggregates: ``cereal`` (6 crops), ``pulse`` (6), ``fibre`` (3), ``sugar`` (2), ``oilseed`` (12, includes coconuts and olives, as in FAO \"Oilcrops\"), ``root_tuber`` (3), ``vegetable`` (17, includes melons and watermelons), ``fruit`` (22), ``tree_nut`` (4), ``spice`` (3), ``stimulant`` (1, tobacco). This is the only column not taken from FAO.\n- ``fao_item_code`` (int): FAOSTAT item code (identifier; excluded from features).\n- ``year`` (int): calendar year of the FAO record.\n- ``area_harvested_ha`` (hectares): area harvested.\n- ``area_harvested_flag`` (category): FAO flag for the area value.\n- ``production_tonnes`` (tonnes): production quantity. **Excluded from features**: FAO's yield is production / area, so production and area together give the target exactly.\n- ``production_flag`` (category): FAO flag for production (excluded from features).\n- ``yield_kg_per_ha`` (kg/ha): yield as published by FAO (target).\n- ``yield_flag`` (category): FAO flag for yield (excluded from features, it describes the target).\n\nFAO flag codes: ``A`` = official figure; ``E`` = estimated value (FAO estimate);\n``I`` = value imputed by a receiving agency; ``X`` = figure from an external\norganization (in this file every ``X`` yield/production value from the early\ndecades is also annotated by FAO as an \"unofficial figure\"; that note is not\nkept as a column). Counts in this file:\n\n- ``yield_flag``: A 3626, E 365, X 211\n- ``area_harvested_flag``: A 3635, E 240, X 218, I 109\n- ``production_flag``: A 3639, X 226, E 204, I 133\n\nSo about 86% of yields are official figures. Estimated or external yields are\nconcentrated in minor fruits, vegetables, nuts and spices and in the 1960s-70s;\nthe staple crops (wheat, rice, seed cotton, sugar cane, chickpeas, mangoes,\npotatoes, onions) are official (``A``) in every year; maize and dates have one\nnon-official year each. Oranges (1961-1990) and tangerines/kinnow (most years)\nare mainly ``X``. Filter with ``frame[frame.yield_flag == \"A\"]`` to use official\nfigures only.\n\n**How it was built:** ``scripts/build_pak_crops.py`` downloads FAO's QCL bulk file\nfor Asia (wide format with flags), keeps rows for Pakistan (area code 165) and the\nelements Area harvested (5312, ha), Production (5510, t) and Yield (5412, kg/ha),\nkeeps the 79 items that have an area-harvested element (primary crops) and drops\nFAO aggregate items (codes >= 1700, e.g. \"Cereals, primary\") and livestock. The\nwide year columns are reshaped to one row per (crop, year). 438 crop-years for\nwhich FAO publishes no yield were dropped: in all of them FAO reports a zero\nharvested area (408, mostly 1961-1981 for vegetables and minor fruits that were not\nreported separately then) or no area at all (30, \"Other oil seeds\" 1961-1990).\nNo value was filled, interpolated or recomputed. Rows are sorted by ``crop``, ``year``.\n\n**Caveats and known biases:**\n\n- National totals only; reporting conventions changed over time (e.g. many vegetables\n  start in 1980, newly reported fruits such as olives, persimmons, strawberries and\n  grapefruit appear only after 2016). ``Oranges`` has a gap 1991-2015.",
+  "url": "https://junaidaslam2006.github.io/pakData/datasets/pak_crops.html",
+  "sameAs": [
+    "https://huggingface.co/datasets/junaid008/pak_crops",
+    "https://www.kaggle.com/datasets/junaidaslam00/pakistan-crop-production",
+    "https://www.openml.org/search?type=data&id=48267"
+  ],
+  "keywords": [
+    "Pakistan",
+    "machine learning",
+    "open data",
+    "agriculture",
+    "crops",
+    "faostat",
+    "food-security"
+  ],
+  "license": "https://creativecommons.org/licenses/by/4.0/",
+  "isAccessibleForFree": true,
+  "creator": {
+    "@type": "Organization",
+    "name": "FAO"
+  },
+  "citation": "FAO. 2025. FAOSTAT: Production: Crops and livestock products. Accessed on 29 November 2026. https://www.fao.org/faostat/en/#data/QCL. Licence: CC-BY-4.0.",
+  "version": "2026.11",
+  "spatialCoverage": {
+    "@type": "Place",
+    "name": "Pakistan"
+  },
+  "includedInDataCatalog": {
+    "@type": "DataCatalog",
+    "name": "pakdata",
+    "url": "https://junaidaslam2006.github.io/pakData"
+  },
+  "isPartOf": {
+    "@type": "SoftwareSourceCode",
+    "name": "pakdata",
+    "codeRepository": "https://github.com/junaidaslam2006/pakData",
+    "identifier": "https://doi.org/10.5281/zenodo.24662545"
+  },
+  "distribution": [
+    {
+      "@type": "DataDownload",
+      "encodingFormat": "text/csv",
+      "contentUrl": "https://huggingface.co/datasets/junaid008/pak_crops/resolve/main/csv/pak_crops.csv"
+    },
+    {
+      "@type": "DataDownload",
+      "encodingFormat": "application/vnd.apache.parquet",
+      "contentUrl": "https://huggingface.co/datasets/junaid008/pak_crops/resolve/main/data/train.parquet"
+    },
+    {
+      "@type": "DataDownload",
+      "encodingFormat": "application/gzip",
+      "contentUrl": "https://raw.githubusercontent.com/junaidaslam2006/pakData/main/pakdata/data/pak_crops.csv.gz"
+    }
+  ],
+  "temporalCoverage": "1961/2024"
+}</script></head>
+<body><div class="wrap">
+<p><a href="../index.html">← pakdata</a></p>
+<h1>Pakistan crop statistics: area, production and yield of 79 crops, 1961-2024 (FAOSTAT)</h1>
+<div class="chips"><span class="chip">4,202 rows</span><span class="chip">target: yield_kg_per_ha</span>
+<span class="chip">CC BY 4.0 (FAO Statistical Database Terms of Use)</span><span class="chip">snapshot 2026.11</span></div>
+<p class="lead">Source: FAO (FAOSTAT, Production: Crops and livestock products, QCL)</p>
+<p>Get it: <a href="https://github.com/junaidaslam2006/pakData#datasets-v010-snapshot-202611">pakdata (Python)</a> · <a href="https://huggingface.co/datasets/junaid008/pak_crops">Hugging Face</a> · <a href="https://www.kaggle.com/datasets/junaidaslam00/pakistan-crop-production">Kaggle</a> · <a href="https://www.openml.org/search?type=data&id=48267">OpenML</a> · <a href="https://huggingface.co/datasets/junaid008/pak_crops/resolve/main/csv/pak_crops.csv">CSV</a></p>
+<h2>Load it</h2>
+<pre>pip install pakdata
+
+from pakdata import load_pak_crops
+X, y = load_pak_crops(return_X_y=True)</pre>
+<p>More ways (pandas, Polars, DuckDB, PyTorch, R, Excel, JavaScript): <a href="https://github.com/junaidaslam2006/pakData/blob/main/docs/USING.md">usage guide</a>.</p>
+<h2>Data card</h2>
+<div class="descr">.. _pak_crops_dataset:
+
+Pakistan crop statistics (FAOSTAT), 1961-2024
+---------------------------------------------
+
+Harvested area, production and yield of every primary crop FAO reports for
+Pakistan, one row per (crop, year), with FAO&#x27;s data-quality flag on every value.
+
+**Data Set Characteristics:**
+
+:Number of Instances: 4202 (79 crops x up to 64 years)
+:Number of Attributes: 5 features (``crop``, ``crop_group``, ``year``, ``area_harvested_ha``, ``area_harvested_flag``) + target; 4 more columns kept in ``frame`` only
+:Default target: ``yield_kg_per_ha`` (kg per hectare)
+:Time coverage: 1961-2024 (annual; coverage varies by crop, see Caveats)
+:Geographic coverage: Pakistan, national totals (FAO area code 165); no provincial breakdown
+:Source: Food and Agriculture Organization of the United Nations (FAO), FAOSTAT domain QCL &quot;Production: Crops and livestock products&quot;, last updated 2025-12-31. https://www.fao.org/faostat/en/#data/QCL ; bulk file https://bulks-faostat.fao.org/production/Production_Crops_Livestock_E_Asia.zip
+:License: CC BY 4.0, complemented by the FAO Statistical Database Terms of Use, https://www.fao.org/contact-us/terms/db-terms-of-use/en/ (redistribution permitted with attribution; no implied FAO endorsement; no commercial promotion)
+:Snapshot: 2026.11 (retrieved 2026-11-29)
+
+**Columns:**
+
+- ``crop`` (category): FAO item name exactly as published, e.g. ``Wheat``, ``Rice`` (= rice paddy), ``Seed cotton, unginned``, ``Sugar cane``, ``Maize (corn)``, ``Chick peas, dry``, ``Mangoes, guavas and mangosteens``, ``Tangerines, mandarins, clementines`` (FAO&#x27;s item for kinnow), ``Oranges``, ``Dates``, ``Potatoes``, ``Onions and shallots, dry (excluding dehydrated)``.
+- ``crop_group`` (category): pakdata grouping of the FAO item, following FAOSTAT&#x27;s commodity aggregates: ``cereal`` (6 crops), ``pulse`` (6), ``fibre`` (3), ``sugar`` (2), ``oilseed`` (12, includes coconuts and olives, as in FAO &quot;Oilcrops&quot;), ``root_tuber`` (3), ``vegetable`` (17, includes melons and watermelons), ``fruit`` (22), ``tree_nut`` (4), ``spice`` (3), ``stimulant`` (1, tobacco). This is the only column not taken from FAO.
+- ``fao_item_code`` (int): FAOSTAT item code (identifier; excluded from features).
+- ``year`` (int): calendar year of the FAO record.
+- ``area_harvested_ha`` (hectares): area harvested.
+- ``area_harvested_flag`` (category): FAO flag for the area value.
+- ``production_tonnes`` (tonnes): production quantity. **Excluded from features**: FAO&#x27;s yield is production / area, so production and area together give the target exactly.
+- ``production_flag`` (category): FAO flag for production (excluded from features).
+- ``yield_kg_per_ha`` (kg/ha): yield as published by FAO (target).
+- ``yield_flag`` (category): FAO flag for yield (excluded from features, it describes the target).
+
+FAO flag codes: ``A`` = official figure; ``E`` = estimated value (FAO estimate);
+``I`` = value imputed by a receiving agency; ``X`` = figure from an external
+organization (in this file every ``X`` yield/production value from the early
+decades is also annotated by FAO as an &quot;unofficial figure&quot;; that note is not
+kept as a column). Counts in this file:
+
+- ``yield_flag``: A 3626, E 365, X 211
+- ``area_harvested_flag``: A 3635, E 240, X 218, I 109
+- ``production_flag``: A 3639, X 226, E 204, I 133
+
+So about 86% of yields are official figures. Estimated or external yields are
+concentrated in minor fruits, vegetables, nuts and spices and in the 1960s-70s;
+the staple crops (wheat, rice, seed cotton, sugar cane, chickpeas, mangoes,
+potatoes, onions) are official (``A``) in every year; maize and dates have one
+non-official year each. Oranges (1961-1990) and tangerines/kinnow (most years)
+are mainly ``X``. Filter with ``frame[frame.yield_flag == &quot;A&quot;]`` to use official
+figures only.
+
+**How it was built:** ``scripts/build_pak_crops.py`` downloads FAO&#x27;s QCL bulk file
+for Asia (wide format with flags), keeps rows for Pakistan (area code 165) and the
+elements Area harvested (5312, ha), Production (5510, t) and Yield (5412, kg/ha),
+keeps the 79 items that have an area-harvested element (primary crops) and drops
+FAO aggregate items (codes &gt;= 1700, e.g. &quot;Cereals, primary&quot;) and livestock. The
+wide year columns are reshaped to one row per (crop, year). 438 crop-years for
+which FAO publishes no yield were dropped: in all of them FAO reports a zero
+harvested area (408, mostly 1961-1981 for vegetables and minor fruits that were not
+reported separately then) or no area at all (30, &quot;Other oil seeds&quot; 1961-1990).
+No value was filled, interpolated or recomputed. Rows are sorted by ``crop``, ``year``.
+
+**Caveats and known biases:**
+
+- National totals only; reporting conventions changed over time (e.g. many vegetables
+  start in 1980, newly reported fruits such as olives, persimmons, strawberries and
+  grapefruit appear only after 2016). ``Oranges`` has a gap 1991-2015.
+  A crop&#x27;s first year in the file is where FAO starts reporting it, not when it was first grown.
+- Kinnow, Pakistan&#x27;s main citrus, is recorded by FAO under
+  ``Tangerines, mandarins, clementines``; ``Mangoes, guavas and mangosteens`` mixes
+  three fruits; ``... n.e.c.`` items are residual groups of many minor crops.
+- FAO yields are computed from production and area; for a few small crops with
+  rounded areas, ``production_tonnes / area_harvested_ha * 1000`` differs from
+  ``yield_kg_per_ha`` by up to ~11%.
+- FAO figures can differ from Pakistan Bureau of Statistics / Ministry of National
+  Food Security figures (e.g. fiscal-year vs calendar-year attribution); FAO revises
+  past values between releases.
+- Yields span 219 to 74,252 kg/ha across crops (cereals vs. sugar cane/vegetables),
+  so crop identity alone explains most of the variance: a per-crop mean of
+  log-yield already gives R^2 ~0.94 under random 5-fold CV. Model ``log(yield)``
+  and evaluate with a time-based split (train on earlier years, test on later
+  ones) or within crops. A random row split lets the model interpolate between
+  neighbouring years of the same crop, which flatters the score.
+- No weather, irrigation, fertiliser or price variables are included.
+
+**Suggested tasks:**
+
+1. Regression (beginner): predict ``log(yield_kg_per_ha)`` from ``crop``, ``year`` and
+   ``area_harvested_ha``; train on years &lt;= 2014, test on 2015-2024. A
+   one-hot + RandomForest baseline gives R^2 ~0.92 on the log scale.
+2. Time series (intermediate): forecast wheat, rice or seed-cotton yield one year ahead
+   from lagged yields; compare against a naive &quot;last year&quot; forecast.
+3. Clustering: build a crop x year matrix of standardised yield trends and cluster
+   crops by growth pattern (e.g. Green Revolution cereals vs. stagnant pulses).
+4. Classification / data quality: predict whether a value is official (``yield_flag == &quot;A&quot;``)
+   from crop group, year and area, and discuss why missing-data mechanisms matter.
+
+**Citation / attribution:**
+
+FAO. 2025. FAOSTAT: Production: Crops and livestock products. Accessed on 29 November 2026. https://www.fao.org/faostat/en/#data/QCL. Licence: CC-BY-4.0.
+
+Use of this data does not imply any endorsement by FAO of pakdata or of any
+analysis made with it.</div>
+<h2>Cite</h2>
+<p>FAO. 2025. FAOSTAT: Production: Crops and livestock products. Accessed on 29 November 2026. https://www.fao.org/faostat/en/#data/QCL. Licence: CC-BY-4.0.<br>Packaged by pakdata, DOI <a href="https://doi.org/10.5281/zenodo.24662545">10.5281/zenodo.24662545</a>.</p>
+</div></body></html>

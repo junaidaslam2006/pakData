@@ -1,0 +1,286 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pakistan economy and society: annual World Bank WDI indicators, 1960-2025 | pakdata</title><meta name="description" content="Pakistan economy and society: annual World Bank WDI indicators, 1960-2025. 66 rows. Free download, CC BY 4.0.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&family=IBM+Plex+Sans:wght@400;600&family=IBM+Plex+Mono&display=swap"><style>
+:root{--bg:#f6f7f4;--surface:#fff;--sunk:#eef0ea;--fg:#18201b;--muted:#5b665e;--line:#dde1d8;--accent:#0b6b3a;--accent-soft:#e2efe6}
+@media (prefers-color-scheme:dark){:root{--bg:#0f1411;--surface:#161d18;--sunk:#1c2520;--fg:#e6ece7;--muted:#9aa79e;--line:#2a352e;--accent:#4cc98a;--accent-soft:#19352a;color-scheme:dark}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 "IBM Plex Sans","Segoe UI",system-ui,sans-serif}
+.wrap{max-width:980px;margin:0 auto;padding:28px max(16px,env(safe-area-inset-left)) 56px}
+h1,h2{font-family:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;letter-spacing:-.01em;line-height:1.2;text-wrap:balance}
+h1{font-size:2.2rem;margin:.2em 0}h1 span{color:var(--accent)}
+a{color:var(--accent)}code,pre{font-family:"IBM Plex Mono",Consolas,monospace;font-size:.86rem}
+pre{background:var(--sunk);border:1px solid var(--line);border-radius:8px;padding:12px;overflow-x:auto}
+.lead{color:var(--muted);max-width:62ch}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:14px;margin-top:18px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px;display:flex;flex-direction:column;gap:6px}
+.card h3{margin:0;font-size:1rem}.meta{color:var(--muted);font-size:.85rem}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}.chip{font-size:.8rem;padding:2px 10px;border-radius:999px;background:var(--accent-soft)}
+table{border-collapse:collapse;font-size:.9rem}td,th{border-bottom:1px solid var(--line);padding:6px 10px;text-align:left;vertical-align:top}
+.descr{white-space:pre-wrap;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px;font-size:.82rem;overflow-x:auto}
+</style><script type="application/ld+json">{
+  "@context": "https://schema.org/",
+  "@type": "Dataset",
+  "name": "Pakistan economy and society: annual World Bank WDI indicators, 1960-2025",
+  "description": ".. _pak_economy_dataset:\n\nPakistan economy and society: annual World Bank WDI indicators, 1960-2025\n--------------------------------------------------------------------------\n\n**Data Set Characteristics:**\n\n:Number of Instances: 66 (one row per calendar year, 1960-2025)\n:Number of Attributes: 53 columns besides the target: ``year`` + 52 indicators. 47 are features\n    by default, because 6 GDP-level/derived columns are excluded to prevent leakage.\n:Default target: ``gdp_growth_pct`` (real GDP growth, annual %; missing for 1960)\n:Time coverage: 1960-2025. Coverage differs by indicator (see the non-missing counts below)\n:Geographic coverage: Pakistan (national totals; ISO3 PAK)\n:Source: World Bank, World Development Indicators (WDI), https://data.worldbank.org/ ,\n    retrieved through the API https://api.worldbank.org/v2/country/PAK/indicator/<CODE>?format=json\n    (WDI database last updated 2026-11-11)\n:License: Creative Commons Attribution 4.0 International (CC BY 4.0),\n    https://datacatalog.worldbank.org/public-licenses#cc-by . The build script checks each\n    series' ``License_Type`` metadata and includes only series marked CC BY-4.0.\n:Snapshot: 2026.11 (retrieved 2026-11-29)\n\n**Columns** (name, WDI code, non-missing years out of 66):\n\n*Identifier / time*\n\n- ``year`` (int): calendar year. It is kept as a feature, so you can model trends.\n\n*National accounts*\n\n- ``gdp_growth_pct`` (NY.GDP.MKTP.KD.ZG, 65): **target**. Real GDP growth, annual %.\n- ``gdp_current_usd`` (NY.GDP.MKTP.CD, 66): GDP, current US$. *Excluded from features.*\n- ``gdp_constant_2015_usd`` (NY.GDP.MKTP.KD, 66): GDP, constant 2015 US$. *Excluded*: its\n  year-on-year % change is exactly the target.\n- ``gdp_per_capita_current_usd`` (NY.GDP.PCAP.CD, 66): GDP per capita, current US$. *Excluded.*\n- ``gdp_per_capita_constant_2015_usd`` (NY.GDP.PCAP.KD, 66): GDP per capita, constant 2015 US$. *Excluded.*\n- ``gdp_per_capita_growth_pct`` (NY.GDP.PCAP.KD.ZG, 65): GDP per capita growth, annual %. *Excluded*:\n  approximately the target minus population growth.\n- ``gni_per_capita_atlas_current_usd`` (NY.GNP.PCAP.CD, 64): GNI per capita, Atlas method, current US$. *Excluded.*\n- ``gdp_deflator_inflation_pct`` (NY.GDP.DEFL.KD.ZG, 65): inflation, GDP deflator, annual %.\n- ``agriculture_value_added_pct_gdp`` (NV.AGR.TOTL.ZS, 66): agriculture, forestry and fishing, % of GDP.\n- ``industry_value_added_pct_gdp`` (NV.IND.TOTL.ZS, 66): industry incl. construction, % of GDP.\n- ``manufacturing_value_added_pct_gdp`` (NV.IND.MANF.ZS, 66): manufacturing, % of GDP.\n- ``services_value_added_pct_gdp`` (NV.SRV.TOTL.ZS, 66): services, % of GDP.\n- ``gross_capital_formation_pct_gdp`` (NE.GDI.TOTL.ZS, 66): investment, % of GDP.\n- ``gross_domestic_savings_pct_gdp`` (NY.GDS.TOTL.ZS, 66): % of GDP.\n- ``household_consumption_pct_gdp`` (NE.CON.PRVT.ZS, 66): households and NPISHs final consumption, % of GDP.\n- ``govt_consumption_pct_gdp`` (NE.CON.GOVT.ZS, 66): general government final consumption, % of GDP.\n\n*Prices, money and exchange rate*\n\n- ``inflation_cpi_pct`` (FP.CPI.TOTL.ZG, 66): consumer price inflation, annual %.\n- ``exchange_rate_pkr_per_usd`` (PA.NUS.FCRF, 66): official exchange rate, PKR per US$, period average.\n- ``broad_money_pct_gdp`` (FM.LBL.BMNY.GD.ZS, 66): broad money, % of GDP.\n- ``domestic_credit_private_pct_gdp`` (FS.AST.PRVT.GD.ZS, 66): domestic credit to the private sector, % of GDP.\n- ``lending_interest_rate_pct`` (FR.INR.LEND, 18; 2004-2021): lending interest rate, %.\n- ``real_interest_rate_pct`` (FR.INR.RINR, 18; 2004-2021): real interest rate, %.\n\n*External sector*\n\n- ``exports_pct_gdp`` (NE.EXP.GNFS.ZS, 66): exports of goods and services, % of GDP.\n- ``imports_pct_gdp`` (NE.IMP.GNFS.ZS, 66): imports of goods and services, % of GDP.\n- ``trade_pct_gdp`` (NE.TRD.GNFS.ZS, 66): exports + imports, % of GDP.\n- ``remittances_received_current_usd`` (BX.TRF.PWKR.CD.DT, 50; 1976-2025): personal remittances received, current US$.\n- ``remittances_received_pct_gdp`` (BX.TRF.PWKR.DT.GD.ZS, 50): personal remittances received, % of GDP.\n- ``fdi_net_inflows_current_usd`` (BX.KLT.DINV.CD.WD, 56): foreign direct investment, net inflows (BoP), current US$.\n- ``fdi_net_inflows_pct_gdp`` (BX.KLT.DINV.WD.GD.ZS, 56): FDI net inflows, % of GDP.\n- ``external_debt_stocks_current_usd`` (DT.DOD.DECT.CD, 56): total external debt stocks, current US$.\n- ``total_reserves_current_usd`` (FI.RES.TOTL.CD, 66): total reserves incl. gold, current US$.\n- ``current_account_balance_pct_gdp`` (BN.CAB.XOKA.GD.ZS, 50): current account balance, % of GDP.\n\n*Labour*\n\n- ``unemployment_pct_labour_force`` (SL.UEM.TOTL.ZS, 35; 1991-2025): unemployment, % of labour force (modeled ILO estimate).\n- ``labour_force_participation_pct`` (SL.TLF.CACT.ZS, 36): labour force participation, % of population aged 15+ (modeled ILO estimate).\n\n*Population and health*\n",
+  "url": "https://junaidaslam2006.github.io/pakData/datasets/pak_economy.html",
+  "sameAs": [
+    "https://huggingface.co/datasets/junaid008/pak_economy",
+    "https://www.kaggle.com/datasets/junaidaslam00/pakistan-economy-1960-2025",
+    "https://www.openml.org/search?type=data&id=48265"
+  ],
+  "keywords": [
+    "Pakistan",
+    "machine learning",
+    "open data",
+    "economics",
+    "world-bank",
+    "time-series",
+    "development"
+  ],
+  "license": "https://creativecommons.org/licenses/by/4.0/",
+  "isAccessibleForFree": true,
+  "creator": {
+    "@type": "Organization",
+    "name": "World Bank"
+  },
+  "citation": "World Bank, World Development Indicators (WDI), Pakistan (PAK), https://data.worldbank.org/ , retrieved 2026-11-29 via https://api.worldbank.org/v2 (WDI last updated 2026-11-11). Licensed under CC BY 4.0 (https://datacatalog.worldbank.org/public-licenses#cc-by). Changes: indicators selected, renamed to snake_case and pivoted to one row per year by pakdata. Unemployment and labour-force participation are modeled ILO estimates; CO2 emissions come from EDGAR via WDI.",
+  "version": "2026.11",
+  "spatialCoverage": {
+    "@type": "Place",
+    "name": "Pakistan"
+  },
+  "includedInDataCatalog": {
+    "@type": "DataCatalog",
+    "name": "pakdata",
+    "url": "https://junaidaslam2006.github.io/pakData"
+  },
+  "isPartOf": {
+    "@type": "SoftwareSourceCode",
+    "name": "pakdata",
+    "codeRepository": "https://github.com/junaidaslam2006/pakData",
+    "identifier": "https://doi.org/10.5281/zenodo.24662545"
+  },
+  "distribution": [
+    {
+      "@type": "DataDownload",
+      "encodingFormat": "text/csv",
+      "contentUrl": "https://huggingface.co/datasets/junaid008/pak_economy/resolve/main/csv/pak_economy.csv"
+    },
+    {
+      "@type": "DataDownload",
+      "encodingFormat": "application/vnd.apache.parquet",
+      "contentUrl": "https://huggingface.co/datasets/junaid008/pak_economy/resolve/main/data/train.parquet"
+    },
+    {
+      "@type": "DataDownload",
+      "encodingFormat": "application/gzip",
+      "contentUrl": "https://raw.githubusercontent.com/junaidaslam2006/pakData/main/pakdata/data/pak_economy.csv.gz"
+    }
+  ],
+  "temporalCoverage": "1960/2025"
+}</script></head>
+<body><div class="wrap">
+<p><a href="../index.html">← pakdata</a></p>
+<h1>Pakistan economy and society: annual World Bank WDI indicators, 1960-2025</h1>
+<div class="chips"><span class="chip">66 rows</span><span class="chip">target: gdp_growth_pct</span>
+<span class="chip">CC BY 4.0</span><span class="chip">snapshot 2026.11</span></div>
+<p class="lead">Source: World Bank (World Development Indicators, API source 2)</p>
+<p>Get it: <a href="https://github.com/junaidaslam2006/pakData#datasets-v010-snapshot-202611">pakdata (Python)</a> · <a href="https://huggingface.co/datasets/junaid008/pak_economy">Hugging Face</a> · <a href="https://www.kaggle.com/datasets/junaidaslam00/pakistan-economy-1960-2025">Kaggle</a> · <a href="https://www.openml.org/search?type=data&id=48265">OpenML</a> · <a href="https://huggingface.co/datasets/junaid008/pak_economy/resolve/main/csv/pak_economy.csv">CSV</a></p>
+<h2>Load it</h2>
+<pre>pip install pakdata
+
+from pakdata import load_pak_economy
+X, y = load_pak_economy(return_X_y=True)</pre>
+<p>More ways (pandas, Polars, DuckDB, PyTorch, R, Excel, JavaScript): <a href="https://github.com/junaidaslam2006/pakData/blob/main/docs/USING.md">usage guide</a>.</p>
+<h2>Data card</h2>
+<div class="descr">.. _pak_economy_dataset:
+
+Pakistan economy and society: annual World Bank WDI indicators, 1960-2025
+--------------------------------------------------------------------------
+
+**Data Set Characteristics:**
+
+:Number of Instances: 66 (one row per calendar year, 1960-2025)
+:Number of Attributes: 53 columns besides the target: ``year`` + 52 indicators. 47 are features
+    by default, because 6 GDP-level/derived columns are excluded to prevent leakage.
+:Default target: ``gdp_growth_pct`` (real GDP growth, annual %; missing for 1960)
+:Time coverage: 1960-2025. Coverage differs by indicator (see the non-missing counts below)
+:Geographic coverage: Pakistan (national totals; ISO3 PAK)
+:Source: World Bank, World Development Indicators (WDI), https://data.worldbank.org/ ,
+    retrieved through the API https://api.worldbank.org/v2/country/PAK/indicator/&lt;CODE&gt;?format=json
+    (WDI database last updated 2026-11-11)
+:License: Creative Commons Attribution 4.0 International (CC BY 4.0),
+    https://datacatalog.worldbank.org/public-licenses#cc-by . The build script checks each
+    series&#x27; ``License_Type`` metadata and includes only series marked CC BY-4.0.
+:Snapshot: 2026.11 (retrieved 2026-11-29)
+
+**Columns** (name, WDI code, non-missing years out of 66):
+
+*Identifier / time*
+
+- ``year`` (int): calendar year. It is kept as a feature, so you can model trends.
+
+*National accounts*
+
+- ``gdp_growth_pct`` (NY.GDP.MKTP.KD.ZG, 65): **target**. Real GDP growth, annual %.
+- ``gdp_current_usd`` (NY.GDP.MKTP.CD, 66): GDP, current US$. *Excluded from features.*
+- ``gdp_constant_2015_usd`` (NY.GDP.MKTP.KD, 66): GDP, constant 2015 US$. *Excluded*: its
+  year-on-year % change is exactly the target.
+- ``gdp_per_capita_current_usd`` (NY.GDP.PCAP.CD, 66): GDP per capita, current US$. *Excluded.*
+- ``gdp_per_capita_constant_2015_usd`` (NY.GDP.PCAP.KD, 66): GDP per capita, constant 2015 US$. *Excluded.*
+- ``gdp_per_capita_growth_pct`` (NY.GDP.PCAP.KD.ZG, 65): GDP per capita growth, annual %. *Excluded*:
+  approximately the target minus population growth.
+- ``gni_per_capita_atlas_current_usd`` (NY.GNP.PCAP.CD, 64): GNI per capita, Atlas method, current US$. *Excluded.*
+- ``gdp_deflator_inflation_pct`` (NY.GDP.DEFL.KD.ZG, 65): inflation, GDP deflator, annual %.
+- ``agriculture_value_added_pct_gdp`` (NV.AGR.TOTL.ZS, 66): agriculture, forestry and fishing, % of GDP.
+- ``industry_value_added_pct_gdp`` (NV.IND.TOTL.ZS, 66): industry incl. construction, % of GDP.
+- ``manufacturing_value_added_pct_gdp`` (NV.IND.MANF.ZS, 66): manufacturing, % of GDP.
+- ``services_value_added_pct_gdp`` (NV.SRV.TOTL.ZS, 66): services, % of GDP.
+- ``gross_capital_formation_pct_gdp`` (NE.GDI.TOTL.ZS, 66): investment, % of GDP.
+- ``gross_domestic_savings_pct_gdp`` (NY.GDS.TOTL.ZS, 66): % of GDP.
+- ``household_consumption_pct_gdp`` (NE.CON.PRVT.ZS, 66): households and NPISHs final consumption, % of GDP.
+- ``govt_consumption_pct_gdp`` (NE.CON.GOVT.ZS, 66): general government final consumption, % of GDP.
+
+*Prices, money and exchange rate*
+
+- ``inflation_cpi_pct`` (FP.CPI.TOTL.ZG, 66): consumer price inflation, annual %.
+- ``exchange_rate_pkr_per_usd`` (PA.NUS.FCRF, 66): official exchange rate, PKR per US$, period average.
+- ``broad_money_pct_gdp`` (FM.LBL.BMNY.GD.ZS, 66): broad money, % of GDP.
+- ``domestic_credit_private_pct_gdp`` (FS.AST.PRVT.GD.ZS, 66): domestic credit to the private sector, % of GDP.
+- ``lending_interest_rate_pct`` (FR.INR.LEND, 18; 2004-2021): lending interest rate, %.
+- ``real_interest_rate_pct`` (FR.INR.RINR, 18; 2004-2021): real interest rate, %.
+
+*External sector*
+
+- ``exports_pct_gdp`` (NE.EXP.GNFS.ZS, 66): exports of goods and services, % of GDP.
+- ``imports_pct_gdp`` (NE.IMP.GNFS.ZS, 66): imports of goods and services, % of GDP.
+- ``trade_pct_gdp`` (NE.TRD.GNFS.ZS, 66): exports + imports, % of GDP.
+- ``remittances_received_current_usd`` (BX.TRF.PWKR.CD.DT, 50; 1976-2025): personal remittances received, current US$.
+- ``remittances_received_pct_gdp`` (BX.TRF.PWKR.DT.GD.ZS, 50): personal remittances received, % of GDP.
+- ``fdi_net_inflows_current_usd`` (BX.KLT.DINV.CD.WD, 56): foreign direct investment, net inflows (BoP), current US$.
+- ``fdi_net_inflows_pct_gdp`` (BX.KLT.DINV.WD.GD.ZS, 56): FDI net inflows, % of GDP.
+- ``external_debt_stocks_current_usd`` (DT.DOD.DECT.CD, 56): total external debt stocks, current US$.
+- ``total_reserves_current_usd`` (FI.RES.TOTL.CD, 66): total reserves incl. gold, current US$.
+- ``current_account_balance_pct_gdp`` (BN.CAB.XOKA.GD.ZS, 50): current account balance, % of GDP.
+
+*Labour*
+
+- ``unemployment_pct_labour_force`` (SL.UEM.TOTL.ZS, 35; 1991-2025): unemployment, % of labour force (modeled ILO estimate).
+- ``labour_force_participation_pct`` (SL.TLF.CACT.ZS, 36): labour force participation, % of population aged 15+ (modeled ILO estimate).
+
+*Population and health*
+
+- ``population_total`` (SP.POP.TOTL, 66): total population, persons.
+- ``population_growth_pct`` (SP.POP.GROW, 65): annual %.
+- ``urban_population_pct`` (SP.URB.TOTL.IN.ZS, 66): urban population, % of total.
+- ``life_expectancy_years`` (SP.DYN.LE00.IN, 65): life expectancy at birth, years.
+- ``infant_mortality_per_1000_live_births`` (SP.DYN.IMRT.IN, 65).
+- ``under5_mortality_per_1000_live_births`` (SH.DYN.MORT, 65).
+- ``fertility_rate_births_per_woman`` (SP.DYN.TFRT.IN, 65).
+- ``birth_rate_per_1000_people`` (SP.DYN.CBRT.IN, 65): crude birth rate.
+- ``death_rate_per_1000_people`` (SP.DYN.CDRT.IN, 65): crude death rate.
+
+*Education*
+
+- ``literacy_rate_adult_pct`` (SE.ADT.LITR.ZS, 16; 1981-2021): adult literacy rate, % of people aged 15+. Very sparse.
+- ``school_enrollment_primary_gross_pct`` (SE.PRM.ENRR, 44): gross enrolment ratio, primary, %.
+- ``school_enrollment_secondary_gross_pct`` (SE.SEC.ENRR, 43): gross enrolment ratio, secondary, %.
+- ``school_enrollment_tertiary_gross_pct`` (SE.TER.ENRR, 37): gross enrolment ratio, tertiary, %.
+
+*Energy, environment, infrastructure*
+
+- ``access_to_electricity_pct_population`` (EG.ELC.ACCS.ZS, 27; 1998-2024).
+- ``electric_power_consumption_kwh_per_capita`` (EG.USE.ELEC.KH.PC, 35).
+- ``co2_emissions_tonnes_per_capita`` (EN.GHG.CO2.PC.CE.AR5, 55; 1970-2024): CO2 excluding LULUCF, t CO2e per person.
+- ``forest_area_pct_land`` (AG.LND.FRST.ZS, 35): forest area, % of land area.
+- ``mobile_subscriptions_per_100_people`` (IT.CEL.SETS.P2, 53).
+- ``internet_users_pct_population`` (IT.NET.USER.ZS, 27; 1990-2024): individuals using the Internet, %.
+
+**How it was built:** ``scripts/build_pak_economy.py`` requests each indicator for Pakistan
+from the WDI API (``source=2``), one request per series with pauses between requests.
+It reads each series&#x27; license metadata and skips any series that is not CC BY 4.0. It then
+pivots the values to one row per year, sorts by year, and writes the values unchanged
+(at 10 significant digits). It also records the API&#x27;s ``lastupdated`` field. If that field
+differs from the release this card describes (2026-11-11), the script exits with an error so
+the card can be re-checked. A rebuild against the same WDI release reproduces the file byte for
+byte (gzip mtime is fixed at 0). It does no interpolation or imputation, and empty cells are
+missing at the source. Two requested series were dropped: military expenditure (% of GDP,
+MS.MIL.XPND.GD.ZS), whose license is &quot;SIPRI terms and conditions&quot; rather than CC BY 4.0, and
+tax revenue (% of GDP, GC.TAX.TOTL.GD.ZS), which has no Pakistan values in this WDI release.
+
+**Caveats and known biases:**
+
+- **Small n.** There are only 66 rows (65 with a target). Any model with dozens of features
+  will overfit. Use regularisation, few features and honest validation.
+- **Time-ordered splits only.** Train on earlier years and test on later years, for example
+  with ``sklearn.model_selection.TimeSeriesSplit``. A random K-fold split leaks the future.
+- **Same-year features are not forecasts.** Same-year indicators such as investment share or
+  inflation are published together with GDP. For genuine forecasting, build lagged features
+  (``df.shift(1)``) and predict year *t* from year *t-1*.
+- **Leakage guard.** The GDP levels (constant and current US$), GDP per capita levels and growth,
+  and GNI per capita are kept in ``frame`` but excluded from ``X`` for the default target. If you
+  choose another target, check for similar identities yourself. For example,
+  ``trade_pct_gdp`` = ``exports_pct_gdp`` + ``imports_pct_gdp``, and
+  ``remittances_received_pct_gdp`` is the US$ value divided by GDP.
+- **Structural break in 2000 (nominal GDP base-year splice).** WDI splices Pakistan&#x27;s rebased
+  nominal GDP series in 2000, so nominal GDP jumps there with no matching real event:
+  ``gdp_current_usd`` rises 58% (6.30e10 -&gt; 9.95e10 US$, 1999 -&gt; 2000), and
+  ``gdp_deflator_inflation_pct`` is **68.0% in 2000** (5.9% in 1999, 6.0% in 2001). That 68% is an
+  artifact of the splice, not real inflation: CPI inflation in 2000 was 4.4%. Every ratio with
+  nominal GDP in the denominator shifts down at the same point, for example
+  ``broad_money_pct_gdp`` 44.8 -&gt; 28.7, ``exports_pct_gdp`` 15.4 -&gt; 9.6 and
+  ``domestic_credit_private_pct_gdp`` 25.5 -&gt; 16.6. Real growth (the target) is unaffected.
+  With deflator inflation or %-of-GDP ratios as features, add a ``year &gt;= 2000`` dummy (or a
+  2000-only dummy for deflator inflation), fit on 2000+ data only, or use first differences
+  that skip 1999 -&gt; 2000. ``inflation_cpi_pct`` has no such break.
+- **Unemployment break in 2012 and implausibly low earlier values.** The ILO modelled
+  ``unemployment_pct_labour_force`` series is 0.4-0.8% for 1991-2011 (minimum 0.398 in 2007),
+  then jumps to 3.7% in 2012. It reaches about 5-6% only from 2019. Pakistan&#x27;s Labour Force
+  Surveys reported roughly 5-6% unemployment throughout the 2000s, so treat the pre-2012
+  values as unreliable. Use this column only from 2012 onward, or do not use it as a feature.
+- **Missing target and sparse columns.** ``gdp_growth_pct`` is missing for 1960, so
+  ``return_X_y=True`` gives 66 rows with one NaN in ``y``. Drop it before fitting:
+  ``mask = y.notna(); X, y = X[mask], y[mask]``. Many sparse columns (interest rates, literacy,
+  electricity access, internet, unemployment) are entirely NaN in early ``TimeSeriesSplit``
+  training folds. ``SimpleImputer`` then drops them with a warning and the fold has fewer
+  columns. Use ``SimpleImputer(keep_empty_features=True)``, restrict to well-covered columns,
+  or start the data in a later year. Late-starting series such as
+  ``internet_users_pct_population`` and ``mobile_subscriptions_per_100_people`` are near zero
+  in the few early training years they cover. ``StandardScaler`` then divides by a tiny
+  standard deviation, and later test years get z-scores in the thousands, which wrecks linear
+  models (Ridge CV R^2 in the -1e8 range on one fold). Drop such columns for linear models,
+  start in a later year, or use tree models.
+- **Revisions.** WDI revises historical values (rebasing, new census data), so later snapshots
+  can differ. The 2025 values are the most recent and the most likely to be revised.
+- **Pakistan&#x27;s fiscal year** runs from July to June. WDI assigns national-accounts data to the
+  calendar year in which the fiscal year ends (FY2024/25 -&gt; 2025).
+- Several series are **modelled or interpolated by the source**, not measured every year:
+  ILO unemployment and participation, UN population estimates, mortality, and life expectancy.
+  The literacy, enrolment and electricity-access data come from irregular surveys and censuses.
+- Pre-1971 figures refer to the territory of present-day Pakistan as defined by WDI.
+- The values in US$ are nominal. Use ``exchange_rate_pkr_per_usd`` and the inflation columns
+  when comparing values across decades.
+
+**Suggested tasks:**
+
+1. *Beginner, regression:* predict ``gdp_growth_pct`` from the same year&#x27;s structure (investment
+   share, inflation, trade share) with ``Ridge``. Use a time-ordered split (train up to 2009,
+   test 2010+) and compare the result with a &quot;predict the training mean&quot; baseline.
+2. *Intermediate, forecasting:* build lag-1/lag-2 features and forecast next year&#x27;s growth with
+   ``TimeSeriesSplit``. Compare against the naive persistence forecast (growth_t = growth_t-1).
+3. *Regression on another target:* model ``inflation_cpi_pct`` (``target=&quot;inflation_cpi_pct&quot;``)
+   from lagged broad money, exchange-rate changes and imports.
+4. *Exploration / clustering:* standardise the indicators and cluster the years (KMeans,
+   k = 3-5) or run PCA, to see whether the decades separate into distinct economic regimes.
+
+**Citation / attribution:**
+
+World Bank, World Development Indicators (WDI), Pakistan (PAK), https://data.worldbank.org/ ,
+retrieved 2026-11-29 via https://api.worldbank.org/v2 (WDI last updated 2026-11-11).
+Licensed under CC BY 4.0 (https://datacatalog.worldbank.org/public-licenses#cc-by).
+Changes: indicators selected, renamed to snake_case and pivoted to one row per year by pakdata.
+Unemployment and labour-force participation are modeled ILO estimates; CO2 emissions come from
+EDGAR via WDI.</div>
+<h2>Cite</h2>
+<p>World Bank, World Development Indicators (WDI), Pakistan (PAK), https://data.worldbank.org/ , retrieved 2026-11-29 via https://api.worldbank.org/v2 (WDI last updated 2026-11-11). Licensed under CC BY 4.0 (https://datacatalog.worldbank.org/public-licenses#cc-by). Changes: indicators selected, renamed to snake_case and pivoted to one row per year by pakdata. Unemployment and labour-force participation are modeled ILO estimates; CO2 emissions come from EDGAR via WDI.<br>Packaged by pakdata, DOI <a href="https://doi.org/10.5281/zenodo.24662545">10.5281/zenodo.24662545</a>.</p>
+</div></body></html>

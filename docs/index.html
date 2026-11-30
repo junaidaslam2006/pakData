@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>pakdata: Pakistan datasets for machine learning</title><meta name="description" content="Real, open Pakistan-specific datasets for machine learning: weather, air quality, census 2023, economy, crops, earthquakes, 2022 floods, cities.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&family=IBM+Plex+Sans:wght@400;600&family=IBM+Plex+Mono&display=swap"><style>
+:root{--bg:#f6f7f4;--surface:#fff;--sunk:#eef0ea;--fg:#18201b;--muted:#5b665e;--line:#dde1d8;--accent:#0b6b3a;--accent-soft:#e2efe6}
+@media (prefers-color-scheme:dark){:root{--bg:#0f1411;--surface:#161d18;--sunk:#1c2520;--fg:#e6ece7;--muted:#9aa79e;--line:#2a352e;--accent:#4cc98a;--accent-soft:#19352a;color-scheme:dark}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 "IBM Plex Sans","Segoe UI",system-ui,sans-serif}
+.wrap{max-width:980px;margin:0 auto;padding:28px max(16px,env(safe-area-inset-left)) 56px}
+h1,h2{font-family:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;letter-spacing:-.01em;line-height:1.2;text-wrap:balance}
+h1{font-size:2.2rem;margin:.2em 0}h1 span{color:var(--accent)}
+a{color:var(--accent)}code,pre{font-family:"IBM Plex Mono",Consolas,monospace;font-size:.86rem}
+pre{background:var(--sunk);border:1px solid var(--line);border-radius:8px;padding:12px;overflow-x:auto}
+.lead{color:var(--muted);max-width:62ch}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:14px;margin-top:18px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px;display:flex;flex-direction:column;gap:6px}
+.card h3{margin:0;font-size:1rem}.meta{color:var(--muted);font-size:.85rem}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}.chip{font-size:.8rem;padding:2px 10px;border-radius:999px;background:var(--accent-soft)}
+table{border-collapse:collapse;font-size:.9rem}td,th{border-bottom:1px solid var(--line);padding:6px 10px;text-align:left;vertical-align:top}
+.descr{white-space:pre-wrap;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px;font-size:.82rem;overflow-x:auto}
+</style></head>
+<body><div class="wrap">
+<h1>pak<span>data</span> 🇵🇰</h1>
+<p class="lead">Real, openly licensed Pakistan-specific datasets for machine learning, with a scikit-learn style API.
+Every value comes from a named public source: Pakistan Bureau of Statistics, World Bank, FAO, USGS, UNOSAT, Copernicus and GeoNames.</p>
+<pre>pip install pakdata
+
+from pakdata import load_pak_census_districts
+X, y = load_pak_census_districts(return_X_y=True)</pre>
+<p><a href="https://github.com/junaidaslam2006/pakData">GitHub</a> · <a href="https://pypi.org/project/pakdata/">PyPI</a> ·
+<a href="https://huggingface.co/collections/junaid008/pakdata-pakistan-datasets-for-ml-6b0c7f85e1540271d1c0dfa6">Hugging Face</a> ·
+<a href="https://www.kaggle.com/junaidaslam00/datasets">Kaggle</a> · <a href="explorer/index.html">Browse the data</a> ·
+<a href="https://github.com/junaidaslam2006/pakData/blob/main/docs/USING.md">Use from any language</a> · DOI <a href="https://doi.org/10.5281/zenodo.24662545">10.5281/zenodo.24662545</a></p>
+<div class="grid"><div class="card"><h3><a href="datasets/pak_air_quality.html">Pakistan daily air quality (modelled, CAMS global) + weather, 10 cities, 2022-08 to 2025-12</a></h3>
+<div class="meta">12,450 rows · CC BY 4.0</div><code>load_pak_air_quality()</code></div><div class="card"><h3><a href="datasets/pak_census_districts.html">Pakistan Census 2023 (7th Population and Housing Census): 136 districts, population, literacy, housing</a></h3>
+<div class="meta">136 rows · PBS open government licence</div><code>load_pak_census_districts()</code></div><div class="card"><h3><a href="datasets/pak_cities.html">Pakistan populated places (GeoNames): location, province, elevation, population</a></h3>
+<div class="meta">575 rows · CC BY 4.0</div><code>load_pak_cities()</code></div><div class="card"><h3><a href="datasets/pak_crops.html">Pakistan crop statistics: area, production and yield of 79 crops, 1961-2024 (FAOSTAT)</a></h3>
+<div class="meta">4,202 rows · CC BY 4.0</div><code>load_pak_crops()</code></div><div class="card"><h3><a href="datasets/pak_earthquakes.html">Earthquakes M&gt;=4 in and around Pakistan, 1973-2025 (USGS ComCat)</a></h3>
+<div class="meta">9,124 rows · US Public Domain</div><code>load_pak_earthquakes()</code></div><div class="card"><h3><a href="datasets/pak_economy.html">Pakistan economy and society: annual World Bank WDI indicators, 1960-2025</a></h3>
+<div class="meta">66 rows · CC BY 4.0</div><code>load_pak_economy()</code></div><div class="card"><h3><a href="datasets/pak_floods_2022.html">Pakistan 2022 floods: satellite-detected flood extent and population exposure for 160 districts, August-September 2022 (UNOSAT)</a></h3>
+<div class="meta">160 rows · CC BY-SA 4.0</div><code>load_pak_floods_2022()</code></div><div class="card"><h3><a href="datasets/pak_weather.html">Daily weather (ERA5 reanalysis) for 16 Pakistani cities, 2016-2025</a></h3>
+<div class="meta">58,448 rows · CC BY 4.0</div><code>load_pak_weather()</code></div></div>
+</div></body></html>

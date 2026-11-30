@@ -107,19 +107,30 @@ Every value comes from the named public source below; nothing is synthetic or AI
 ## Load it
 
 ```python
-# Hugging Face datasets
-from datasets import load_dataset
-ds = load_dataset("{user}/{name}", split="train")
-df = ds.to_pandas()
-
-# pandas only
-import pandas as pd
-df = pd.read_parquet("hf://datasets/{user}/{name}/data/train.parquet")
-
 # pakdata (scikit-learn style, works offline)   pip install pakdata
 from pakdata import load_{name}
 X, y = load_{name}(return_X_y=True)
+
+# Hugging Face datasets (also gives PyTorch / TensorFlow / JAX formats)
+from datasets import load_dataset
+ds = load_dataset("{user}/{name}", split="train")
+torch_ds = ds.with_format("torch")
+
+# pandas / Polars / DuckDB, straight from the Hub
+import pandas as pd;  df = pd.read_parquet("hf://datasets/{user}/{name}/data/train.parquet")
+import polars as pl;  df = pl.read_parquet("hf://datasets/{user}/{name}/data/train.parquet")
+import duckdb;        duckdb.sql("SELECT * FROM 'hf://datasets/{user}/{name}/data/train.parquet'")
 ```
+
+**Plain CSV (Excel, R, Julia, MATLAB, SPSS, anything):**
+`https://huggingface.co/datasets/{user}/{name}/resolve/main/csv/{name}.csv`
+
+```r
+df <- read.csv("https://huggingface.co/datasets/{user}/{name}/resolve/main/csv/{name}.csv")
+```
+
+**JSON API (JavaScript, mobile apps, any language):**
+`https://datasets-server.huggingface.co/rows?dataset={user}/{name}&config=default&split=train&offset=0&length=100`
 
 **Features used by `pakdata`:** {features}
 
@@ -151,6 +162,8 @@ def stage(name: str, user: str, out: Path) -> Path:
         if isinstance(df[c].dtype, pd.CategoricalDtype):
             df[c] = df[c].astype(str).where(df[c].notna(), None)
     df.to_parquet(d / "data" / "train.parquet", index=False)
+    (d / "csv").mkdir(exist_ok=True)  # plain CSV for Excel / R / Julia / anything (not part of the HF config)
+    b.frame.to_csv(d / "csv" / f"{name}.csv", index=False)
     (d / "README.md").write_text(card(name, user, b), encoding="utf-8")
     return d
 
