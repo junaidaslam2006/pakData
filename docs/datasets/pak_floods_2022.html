@@ -21,7 +21,7 @@ table{border-collapse:collapse;font-size:.9rem}td,th{border-bottom:1px solid var
   "@context": "https://schema.org/",
   "@type": "Dataset",
   "name": "Pakistan 2022 floods: satellite-detected flood extent and population exposure for 160 districts, August-September 2022 (UNOSAT)",
-  "description": ".. _pak_floods_2022_dataset:\n\nPakistan 2022 floods: satellite-detected flood extent and population exposure by district\n-------------------------------------------------------------------------------------------\n\nDuring the 2022 monsoon, floods covered large parts of Pakistan, Sindh and eastern\nBalochistan worst of all. The UN Satellite Centre (UNOSAT) mapped the flood water from\nsatellite imagery every week. It then overlaid the water on district boundaries and on a\ngridded population map to estimate how many people lived in or close to the water.\nThis dataset is UNOSAT's district table from the 16 September 2022 update: one row per\ndistrict and four observation windows.\n\n**Data Set Characteristics:**\n\n:Number of Instances: 160 districts (all districts in UNOSAT's table, including 12 with no detected flood water)\n:Number of Attributes: 21 features (1 categorical, 20 numeric) + target; the frame has 26 columns\n:Default target: ``flood_extent_sep08_14_km2`` (km2 of satellite-detected flood water in the district, 08-14 Sep 2022)\n:Time coverage: four windows in 2022: 01-31 Aug (cumulative maximum), 25-31 Aug, 01-07 Sep and 08-14 Sep\n:Geographic coverage: Pakistan: Azad Kashmir (10 districts), Balochistan (35), Gilgit-Baltistan (14), Islamabad Capital Territory (1), Khyber Pakhtunkhwa (35), Punjab (36), Sindh (29)\n:Source: United Nations Satellite Centre (UNOSAT/UNITAR), activation FL20220808PAK (GDACS 1101522), \"Preliminary Satellite Derived Flood Evolution Assessment, 16 September 2022\", file ``UNOSAT_Population_Exposure_FL20220808PAK_20220901_20220907_20220908_20220914_WeeklyUpdate_20220916.xlsx``, sheet \"Statistics by district level\". Published on the Humanitarian Data Exchange: https://data.humdata.org/dataset/preliminary-satellite-derived-flood-evolution-assessment-16-september-2022\n:License: Creative Commons Attribution-ShareAlike 4.0 (CC BY-SA 4.0), https://creativecommons.org/licenses/by-sa/4.0/ (licence as stated on the HDX dataset page). Share-alike: if you redistribute this table or a modified version of it, you must use the same licence.\n:Snapshot: 2026.11 (retrieved 2026-11-29)\n\n**Columns:**\n\nIdentifiers and static attributes:\n\n- ``province`` (category): province or territory, taken from the subtotal row above each district in the source sheet\n- ``district`` (str): district name as spelled by UNOSAT (an identifier, so not a feature)\n- ``area_km2`` (km2): district area from the Pakistan Census Office (PCO) boundaries used by UNOSAT\n- ``population_worldpop_2020`` (people): WorldPop 2020 modelled population of the district, rounded to whole people\n\nFor each window ``<p>`` in ``aug01_31``, ``aug25_31``, ``sep01_07`` and ``sep08_14``:\n\n- ``analysed_area_<p>_km2`` (km2): part of the district the satellites could analyse, meaning the cloud-free part for the weekly windows. For ``aug01_31`` it always equals ``area_km2``.\n- ``pop_in_analysed_area_<p>`` (people): WorldPop 2020 population living in the analysed area. For ``aug01_31`` it always equals ``population_worldpop_2020``.\n- ``flood_extent_<p>_km2`` (km2): maximum flood water extent detected in the window\n- ``pop_exposed_<p>`` (people): population \"potentially exposed or living close to flooded areas\"\n- ``pop_exposed_share_<p>`` (fraction 0-1): UNOSAT's share of the analysed-area population that was exposed. The source header says \"%\" but the values are fractions.\n\nWeek-to-week changes, as given by UNOSAT:\n\n- ``flood_extent_change_aug25_31_to_sep01_07_km2`` (km2): ``flood_extent_sep01_07_km2 - flood_extent_aug25_31_km2``\n- ``flood_extent_change_sep01_07_to_sep08_14_km2`` (km2): ``flood_extent_sep08_14_km2 - flood_extent_sep01_07_km2``. This column is the target minus a feature, so it is excluded from the features.\n\n**Default task and leakage guard:** regression of ``flood_extent_sep08_14_km2``, the flood\nwater still present in mid-September, from district size and population, province,\nand the flood observations of the three earlier windows. Four columns are kept in\n``frame`` but left out of ``X``:\n\n- ``district`` is an identifier.\n- ``pop_exposed_sep08_14`` and ``pop_exposed_share_sep08_14`` are computed from the target week's flood map.\n- ``flood_extent_change_sep01_07_to_sep08_14_km2`` equals the target minus a feature.\n\n``analysed_area_sep08_14_km2`` and ``pop_in_analysed_area_sep08_14`` stay in as features.\nThey describe how much of the district the satellites could see that week (cloud\ncover), not the water itself. As a sanity check, 5-fold cross-validated R^2 is about\n0.84 for LinearRegression and about 0.92 for RandomForestRegressor on one-hot-encoded\nfeatures. Floods persist from week to week, so the task is learnable, but not\ntrivially so. The naive persistence forecast (predict last week's\n``flood_extent_sep01_07_km2``) already reaches R^2 = 0.92. Use it as the baseline any",
+  "description": ".. _pak_floods_2022_dataset:\n\nPakistan 2022 floods: satellite-detected flood extent and population exposure by district\n-------------------------------------------------------------------------------------------\n\nDuring the 2022 monsoon, floods covered large parts of Pakistan, Sindh and eastern\nBalochistan worst of all. The UN Satellite Centre (UNOSAT) mapped the flood water from\nsatellite imagery every week. It then overlaid the water on district boundaries and on a\ngridded population map to estimate how many people lived in or close to the water.\nThis dataset is UNOSAT's district table from the 16 September 2022 update: one row per\ndistrict and four observation windows.\n\n**Data Set Characteristics:**\n\n:Number of Instances: 160 districts (all districts in UNOSAT's table, including 12 with no detected flood water)\n:Number of Attributes: 21 features (1 categorical, 20 numeric) + target; the frame has 27 columns\n:Default target: ``flood_extent_sep08_14_km2`` (km2 of satellite-detected flood water in the district, 08-14 Sep 2022)\n:Time coverage: four windows in 2022: 01-31 Aug (cumulative maximum), 25-31 Aug, 01-07 Sep and 08-14 Sep\n:Geographic coverage: Pakistan: Azad Jammu and Kashmir (10 districts), Balochistan (35), Gilgit-Baltistan (14), Islamabad Capital Territory (1), Khyber Pakhtunkhwa (35), Punjab (36), Sindh (29)\n:Source: United Nations Satellite Centre (UNOSAT/UNITAR), activation FL20220808PAK (GDACS 1101522), \"Preliminary Satellite Derived Flood Evolution Assessment, 16 September 2022\", file ``UNOSAT_Population_Exposure_FL20220808PAK_20220901_20220907_20220908_20220914_WeeklyUpdate_20220916.xlsx``, sheet \"Statistics by district level\". Published on the Humanitarian Data Exchange: https://data.humdata.org/dataset/preliminary-satellite-derived-flood-evolution-assessment-16-september-2022\n:License: Creative Commons Attribution-ShareAlike 4.0 (CC BY-SA 4.0), https://creativecommons.org/licenses/by-sa/4.0/ (licence as stated on the HDX dataset page). Share-alike: if you redistribute this table or a modified version of it, you must use the same licence.\n:Snapshot: 2026.11 (retrieved 2026-11-29)\n\n**Columns:**\n\nIdentifiers and static attributes:\n\n- ``province`` (category): province or territory, taken from the subtotal row above each district in the source sheet\n- ``district`` (str): district name as spelled by UNOSAT (an identifier, so not a feature)\n- ``census_district`` (str): the matching ``district`` in ``pak_census_districts``, so the two\n  datasets join in one line (an identifier, so not a feature). See \"Joining with the census\" below.\n- ``area_km2`` (km2): district area from the Pakistan Census Office (PCO) boundaries used by UNOSAT\n- ``population_worldpop_2020`` (people): WorldPop 2020 modelled population of the district, rounded to whole people\n\nFor each window ``<p>`` in ``aug01_31``, ``aug25_31``, ``sep01_07`` and ``sep08_14``:\n\n- ``analysed_area_<p>_km2`` (km2): part of the district the satellites could analyse, meaning the cloud-free part for the weekly windows. For ``aug01_31`` it always equals ``area_km2``.\n- ``pop_in_analysed_area_<p>`` (people): WorldPop 2020 population living in the analysed area. For ``aug01_31`` it always equals ``population_worldpop_2020``.\n- ``flood_extent_<p>_km2`` (km2): maximum flood water extent detected in the window\n- ``pop_exposed_<p>`` (people): population \"potentially exposed or living close to flooded areas\"\n- ``pop_exposed_share_<p>`` (fraction 0-1): UNOSAT's share of the analysed-area population that was exposed. The source header says \"%\" but the values are fractions.\n\nWeek-to-week changes, as given by UNOSAT:\n\n- ``flood_extent_change_aug25_31_to_sep01_07_km2`` (km2): ``flood_extent_sep01_07_km2 - flood_extent_aug25_31_km2``\n- ``flood_extent_change_sep01_07_to_sep08_14_km2`` (km2): ``flood_extent_sep08_14_km2 - flood_extent_sep01_07_km2``. This column is the target minus a feature, so it is excluded from the features.\n\n**Default task and leakage guard:** regression of ``flood_extent_sep08_14_km2``, the flood\nwater still present in mid-September, from district size and population, province,\nand the flood observations of the three earlier windows. Five columns are kept in\n``frame`` but left out of ``X``:\n\n- ``district`` and ``census_district`` are identifiers.\n- ``pop_exposed_sep08_14`` and ``pop_exposed_share_sep08_14`` are computed from the target week's flood map.\n- ``flood_extent_change_sep01_07_to_sep08_14_km2`` equals the target minus a feature.\n\n``analysed_area_sep08_14_km2`` and ``pop_in_analysed_area_sep08_14`` stay in as features.\nThey describe how much of the district the satellites could see that week (cloud\ncover), not the water itself. As a sanity check, 5-fold cross-validated R^2 is about\n0.84 for LinearRegression and about 0.92 for RandomForestRegressor on one-hot-encoded",
   "url": "https://junaidaslam2006.github.io/pakData/datasets/pak_floods_2022.html",
   "sameAs": [
     "https://huggingface.co/datasets/junaid008/pak_floods_2022",
@@ -86,7 +86,7 @@ table{border-collapse:collapse;font-size:.9rem}td,th{border-bottom:1px solid var
 <div class="chips"><span class="chip">160 rows</span><span class="chip">target: flood_extent_sep08_14_km2</span>
 <span class="chip">CC BY-SA 4.0</span><span class="chip">snapshot 2026.11</span></div>
 <p class="lead">Source: United Nations Satellite Centre (UNOSAT/UNITAR), FL20220808PAK, Preliminary Satellite Derived Flood Evolution Assessment, 16 September 2022, via HDX</p>
-<p>Get it: <a href="https://github.com/junaidaslam2006/pakData#datasets-v010-snapshot-202611">pakdata (Python)</a> · <a href="https://huggingface.co/datasets/junaid008/pak_floods_2022">Hugging Face</a> · <a href="https://www.kaggle.com/datasets/junaidaslam00/pakistan-floods-2022-districts">Kaggle</a> · <a href="https://www.openml.org/search?type=data&id=48268">OpenML</a> · <a href="https://huggingface.co/datasets/junaid008/pak_floods_2022/resolve/main/csv/pak_floods_2022.csv">CSV</a></p>
+<p>Get it: <a href="https://github.com/junaidaslam2006/pakData#datasets-snapshot-202611">pakdata (Python)</a> · <a href="https://huggingface.co/datasets/junaid008/pak_floods_2022">Hugging Face</a> · <a href="https://www.kaggle.com/datasets/junaidaslam00/pakistan-floods-2022-districts">Kaggle</a> · <a href="https://www.openml.org/search?type=data&id=48268">OpenML</a> · <a href="https://huggingface.co/datasets/junaid008/pak_floods_2022/resolve/main/csv/pak_floods_2022.csv">CSV</a></p>
 <h2>Load it</h2>
 <pre>pip install pakdata
 
@@ -109,10 +109,10 @@ district and four observation windows.
 **Data Set Characteristics:**
 
 :Number of Instances: 160 districts (all districts in UNOSAT&#x27;s table, including 12 with no detected flood water)
-:Number of Attributes: 21 features (1 categorical, 20 numeric) + target; the frame has 26 columns
+:Number of Attributes: 21 features (1 categorical, 20 numeric) + target; the frame has 27 columns
 :Default target: ``flood_extent_sep08_14_km2`` (km2 of satellite-detected flood water in the district, 08-14 Sep 2022)
 :Time coverage: four windows in 2022: 01-31 Aug (cumulative maximum), 25-31 Aug, 01-07 Sep and 08-14 Sep
-:Geographic coverage: Pakistan: Azad Kashmir (10 districts), Balochistan (35), Gilgit-Baltistan (14), Islamabad Capital Territory (1), Khyber Pakhtunkhwa (35), Punjab (36), Sindh (29)
+:Geographic coverage: Pakistan: Azad Jammu and Kashmir (10 districts), Balochistan (35), Gilgit-Baltistan (14), Islamabad Capital Territory (1), Khyber Pakhtunkhwa (35), Punjab (36), Sindh (29)
 :Source: United Nations Satellite Centre (UNOSAT/UNITAR), activation FL20220808PAK (GDACS 1101522), &quot;Preliminary Satellite Derived Flood Evolution Assessment, 16 September 2022&quot;, file ``UNOSAT_Population_Exposure_FL20220808PAK_20220901_20220907_20220908_20220914_WeeklyUpdate_20220916.xlsx``, sheet &quot;Statistics by district level&quot;. Published on the Humanitarian Data Exchange: https://data.humdata.org/dataset/preliminary-satellite-derived-flood-evolution-assessment-16-september-2022
 :License: Creative Commons Attribution-ShareAlike 4.0 (CC BY-SA 4.0), https://creativecommons.org/licenses/by-sa/4.0/ (licence as stated on the HDX dataset page). Share-alike: if you redistribute this table or a modified version of it, you must use the same licence.
 :Snapshot: 2026.11 (retrieved 2026-11-29)
@@ -123,6 +123,8 @@ Identifiers and static attributes:
 
 - ``province`` (category): province or territory, taken from the subtotal row above each district in the source sheet
 - ``district`` (str): district name as spelled by UNOSAT (an identifier, so not a feature)
+- ``census_district`` (str): the matching ``district`` in ``pak_census_districts``, so the two
+  datasets join in one line (an identifier, so not a feature). See &quot;Joining with the census&quot; below.
 - ``area_km2`` (km2): district area from the Pakistan Census Office (PCO) boundaries used by UNOSAT
 - ``population_worldpop_2020`` (people): WorldPop 2020 modelled population of the district, rounded to whole people
 
@@ -141,10 +143,10 @@ Week-to-week changes, as given by UNOSAT:
 
 **Default task and leakage guard:** regression of ``flood_extent_sep08_14_km2``, the flood
 water still present in mid-September, from district size and population, province,
-and the flood observations of the three earlier windows. Four columns are kept in
+and the flood observations of the three earlier windows. Five columns are kept in
 ``frame`` but left out of ``X``:
 
-- ``district`` is an identifier.
+- ``district`` and ``census_district`` are identifiers.
 - ``pop_exposed_sep08_14`` and ``pop_exposed_share_sep08_14`` are computed from the target week&#x27;s flood map.
 - ``flood_extent_change_sep01_07_to_sep08_14_km2`` equals the target minus a feature.
 
@@ -193,6 +195,7 @@ national row:
 - **Old district boundaries.** The boundaries are PCO boundaries in use in 2022. Karachi
   has six districts (Keamari is missing), and some newer districts may be merged into
   their parent districts.
+
 - **Source anomalies, kept as published:**
 
   - Musakhel (Balochistan) has ``pop_exposed_aug01_31`` = 329,598, which is more than its
@@ -201,10 +204,34 @@ national row:
     ``pop_exposed / pop_in_analysed_area``.
 
 - **Zeros are real values, not missing ones.** 12 districts show no flood water in
-  August and 18 show none in 08-14 Sep. There are no missing values.
+  August and 18 show none in 08-14 Sep. The only missing values are the 25 empty
+  ``census_district`` cells (Azad Jammu and Kashmir, Gilgit-Baltistan and Lehri).
 - **Small and skewed.** With 160 rows and a heavily right-skewed target, a few large
   Sindh districts dominate squared-error metrics. Consider a log1p transform and
   cross-validation grouped by province.
+
+**Joining with the census (pak_census_districts):** 16 districts have a different
+name in UNOSAT&#x27;s table and in the Pakistan Bureau of Statistics census: 15 spellings (for example &quot;D. I. Khan&quot; and &quot;Dera Ismail Khan&quot;,
+&quot;Central Karachi&quot; and &quot;Karachi Central&quot;, &quot;Leiah&quot; and &quot;Layyah&quot;) plus Shaheed Sikandarabad, the
+former name of Surab. ``census_district`` gives
+the census spelling for every row::
+
+    census = load_pak_census_districts(as_frame=True).frame
+    floods = load_pak_floods_2022(as_frame=True).frame
+    both = census.merge(floods, left_on=&quot;district&quot;, right_on=&quot;census_district&quot;,
+                        suffixes=(&quot;&quot;, &quot;_unosat&quot;))   # 135 of 136 census districts
+
+- 135 of the 136 census districts match, and the province agrees on every match.
+- No match: Keamari (census) was split from Karachi West in August 2020, after the
+  boundaries UNOSAT used. UNOSAT&#x27;s Karachi districts do not line up with the census ones
+  (Keamari&#x27;s area seems to fall mostly in UNOSAT&#x27;s South Karachi), so treat the Karachi
+  pairs as approximate. Lehri (UNOSAT) is not a district in the 2023 census; it was
+  merged back, mainly into Sibi.
+- Azad Jammu and Kashmir and Gilgit-Baltistan have no ``census_district``: the published
+  2023 census results do not cover them.
+- A matching name does not guarantee identical boundaries. Compare ``area_km2`` with the
+  census before treating a pair as the same area; a few pairs differ a lot (for example
+  Karachi South, Karachi West, Kalat, Surab and Sibi).
 
 **Suggested tasks:**
 

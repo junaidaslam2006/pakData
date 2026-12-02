@@ -1,7 +1,7 @@
 import numpy as np
 import pandas as pd
 
-from pakdata import load_pak_floods_2022
+from pakdata import load_pak_census_districts, load_pak_floods_2022
 
 PERIODS = ["aug01_31", "aug25_31", "sep01_07", "sep08_14"]
 LEAKS = [
@@ -13,7 +13,7 @@ LEAKS = [
 
 def test_shapes_and_types():
     b = load_pak_floods_2022(as_frame=True)
-    assert b.frame.shape == (160, 26)
+    assert b.frame.shape == (160, 27)
     assert b.target.name == "flood_extent_sep08_14_km2"
     assert list(b.data.columns) == b.feature_names
     assert b.target_names == ["flood_extent_sep08_14_km2"]
@@ -24,9 +24,9 @@ def test_shapes_and_types():
 
 def test_no_leakage_columns_in_features():
     b = load_pak_floods_2022(as_frame=True)
-    for col in LEAKS + ["district", "flood_extent_sep08_14_km2"]:
+    for col in LEAKS + ["district", "census_district", "flood_extent_sep08_14_km2"]:
         assert col not in b.feature_names
-    assert len(b.feature_names) == 26 - 5
+    assert len(b.feature_names) == 27 - 6
 
 
 def test_return_X_y():
@@ -40,9 +40,9 @@ def test_return_X_y():
 def test_values_plausible():
     df = load_pak_floods_2022(as_frame=True).frame
     assert not df.duplicated(["province", "district"]).any()
-    assert df.notna().all().all()
+    assert df.drop(columns="census_district").notna().all().all()
     assert set(df["province"].astype(str)) == {
-        "Azad Kashmir", "Balochistan", "Gilgit-Baltistan", "Islamabad Capital Territory",
+        "Azad Jammu and Kashmir", "Balochistan", "Gilgit-Baltistan", "Islamabad Capital Territory",
         "Khyber Pakhtunkhwa", "Punjab", "Sindh",
     }
     assert (df.groupby("province", observed=True).size() > 0).all()
@@ -67,3 +67,20 @@ def test_values_plausible():
     # documented source anomaly: Musakhel exposure exceeds its population
     mk = df[df["district"] == "Musakhel"].iloc[0]
     assert mk["pop_exposed_aug01_31"] > mk["population_worldpop_2020"]
+
+
+def test_joins_census_on_census_district():
+    floods = load_pak_floods_2022(as_frame=True).frame
+    census = load_pak_census_districts(as_frame=True).frame
+    keys = floods["census_district"].dropna()
+    assert keys.is_unique
+    assert set(keys) <= set(census["district"])  # every key is a real census district
+    # all census districts but Keamari (created after UNOSAT's boundaries) have a flood row
+    assert set(census["district"]) - set(keys) == {"Keamari"}
+    m = census.merge(floods, left_on="district", right_on="census_district", suffixes=("", "_fl"))
+    assert len(m) == 135
+    assert (m["province"].astype(str) == m["province_fl"].astype(str)).all()
+    # rows outside the census (AJK, Gilgit-Baltistan) and Lehri have no key
+    no_key = floods[floods["census_district"].isna()]
+    assert set(no_key["province"].astype(str)) <= {"Azad Jammu and Kashmir", "Gilgit-Baltistan", "Balochistan"}
+    assert set(no_key.loc[no_key["province"].astype(str) == "Balochistan", "district"]) == {"Lehri"}

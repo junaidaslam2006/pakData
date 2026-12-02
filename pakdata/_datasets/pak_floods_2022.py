@@ -14,11 +14,12 @@ INFO = DatasetInfo(
     ),
     license="CC BY-SA 4.0",
     version="2026.11",
-    # district is an identifier. The other three columns are computed from the
+    # district and census_district are identifiers. The other three columns are computed from the
     # default target's own week (08-14 Sep): people living in the flooded pixels,
     # that count's share, and target minus flood_extent_sep01_07_km2.
     exclude_from_features=(
         "district",
+        "census_district",
         "pop_exposed_sep08_14",
         "pop_exposed_share_sep08_14",
         "flood_extent_change_sep01_07_to_sep08_14_km2",

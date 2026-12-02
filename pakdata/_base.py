@@ -62,6 +62,13 @@ class DatasetInfo:
     citation: str = ""
 
 
+# Official province / territory names. Every dataset spells them this way, and every
+# ``province`` column uses this exact categorical dtype (alphabetical order).
+PROVINCES = (
+    "Azad Jammu and Kashmir", "Balochistan", "Gilgit-Baltistan",
+    "Islamabad Capital Territory", "Khyber Pakhtunkhwa", "Punjab", "Sindh",
+)
+
 _REGISTRY: Dict[str, DatasetInfo] = {}
 _LOADERS: Dict[str, Callable] = {}
 
@@ -84,7 +91,10 @@ def _read_frame(info: DatasetInfo) -> pd.DataFrame:
         df = pd.read_csv(p, compression="gzip", parse_dates=list(info.parse_dates) or None)
     for col in info.categorical:
         if col in df.columns:
-            df[col] = df[col].astype("category")
+            if col == "province":  # same categories in every dataset, so columns compare and concat
+                df[col] = pd.Categorical(df[col], categories=PROVINCES)
+            else:
+                df[col] = df[col].astype("category")
     return df
 
 
@@ -143,12 +153,26 @@ def load_dataset(
     if return_X_y:
         return X, y
 
+    # Like sklearn's load_iris/load_wine: for a single non-numeric (classification)
+    # target, target_names lists the classes. For numeric targets it is the column name.
+    col = df[target_cols[0]] if len(target_cols) == 1 else None
+    if col is not None and isinstance(col.dtype, pd.CategoricalDtype):
+        present = set(col.dropna())
+        target_names = [str(c) for c in col.cat.categories if c in present]
+    elif col is not None and (pd.api.types.is_object_dtype(col.dtype)
+                              or pd.api.types.is_string_dtype(col.dtype)
+                              or pd.api.types.is_bool_dtype(col.dtype)):
+        target_names = sorted(map(str, col.dropna().unique()))
+    else:
+        target_names = target_cols
+
     return Bunch(
         data=X,
         target=y,
         frame=df,
         feature_names=feature_names,
-        target_names=target_cols,
+        target_names=target_names,
+        target_column=target_cols[0] if len(target_cols) == 1 else target_cols,
         DESCR=_read_descr(info),
         filename=f"{info.name}.csv.gz",
         data_module="pakdata.data",
@@ -208,7 +232,8 @@ def make_loader(info: DatasetInfo):
         f"    Return pandas objects (True), numpy arrays (False), or pandas only when\n"
         f"    some feature is non-numeric (\"auto\").\n\n"
         f"Returns\n-------\n"
-        f"Bunch with ``data``, ``target``, ``frame``, ``feature_names``, ``target_names``,\n"
+        f"Bunch with ``data``, ``target``, ``frame``, ``feature_names``, ``target_names``\n"
+        f"(class labels for a text/categorical target, else the column name), ``target_column``,\n"
         f"``DESCR`` (full data card), ``source``, ``license``, ``version``, ``citation``;\n"
         f"or ``(X, y)`` if ``return_X_y=True``.\n\n"
         f"See ``print(load_{info.name}().DESCR)`` for column meanings and caveats."

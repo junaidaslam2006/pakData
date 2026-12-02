@@ -9,7 +9,7 @@ Pakistan populated places (GeoNames)
 :Number of Attributes: 6 features (``latitude``, ``longitude``, ``feature_code``, ``province``, ``elevation_m``, ``elevation_source``) + target; 14 columns in ``frame``
 :Default target: ``log_population`` (log10 of persons)
 :Time coverage: static gazetteer snapshot; records last modified between 2011-02-08 and 2026-11-27; population figures are of mixed, mostly undated vintage
-:Geographic coverage: Pakistan (all 4 provinces, Islamabad Capital Territory, Gilgit-Baltistan, Azad Kashmir); latitude 24.1-36.5 N, longitude 61.6-76.2 E
+:Geographic coverage: Pakistan (all 4 provinces, Islamabad Capital Territory, Gilgit-Baltistan, Azad Jammu and Kashmir); latitude 24.1-36.5 N, longitude 61.6-76.2 E
 :Source: GeoNames geographical database, daily export https://download.geonames.org/export/dump/PK.zip and https://download.geonames.org/export/dump/admin1CodesASCII.txt (https://www.geonames.org)
 :License: Creative Commons Attribution 4.0 (CC BY 4.0), https://creativecommons.org/licenses/by/4.0/ , as stated in https://download.geonames.org/export/dump/readme.txt and https://www.geonames.org/about.html
 :Snapshot: 2026.11 (retrieved 2026-11-29)
@@ -18,7 +18,10 @@ Pakistan populated places (GeoNames)
 
 - ``geonameid`` (int): GeoNames feature id (identifier; excluded from features)
 - ``name`` (str): place name as in GeoNames, UTF-8 (excluded from features)
-- ``ascii_name`` (str): plain-ASCII name (excluded from features)
+- ``ascii_name`` (str): plain-ASCII name (excluded from features). Join other pakdata
+  datasets on this column, not ``name``: ``name`` keeps GeoNames' accents
+  ("Muzaffarābād"), while the ``city`` columns of pak_weather and pak_air_quality and
+  ``nearest_city`` in pak_earthquakes use plain spelling ("Muzaffarabad").
 - ``latitude`` (degrees, WGS84): latitude of the place point
 - ``longitude`` (degrees, WGS84): longitude of the place point
 - ``feature_code`` (category): GeoNames populated-place code. Counts in this file:
@@ -28,9 +31,11 @@ Pakistan populated places (GeoNames)
   PPLQ abandoned place 2, PPLC capital (Islamabad) 1, PPLA4 1, PPLS populated places 1
 - ``province`` (category): province / territory mapped from the GeoNames admin1 code
   (PK.02 Balochistan, PK.03 Khyber Pakhtunkhwa, PK.04 Punjab, PK.05 Sindh,
-  PK.06 Azad Kashmir, PK.07 Gilgit-Baltistan, PK.08 Islamabad, renamed here to
-  "Islamabad Capital Territory"). Counts: Punjab 285, Sindh 134, Khyber Pakhtunkhwa 77,
-  Balochistan 49, Azad Kashmir 20, Gilgit-Baltistan 7, Islamabad Capital Territory 3
+  PK.06 Azad Kashmir, PK.07 Gilgit-Baltistan, PK.08 Islamabad; two of these
+  are renamed here to the official "Azad Jammu and Kashmir" and "Islamabad Capital
+  Territory", the spelling every pakdata dataset uses). Counts: Punjab 285, Sindh 134,
+  Khyber Pakhtunkhwa 77, Balochistan 49, Azad Jammu and Kashmir 20, Gilgit-Baltistan 7,
+  Islamabad Capital Territory 3
 - ``population`` (persons): population as recorded in GeoNames (raw; excluded from
   features because it determines the target)
 - ``log_population`` (log10 persons): ``log10(population)``, the default target (also

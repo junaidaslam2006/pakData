@@ -33,6 +33,7 @@ def test_bunch_contract(name):
     assert isinstance(b.frame, pd.DataFrame) and len(b.frame) > 0
     assert list(b.data.columns) == b.feature_names
     assert b.target_names == [info.default_target]
+    assert b.target_column == info.default_target
     assert info.default_target not in b.feature_names
     for col in info.exclude_from_features:
         assert col not in b.feature_names
@@ -57,3 +58,25 @@ def test_load_by_name_and_short_name():
 def test_bad_target_raises():
     with pytest.raises(ValueError):
         _LOADERS[NAMES[0]](target="no_such_column")
+
+
+OFFICIAL_PROVINCES = {
+    "Punjab", "Sindh", "Khyber Pakhtunkhwa", "Balochistan",
+    "Islamabad Capital Territory", "Gilgit-Baltistan", "Azad Jammu and Kashmir",
+}
+
+
+@pytest.mark.parametrize("name", NAMES)
+def test_province_names_are_the_same_in_every_dataset(name):
+    """Every dataset spells provinces the same way, so they can be joined and filtered."""
+    df = _LOADERS[name](as_frame=True).frame
+    if "province" in df.columns:
+        assert df["province"].notna().all()  # an unknown spelling would become NaN
+        assert list(df["province"].cat.categories) == sorted(OFFICIAL_PROVINCES)
+
+
+def test_classification_target_names_are_the_classes():
+    b = pakdata.load_pak_cities(target="province", as_frame=True)
+    assert b.target_column == "province"
+    assert b.target_names == sorted(OFFICIAL_PROVINCES)
+    assert set(b.target.astype(str)) == set(b.target_names)

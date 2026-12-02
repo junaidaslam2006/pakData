@@ -47,7 +47,7 @@ UA: dict = {}
 
 # Province (admin-1) subtotal rows in the sheet, in the order they appear.
 PROVINCES = {
-    "azad kashmir": "Azad Kashmir",
+    "azad kashmir": "Azad Jammu and Kashmir",  # official name, same in every pakdata dataset
     "balochistan": "Balochistan",
     "gilgit baltistan": "Gilgit-Baltistan",
     "islamabad": "Islamabad Capital Territory",
@@ -55,6 +55,45 @@ PROVINCES = {
     "punjab": "Punjab",
     "sindh": "Sindh",
 }
+
+# census_district: the matching ``district`` name in pak_census_districts (PBS 2023), so the
+# two datasets join with one merge. UNOSAT names 16 districts differently from PBS (15 spellings plus Surab); every
+# other name is identical. Rows in Azad Jammu and Kashmir and Gilgit-Baltistan get no value
+# because the published 2023 census results do not cover them. Lehri gets no value either:
+# the 2023 census has no Lehri district (its area appears to be counted under Sibi). One
+# census district has no UNOSAT row: Keamari, split from Karachi West after the boundaries
+# UNOSAT used.
+CENSUS_NAMES = {
+    "Shaheed Sikandarabad": "Surab",  # former name of Surab district
+    "Lehri": None,
+    "Central Karachi": "Karachi Central",
+    "East Karachi": "Karachi East",
+    "South Karachi": "Karachi South",
+    "West Karachi": "Karachi West",
+    "Korangi Karachi": "Korangi",
+    "Malir Karachi": "Malir",
+    "D. I. Khan": "Dera Ismail Khan",
+    "Leiah": "Layyah",
+    "Chitral Lower": "Lower Chitral",
+    "Chitral Upper": "Upper Chitral",
+    "Kohistan Lower": "Lower Kohistan",
+    "Kohistan Upper": "Upper Kohistan",
+    "Shaheed Benazir Abad": "Shaheed Benazirabad",
+    "Tor Ghar": "Torghar",
+    "Malakand": "Malakand Protected Area",
+}
+CENSUS_PROVINCES = {"Balochistan", "Islamabad Capital Territory", "Khyber Pakhtunkhwa",
+                    "Punjab", "Sindh"}
+
+
+def add_census_district(df: pd.DataFrame) -> pd.DataFrame:
+    """Insert ``census_district`` right after ``district`` (see CENSUS_NAMES)."""
+    key = [CENSUS_NAMES.get(d, d) if p in CENSUS_PROVINCES else None
+           for p, d in zip(df["province"].astype(str), df["district"])]
+    df = df.drop(columns="census_district", errors="ignore")
+    df.insert(df.columns.get_loc("district") + 1, "census_district", key)
+    return df
+
 
 PERIODS = ["aug01_31", "aug25_31", "sep01_07", "sep08_14"]
 # sheet columns 3..22 are 4 periods x 5 statistics, in this order
@@ -174,6 +213,7 @@ def main() -> int:
 
     df = df[["province"] + COLUMNS]
     df = df.sort_values(["province", "district"]).reset_index(drop=True)
+    df = add_census_district(df)
     if df.duplicated(["province", "district"]).any():
         print("Duplicate districts found")
         return 1

@@ -5,7 +5,7 @@ from pakdata import load_pak_cities
 
 PROVINCES = {
     "Punjab", "Sindh", "Khyber Pakhtunkhwa", "Balochistan",
-    "Islamabad Capital Territory", "Gilgit-Baltistan", "Azad Kashmir",
+    "Islamabad Capital Territory", "Gilgit-Baltistan", "Azad Jammu and Kashmir",
 }
 
 

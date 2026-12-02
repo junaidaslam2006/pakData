@@ -61,6 +61,11 @@ requested coordinates, grid-cell coordinates, elevation and date parts are added
 by ``city`` then ``date``. No values were filled, interpolated or altered otherwise. The source
 returned no missing values for these cities and dates.
 
+*Combining pak_weather and pak_air_quality:* both have weather columns with the same
+names (``temp_max_c``, ``precip_mm`` ...), but they come from different grid cells and
+city coordinates, so the values differ. When you merge them on ``date`` and ``city``,
+keep the weather from pak_weather (or add suffixes) instead of mixing the two.
+
 **Caveats and known biases:**
 
 - This is **reanalysis (model) data, not station measurements**. ERA5 has a ~0.25 degree (~25-30

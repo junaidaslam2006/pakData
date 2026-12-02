@@ -24,7 +24,9 @@ Earthquakes M>=4 in and around Pakistan, 1973-2025 (USGS ComCat)
 **Columns:**
 
 - ``event_id``: ComCat event id (identifier, excluded from features)
-- ``time`` (UTC, ISO 8601): origin time (excluded from features; parsed as datetime)
+- ``time`` (UTC, ISO 8601): origin time (excluded from features; parsed as datetime). To
+  join with the daily ``date`` of pak_weather or pak_air_quality (Pakistan days), convert
+  first: ``time.dt.tz_convert("Asia/Karachi").dt.tz_localize(None).dt.normalize()``
 - ``year``, ``month``: from ``time`` (UTC)
 - ``latitude``, ``longitude`` (decimal degrees): epicentre
 - ``depth_km`` (km): hypocentre depth. Many shallow events are fixed at 10 km or 33 km by

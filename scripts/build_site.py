@@ -55,7 +55,7 @@ def coverage(name, df):
 
 
 def links(name):
-    out = [("pakdata (Python)", f"{GH}#datasets-v010-snapshot-202611"),
+    out = [("pakdata (Python)", f"{GH}#datasets-snapshot-202611"),
            ("Hugging Face", f"https://huggingface.co/datasets/{HF_USER}/{name}"),
            ("Kaggle", f"https://www.kaggle.com/datasets/{KAGGLE_USER}/{KAGGLE[name][0]}")]
     if name in OPENML:

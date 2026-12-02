@@ -37,7 +37,8 @@ Weather columns are reanalysis (ERA5 / ERA5-Land), also model-based.
 - ``date`` (YYYY-MM-DD): local calendar day, Pakistan Standard Time (UTC+5). Excluded from X.
 - ``city`` (category): city name.
 - ``province`` (category): GeoNames admin-1 (Punjab, Sindh, Khyber Pakhtunkhwa,
-  Balochistan, Islamabad).
+  Balochistan), with GeoNames' "Islamabad" written as "Islamabad Capital Territory",
+  the spelling every pakdata dataset uses.
 - ``latitude_deg``, ``longitude_deg`` (degrees): GeoNames coordinate that was queried
   (the APIs snap it to their nearest grid cell).
 - ``year``, ``month``, ``day_of_year``, ``day_of_week`` (0 = Monday): derived from ``date``.
@@ -91,6 +92,11 @@ variables plus hourly boundary_layer_height (aggregated to a daily mean with the
 20-hour rule). (5) Air quality and weather are joined on city + date, leading days before
 the first CAMS value are dropped, calendar parts are added, values are rounded (2 d.p.,
 AOD 4 d.p.) and rows are sorted by city, then date.
+
+*Combining pak_weather and pak_air_quality:* both have weather columns with the same
+names (``temp_max_c``, ``precip_mm`` ...), but they come from different grid cells and
+city coordinates, so the values differ. When you merge them on ``date`` and ``city``,
+keep the weather from pak_weather (or add suffixes) instead of mixing the two.
 
 **Caveats and known biases:**
 

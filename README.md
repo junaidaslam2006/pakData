@@ -75,7 +75,7 @@ pip install pakdata[sklearn]   # also installs scikit-learn
 
 The datasets are bundled inside the package (about 2.8 MB in total), so loading works offline.
 
-## Datasets (v0.1.0, snapshot 2026.11)
+## Datasets (snapshot 2026.11)
 
 | Loader | Rows | Features | What it is | Default target | Source | License |
 |---|---:|---:|---|---|---|---|
@@ -104,7 +104,7 @@ Every `load_pak_*` function takes the same arguments:
 | `as_frame` | `"auto"` | `True` gives pandas, `False` gives numpy, `"auto"` gives pandas when a feature is text/categorical (same rule as `sklearn.datasets.fetch_openml`) |
 | `target` | `None` | Predict a different column, e.g. `load_pak_cities(target="province")` for classification |
 
-The returned `Bunch` has `data`, `target`, `frame` (all columns), `feature_names`, `target_names`, `DESCR`,
+The returned `Bunch` has `data`, `target`, `frame` (all columns), `feature_names`, `target_names` (the classes, for a classification target), `target_column`, `DESCR`,
 `source`, `license`, `version` and `citation`. ID columns, raw dates and columns that would leak the target
 are kept in `frame` but left out of `data`.
 
@@ -121,6 +121,26 @@ See [examples/quickstart.py](examples/quickstart.py) for four complete beginner 
 ## Starter notebooks
 
 One per dataset, with charts, a baseline model and the caveats, in [`kaggle/notebooks/`](kaggle/notebooks/). Run them on Kaggle: [kaggle.com/junaidaslam00/code](https://www.kaggle.com/junaidaslam00/code).
+
+## Combining datasets
+
+Every `province` column uses the same official names and the same categories, and
+`pak_floods_2022` has a `census_district` column, so the census and the floods join directly:
+
+```python
+from pakdata import load_pak_census_districts, load_pak_floods_2022
+
+census = load_pak_census_districts(as_frame=True).frame
+floods = load_pak_floods_2022(as_frame=True).frame
+both = census.merge(floods, left_on="district", right_on="census_district",
+                    suffixes=("", "_unosat"))   # 135 of 136 districts
+```
+
+Other joins, explained in the data cards:
+- **Cities by name:** use `ascii_name` in `pak_cities` (plain spelling, e.g. "Muzaffarabad"); `name` keeps accents.
+- **Earthquakes by day:** `time` is UTC; convert it to a Pakistan date before joining the daily `date` of weather or air quality.
+- **Weather + air quality:** both carry weather columns from different grid cells; keep the ones from `pak_weather`.
+- Coordinates are `latitude`/`longitude` everywhere except `pak_air_quality` (`latitude_deg`/`longitude_deg`).
 
 ## Honest caveats (read the data cards)
 
@@ -146,7 +166,6 @@ The scripts that call Open-Meteo use its free non-commercial tier. Run them one 
 
 - Image datasets: number plates, rickshaws/vehicles, local foods, Urdu handwriting
 - NLP datasets: Urdu, Pashto, Hindko and Roman-Urdu text; speech
-- Mirrors on OpenML (so `sklearn.datasets.fetch_openml("pak-weather")` works), Hugging Face and Kaggle
 - More tabular data: PSX stocks, SBP monthly economic data, rainfall and river flows
 
 ## Citing pakdata

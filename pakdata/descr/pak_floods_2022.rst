@@ -13,10 +13,10 @@ district and four observation windows.
 **Data Set Characteristics:**
 
 :Number of Instances: 160 districts (all districts in UNOSAT's table, including 12 with no detected flood water)
-:Number of Attributes: 21 features (1 categorical, 20 numeric) + target; the frame has 26 columns
+:Number of Attributes: 21 features (1 categorical, 20 numeric) + target; the frame has 27 columns
 :Default target: ``flood_extent_sep08_14_km2`` (km2 of satellite-detected flood water in the district, 08-14 Sep 2022)
 :Time coverage: four windows in 2022: 01-31 Aug (cumulative maximum), 25-31 Aug, 01-07 Sep and 08-14 Sep
-:Geographic coverage: Pakistan: Azad Kashmir (10 districts), Balochistan (35), Gilgit-Baltistan (14), Islamabad Capital Territory (1), Khyber Pakhtunkhwa (35), Punjab (36), Sindh (29)
+:Geographic coverage: Pakistan: Azad Jammu and Kashmir (10 districts), Balochistan (35), Gilgit-Baltistan (14), Islamabad Capital Territory (1), Khyber Pakhtunkhwa (35), Punjab (36), Sindh (29)
 :Source: United Nations Satellite Centre (UNOSAT/UNITAR), activation FL20220808PAK (GDACS 1101522), "Preliminary Satellite Derived Flood Evolution Assessment, 16 September 2022", file ``UNOSAT_Population_Exposure_FL20220808PAK_20220901_20220907_20220908_20220914_WeeklyUpdate_20220916.xlsx``, sheet "Statistics by district level". Published on the Humanitarian Data Exchange: https://data.humdata.org/dataset/preliminary-satellite-derived-flood-evolution-assessment-16-september-2022
 :License: Creative Commons Attribution-ShareAlike 4.0 (CC BY-SA 4.0), https://creativecommons.org/licenses/by-sa/4.0/ (licence as stated on the HDX dataset page). Share-alike: if you redistribute this table or a modified version of it, you must use the same licence.
 :Snapshot: 2026.11 (retrieved 2026-11-29)
@@ -27,6 +27,8 @@ Identifiers and static attributes:
 
 - ``province`` (category): province or territory, taken from the subtotal row above each district in the source sheet
 - ``district`` (str): district name as spelled by UNOSAT (an identifier, so not a feature)
+- ``census_district`` (str): the matching ``district`` in ``pak_census_districts``, so the two
+  datasets join in one line (an identifier, so not a feature). See "Joining with the census" below.
 - ``area_km2`` (km2): district area from the Pakistan Census Office (PCO) boundaries used by UNOSAT
 - ``population_worldpop_2020`` (people): WorldPop 2020 modelled population of the district, rounded to whole people
 
@@ -45,10 +47,10 @@ Week-to-week changes, as given by UNOSAT:
 
 **Default task and leakage guard:** regression of ``flood_extent_sep08_14_km2``, the flood
 water still present in mid-September, from district size and population, province,
-and the flood observations of the three earlier windows. Four columns are kept in
+and the flood observations of the three earlier windows. Five columns are kept in
 ``frame`` but left out of ``X``:
 
-- ``district`` is an identifier.
+- ``district`` and ``census_district`` are identifiers.
 - ``pop_exposed_sep08_14`` and ``pop_exposed_share_sep08_14`` are computed from the target week's flood map.
 - ``flood_extent_change_sep01_07_to_sep08_14_km2`` equals the target minus a feature.
 
@@ -97,6 +99,7 @@ national row:
 - **Old district boundaries.** The boundaries are PCO boundaries in use in 2022. Karachi
   has six districts (Keamari is missing), and some newer districts may be merged into
   their parent districts.
+
 - **Source anomalies, kept as published:**
 
   - Musakhel (Balochistan) has ``pop_exposed_aug01_31`` = 329,598, which is more than its
@@ -105,10 +108,34 @@ national row:
     ``pop_exposed / pop_in_analysed_area``.
 
 - **Zeros are real values, not missing ones.** 12 districts show no flood water in
-  August and 18 show none in 08-14 Sep. There are no missing values.
+  August and 18 show none in 08-14 Sep. The only missing values are the 25 empty
+  ``census_district`` cells (Azad Jammu and Kashmir, Gilgit-Baltistan and Lehri).
 - **Small and skewed.** With 160 rows and a heavily right-skewed target, a few large
   Sindh districts dominate squared-error metrics. Consider a log1p transform and
   cross-validation grouped by province.
+
+**Joining with the census (pak_census_districts):** 16 districts have a different
+name in UNOSAT's table and in the Pakistan Bureau of Statistics census: 15 spellings (for example "D. I. Khan" and "Dera Ismail Khan",
+"Central Karachi" and "Karachi Central", "Leiah" and "Layyah") plus Shaheed Sikandarabad, the
+former name of Surab. ``census_district`` gives
+the census spelling for every row::
+
+    census = load_pak_census_districts(as_frame=True).frame
+    floods = load_pak_floods_2022(as_frame=True).frame
+    both = census.merge(floods, left_on="district", right_on="census_district",
+                        suffixes=("", "_unosat"))   # 135 of 136 census districts
+
+- 135 of the 136 census districts match, and the province agrees on every match.
+- No match: Keamari (census) was split from Karachi West in August 2020, after the
+  boundaries UNOSAT used. UNOSAT's Karachi districts do not line up with the census ones
+  (Keamari's area seems to fall mostly in UNOSAT's South Karachi), so treat the Karachi
+  pairs as approximate. Lehri (UNOSAT) is not a district in the 2023 census; it was
+  merged back, mainly into Sibi.
+- Azad Jammu and Kashmir and Gilgit-Baltistan have no ``census_district``: the published
+  2023 census results do not cover them.
+- A matching name does not guarantee identical boundaries. Compare ``area_km2`` with the
+  census before treating a pair as the same area; a few pairs differ a lot (for example
+  Karachi South, Karachi West, Kalat, Surab and Sibi).
 
 **Suggested tasks:**
 

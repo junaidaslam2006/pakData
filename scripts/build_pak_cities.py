@@ -39,7 +39,7 @@ GEONAME_COLS = [
 # GeoNames admin1 names are mostly used verbatim; two are expanded to official names.
 PROVINCE_RENAME = {
     "Islamabad": "Islamabad Capital Territory",
-    "Azad Kashmir": "Azad Kashmir",
+    "Azad Kashmir": "Azad Jammu and Kashmir",  # official name, same in every pakdata dataset
     "Punjab": "Punjab",
     "Sindh": "Sindh",
     "Khyber Pakhtunkhwa": "Khyber Pakhtunkhwa",

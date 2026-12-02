@@ -218,7 +218,10 @@ def build_city(city: str) -> pd.DataFrame:
 
     out = daily.join(wxd, how="left").reset_index()
     out.insert(1, "city", city)
-    out.insert(2, "province", geo.get("admin1", ""))
+    # GeoNames calls the capital territory "Islamabad"; use the official name that
+    # every other pakdata dataset uses.
+    admin1 = geo.get("admin1", "")
+    out.insert(2, "province", {"Islamabad": "Islamabad Capital Territory"}.get(admin1, admin1))
     out.insert(3, "latitude_deg", lat)
     out.insert(4, "longitude_deg", lon)
     # drop leading days before CAMS data starts (incl. the partial first day)
