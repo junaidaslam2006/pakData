@@ -1,0 +1,21 @@
+{
+  "id": "junaidaslam00/pakistan-census-2023-starter-eda-and-model",
+  "title": "Pakistan Census 2023 Starter EDA and Model",
+  "code_file": "pak_census_districts.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": false,
+  "enable_gpu": false,
+  "enable_internet": true,
+  "dataset_sources": [
+    "junaidaslam00/pakistan-census-2023-districts"
+  ],
+  "competition_sources": [],
+  "kernel_sources": [],
+  "keywords": [
+    "pakistan",
+    "beginner",
+    "data visualization",
+    "exploratory data analysis"
+  ]
+}

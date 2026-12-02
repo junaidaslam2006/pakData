@@ -1,0 +1,21 @@
+{
+  "id": "junaidaslam00/pakistan-crops-starter-eda-and-yield-trends",
+  "title": "Pakistan Crops Starter EDA and Yield Trends",
+  "code_file": "pak_crops.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": false,
+  "enable_gpu": false,
+  "enable_internet": true,
+  "dataset_sources": [
+    "junaidaslam00/pakistan-crop-production"
+  ],
+  "competition_sources": [],
+  "kernel_sources": [],
+  "keywords": [
+    "pakistan",
+    "beginner",
+    "data visualization",
+    "exploratory data analysis"
+  ]
+}

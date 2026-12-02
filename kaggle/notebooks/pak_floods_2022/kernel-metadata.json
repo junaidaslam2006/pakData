@@ -1,0 +1,21 @@
+{
+  "id": "junaidaslam00/pakistan-floods-2022-starter-eda-by-district",
+  "title": "Pakistan Floods 2022 Starter EDA by District",
+  "code_file": "pak_floods_2022.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": false,
+  "enable_gpu": false,
+  "enable_internet": true,
+  "dataset_sources": [
+    "junaidaslam00/pakistan-floods-2022-districts"
+  ],
+  "competition_sources": [],
+  "kernel_sources": [],
+  "keywords": [
+    "pakistan",
+    "beginner",
+    "data visualization",
+    "exploratory data analysis"
+  ]
+}

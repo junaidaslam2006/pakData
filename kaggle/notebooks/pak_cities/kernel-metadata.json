@@ -1,0 +1,21 @@
+{
+  "id": "junaidaslam00/pakistan-cities-starter-eda-and-classifier",
+  "title": "Pakistan Cities Starter EDA and Classifier",
+  "code_file": "pak_cities.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": false,
+  "enable_gpu": false,
+  "enable_internet": true,
+  "dataset_sources": [
+    "junaidaslam00/pakistan-cities-towns"
+  ],
+  "competition_sources": [],
+  "kernel_sources": [],
+  "keywords": [
+    "pakistan",
+    "beginner",
+    "data visualization",
+    "exploratory data analysis"
+  ]
+}

@@ -118,6 +118,10 @@ model = LinearRegression().fit(census.data.select_dtypes("number"), census.targe
 
 See [examples/quickstart.py](examples/quickstart.py) for four complete beginner exercises.
 
+## Starter notebooks
+
+One per dataset, with charts, a baseline model and the caveats, in [`kaggle/notebooks/`](kaggle/notebooks/). Run them on Kaggle: [kaggle.com/junaidaslam00/code](https://www.kaggle.com/junaidaslam00/code).
+
 ## Honest caveats (read the data cards)
 
 - **Weather and air quality are modelled data** (ERA5 reanalysis, CAMS), not ground-station measurements. The Gilgit and Skardu mountain grid cells are much wetter and colder than the valley towns.

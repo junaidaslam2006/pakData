@@ -1,0 +1,21 @@
+{
+  "id": "junaidaslam00/pakistan-economy-1960-2025-starter-eda",
+  "title": "Pakistan Economy 1960-2025 Starter EDA",
+  "code_file": "pak_economy.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": false,
+  "enable_gpu": false,
+  "enable_internet": true,
+  "dataset_sources": [
+    "junaidaslam00/pakistan-economy-1960-2025"
+  ],
+  "competition_sources": [],
+  "kernel_sources": [],
+  "keywords": [
+    "pakistan",
+    "beginner",
+    "data visualization",
+    "exploratory data analysis"
+  ]
+}

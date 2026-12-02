@@ -1,0 +1,21 @@
+{
+  "id": "junaidaslam00/pakistan-earthquakes-starter-eda-and-map",
+  "title": "Pakistan Earthquakes Starter EDA and Map",
+  "code_file": "pak_earthquakes.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": false,
+  "enable_gpu": false,
+  "enable_internet": true,
+  "dataset_sources": [
+    "junaidaslam00/pakistan-earthquakes-1973-2025"
+  ],
+  "competition_sources": [],
+  "kernel_sources": [],
+  "keywords": [
+    "pakistan",
+    "beginner",
+    "data visualization",
+    "exploratory data analysis"
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "id": "junaidaslam00/pakistan-weather-starter-eda-and-forecast-baseline",
+  "title": "Pakistan Weather Starter EDA and Forecast Baseline",
+  "code_file": "pak_weather.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": false,
+  "enable_gpu": false,
+  "enable_internet": true,
+  "dataset_sources": [
+    "junaidaslam00/pakistan-weather-daily"
+  ],
+  "competition_sources": [],
+  "kernel_sources": [],
+  "keywords": [
+    "pakistan",
+    "beginner",
+    "data visualization",
+    "exploratory data analysis"
+  ]
+}

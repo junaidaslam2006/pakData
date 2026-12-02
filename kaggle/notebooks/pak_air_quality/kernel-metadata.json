@@ -1,0 +1,21 @@
+{
+  "id": "junaidaslam00/pakistan-smog-pm25-starter-eda-and-baseline",
+  "title": "Pakistan Smog PM25 Starter EDA and Baseline",
+  "code_file": "pak_air_quality.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": false,
+  "enable_gpu": false,
+  "enable_internet": true,
+  "dataset_sources": [
+    "junaidaslam00/pakistan-air-quality-pm25"
+  ],
+  "competition_sources": [],
+  "kernel_sources": [],
+  "keywords": [
+    "pakistan",
+    "beginner",
+    "data visualization",
+    "exploratory data analysis"
+  ]
+}
