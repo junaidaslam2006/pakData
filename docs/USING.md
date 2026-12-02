@@ -15,10 +15,6 @@ Methods marked ✅ were tested end to end on 2026-11-30.
 from pakdata import load_pak_census_districts
 X, y = load_pak_census_districts(return_X_y=True)
 
-# ✅ scikit-learn only (OpenML; 6 of 8 datasets, IDs in the README)
-from sklearn.datasets import fetch_openml
-census = fetch_openml(data_id=48264, as_frame=True)
-
 # ✅ Hugging Face datasets
 from datasets import load_dataset
 ds = load_dataset("junaid008/pak_census_districts", split="train")

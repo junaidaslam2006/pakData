@@ -25,8 +25,9 @@ GH = "https://github.com/junaidaslam2006/pakData"
 HF_USER = "junaid008"
 KAGGLE_USER = "junaidaslam00"
 DOI = "10.5281/zenodo.24662545"
-OPENML = {"pak_census_districts": 48264, "pak_economy": 48265, "pak_cities": 48266,
-          "pak_crops": 48267, "pak_floods_2022": 48268, "pak_earthquakes": 48270}
+# OpenML lost every upload after 2026-11-09 (incl. ours: 48264-48268, 48270); fill this in
+# again after re-uploading.
+OPENML: dict = {}
 LICENSE_URL = {
     "CC BY 4.0": "https://creativecommons.org/licenses/by/4.0/",
     "CC BY-SA 4.0": "https://creativecommons.org/licenses/by-sa/4.0/",

@@ -25,6 +25,10 @@ Fixes found after launch: the datasets now fit together. No measured value chang
 - `pak_cities` data card: join other datasets on `ascii_name` (plain spelling such as
   "Muzaffarabad"), not `name` (which keeps accents).
 - Build scripts updated so a fresh rebuild produces exactly these files.
+- OpenML links removed for now: OpenML lost every dataset uploaded after 9 November 2026,
+  including the pakdata copies (IDs 48264-48268, 48270). They will be re-uploaded when
+  OpenML accepts uploads again.
+- Kaggle copies of the three changed datasets updated to 0.1.2.
 
 ## 0.1.1 (2026-11-30)
 

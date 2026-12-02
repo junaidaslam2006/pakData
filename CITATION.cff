@@ -14,7 +14,7 @@ url: "https://pypi.org/project/pakdata/"
 abstract: >-
   pakdata provides real, openly licensed Pakistan-specific datasets (weather, air quality,
   the 2023 census, economy, crops, earthquakes, the 2022 floods and cities) with a
-  scikit-learn style API, plus mirrors on Hugging Face, Kaggle and OpenML. Every value
+  scikit-learn style API, plus mirrors on Hugging Face and Kaggle. Every value
   comes from a named public source; each dataset ships with a reproducible build script
   and a data card.
 keywords:
