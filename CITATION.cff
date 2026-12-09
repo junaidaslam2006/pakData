@@ -5,18 +5,19 @@ type: software
 authors:
   - given-names: Junaid
     family-names: Ahmad
-version: 0.1.2
-date-released: 2026-12-02
+version: 0.2.0
+date-released: 2026-12-09
 doi: 10.5281/zenodo.24662545
 license: MIT
 repository-code: "https://github.com/junaidaslam2006/pakData"
 url: "https://pypi.org/project/pakdata/"
 abstract: >-
-  pakdata provides real, openly licensed Pakistan-specific datasets (weather, air quality,
-  the 2023 census, economy, crops, earthquakes, the 2022 floods and cities) with a
-  scikit-learn style API, plus mirrors on Hugging Face and Kaggle. Every value
-  comes from a named public source; each dataset ships with a reproducible build script
-  and a data card.
+  pakdata provides 33 openly licensed Pakistan-specific datasets for machine learning
+  (climate, air quality, rivers, disasters, health, census, population, gender,
+  poverty, economy, food prices, trade, language, speech, cricket and films) with a
+  scikit-learn style API, plus mirrors on Hugging Face and Kaggle. 31 datasets come
+  from named public sources; two were contributed by the author and prepared with AI
+  assistance. Each dataset ships with a build script and a data card.
 keywords:
   - Pakistan
   - datasets

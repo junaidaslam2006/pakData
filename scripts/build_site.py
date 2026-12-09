@@ -33,8 +33,14 @@ LICENSE_URL = {
     "CC BY-SA 4.0": "https://creativecommons.org/licenses/by-sa/4.0/",
     "US Public Domain": "https://www.usgs.gov/information-policies-and-instructions/copyrights-and-credits",
     "PBS": "https://www.pbs.gov.pk/data-dissemination/",
+    "CC0 1.0": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "ODC-BY": "https://opendatacommons.org/licenses/by/1-0/",
+    "CC BY 3.0 IGO": "https://creativecommons.org/licenses/by/3.0/igo/",
+    "CC BY-IGO": "https://creativecommons.org/licenses/by/3.0/igo/",
+    "CEMS-FLOODS": "https://ewds.climate.copernicus.eu/licences/cems-floods",
+    "MIT": "https://opensource.org/license/mit",
 }
-FIXED_COVERAGE = {"pak_census_districts": "2023", "pak_floods_2022": "2022-08-01/2022-09-14"}
+FIXED_COVERAGE = {"pak_census_districts": "2023", "pak_floods_2022": "2022-08-01/2022-09-14", "pak_glof_events": "1661/2025"}
 
 OUT = ROOT / "docs"
 
@@ -56,7 +62,7 @@ def coverage(name, df):
 
 
 def links(name):
-    out = [("pakdata (Python)", f"{GH}#datasets-snapshot-202611"),
+    out = [("pakdata (Python)", f"{GH}#datasets"),
            ("Hugging Face", f"https://huggingface.co/datasets/{HF_USER}/{name}"),
            ("Kaggle", f"https://www.kaggle.com/datasets/{KAGGLE_USER}/{KAGGLE[name][0]}")]
     if name in OPENML:
@@ -165,7 +171,8 @@ X, y = load_{name}(return_X_y=True)</pre>
     index = f"""
 <h1>pak<span>data</span> 🇵🇰</h1>
 <p class="lead">Real, openly licensed Pakistan-specific datasets for machine learning, with a scikit-learn style API.
-Every value comes from a named public source: Pakistan Bureau of Statistics, World Bank, FAO, USGS, UNOSAT, Copernicus and GeoNames.</p>
+31 datasets come from named public sources (Pakistan Bureau of Statistics, World Bank, WHO, UNICEF, UNDP, WFP, FAO, USGS, UNOSAT, Copernicus and others);
+two, pak_pashto_roman and pak_urdu_voice, were contributed by the author and prepared with AI assistance.</p>
 <pre>pip install pakdata
 
 from pakdata import load_pak_census_districts
@@ -179,7 +186,8 @@ X, y = load_pak_census_districts(return_X_y=True)</pre>
     (OUT / "index.html").write_text(
         page("pakdata: Pakistan datasets for machine learning", index, "",
              "Real, open Pakistan-specific datasets for machine learning: weather, air quality, census 2023, "
-             "economy, crops, earthquakes, 2022 floods, cities."),
+             "economy, health, dengue, gender, poverty, food prices, rivers, floods, earthquakes, cricket, "
+             "Urdu, Pashto and Sindhi text, and Urdu speech."),
         encoding="utf-8")
     print(f"wrote {OUT / 'index.html'} and {len(cards)} dataset pages")
 

@@ -33,6 +33,12 @@ LICENSE_MAP = {
     "CC BY-SA 4.0": ("cc-by-sa-4.0", None),
     "US Public Domain": ("other", "us-government-public-domain"),
     "PBS": ("other", "pbs-open-government-licence"),
+    "CC0 1.0": ("cc0-1.0", None),
+    "ODC-BY": ("odc-by", None),
+    "MIT": ("mit", None),
+    "CC BY 3.0 IGO": ("other", "cc-by-3.0-igo"),
+    "CC BY-IGO": ("other", "cc-by-3.0-igo"),
+    "CEMS-FLOODS": ("other", "cems-floods-licence-and-cc-by-4.0"),
 }
 
 TAGS = {
@@ -44,7 +50,41 @@ TAGS = {
     "pak_earthquakes": ["earthquakes", "seismology", "geoscience", "usgs"],
     "pak_floods_2022": ["floods", "disaster", "climate", "satellite", "humanitarian"],
     "pak_cities": ["geography", "cities", "population", "geonames"],
+    "pak_child_women_indicators": ["unicef", "child-health", "maternal-health", "immunization", "time-series"],
+    "pak_conflict_events": ["conflict", "political-violence", "ucdp", "peace-research"],
+    "pak_cricket_matches": ["cricket", "sports", "psl", "cricsheet"],
+    "pak_dengue": ["health", "dengue", "epidemiology", "time-series"],
+    "pak_disaster_displacement": ["disaster", "displacement", "floods", "humanitarian", "idmc"],
+    "pak_electricity_mix": ["energy", "electricity", "emissions", "time-series", "ember"],
+    "pak_emission_sources": ["climate", "emissions", "greenhouse-gas", "climate-trace", "geography"],
+    "pak_films": ["film", "cinema", "wikidata", "culture"],
+    "pak_food_prices": ["food-prices", "inflation", "time-series", "wfp", "food-security"],
+    "pak_gender_indicators": ["gender", "world-bank", "south-asia", "panel-data", "time-series"],
+    "pak_glof_events": ["glaciers", "floods", "natural-hazards", "climate", "geoscience"],
+    "pak_hdi_gender_panel": ["human-development", "gender", "undp", "development", "time-series"],
+    "pak_health_indicators": ["health", "who", "public-health", "time-series", "vaccination"],
+    "pak_macro_monthly": ["economics", "inflation", "world-bank", "time-series", "exchange-rates"],
+    "pak_pashto_roman": ["pashto", "transliteration", "roman-script", "nlp", "low-resource"],
+    "pak_population_projections": ["demographics", "population", "fertility", "time-series", "united-nations"],
+    "pak_river_discharge": ["hydrology", "rivers", "floods", "glofas", "time-series"],
+    "pak_roman_urdu_hate_speech": ["hate-speech", "roman-urdu", "text-classification", "nlp", "twitter"],
+    "pak_roman_urdu_sentiment": ["nlp", "sentiment-analysis", "roman-urdu", "text-classification", "uci"],
+    "pak_solar_radiation": ["solar-energy", "renewable-energy", "climate", "time-series", "world-bank"],
+    "pak_subnational_poverty": ["poverty", "inequality", "world-bank", "household-survey", "development"],
+    "pak_topic_3lang": ["nlp", "text-classification", "urdu", "pashto", "sindhi"],
+    "pak_trade_partners": ["trade", "economics", "exports", "time-series", "comtrade"],
+    "pak_urban_centres": ["urbanization", "cities", "population", "ghsl", "remote-sensing"],
+    "pak_urdu_voice": ["audio", "speech", "urdu", "mfcc", "audio-classification"],
 }
+
+
+# Datasets contributed by the pakdata author (own recordings / own lists), not public sources.
+AUTHOR_DATASETS = {"pak_pashto_roman", "pak_urdu_voice"}
+
+
+# Non-English datasets and non-tabular tasks (default: English, tabular-*)
+LANGS = {"pak_roman_urdu_sentiment": ["ur", "en"], "pak_roman_urdu_hate_speech": ["ur", "en"], "pak_pashto_roman": ["ps", "ur"], "pak_topic_3lang": ["ur", "ps", "sd"], "pak_urdu_voice": ["ur"]}
+HF_TASK = {"pak_roman_urdu_sentiment": "text-classification", "pak_roman_urdu_hate_speech": "text-classification", "pak_pashto_roman": "translation", "pak_topic_3lang": "text-classification", "pak_urdu_voice": "tabular-classification"}
 
 
 def hf_license(lic: str):
@@ -73,6 +113,7 @@ def card(name: str, user: str, b) -> str:
     lic_id, lic_name = hf_license(info.license)
     task = "tabular-classification" if info.task == "classification" else (
         "time-series-forecasting" if info.task == "time-series" else "tabular-regression")
+    task = HF_TASK.get(name, task)
     meta = [
         "---",
         f"license: {lic_id}",
@@ -81,20 +122,23 @@ def card(name: str, user: str, b) -> str:
         meta += [f"license_name: {lic_name}", f"license_link: {GITHUB}/blob/main/DATA_LICENSES.md"]
     meta += [
         f"pretty_name: {yaml_str(info.title)}",
-        "language:\n- en",
+        "language:\n" + "\n".join(f"- {l}" for l in LANGS.get(name, ["en"])),
         f"task_categories:\n- {task}",
-        "tags:\n" + "\n".join(f"- {t}" for t in ["pakistan", "pakdata", "tabular", *TAGS.get(name, [])]),
+        "tags:\n" + "\n".join(f"- {t}" for t in ["pakistan", "pakdata", *([] if HF_TASK.get(name, "tabular").startswith(("text", "translation")) else ["tabular"]), *TAGS.get(name, [])]),
         f"size_categories:\n- {size_category(len(b.frame))}",
         "configs:\n- config_name: default\n  data_files:\n  - split: train\n    path: data/train.parquet",
         "---",
     ]
     features = ", ".join(f"`{c}`" for c in b.feature_names)
     excluded = [c for c in b.frame.columns if c not in b.feature_names and c != info.default_target]
+    # Datasets contributed by the author are not "public source" data; say only what is true.
+    provenance = ("Every value comes from the source named below." if name in AUTHOR_DATASETS else
+                  "Every value comes from the named public source below; nothing is synthetic or AI-generated.")
     body = f"""
 # {info.title}
 
 Part of **[pakdata]({GITHUB})**, a collection of real, openly licensed Pakistan-specific datasets for machine learning.
-Every value comes from the named public source below; nothing is synthetic or AI-generated.
+{provenance}
 
 | | |
 |---|---|
@@ -168,11 +212,26 @@ def stage(name: str, user: str, out: Path) -> Path:
     return d
 
 
+def check_voice_audio(path) -> None:
+    """Refuse to publish pak_urdu_voice unless the audio zip matches the loader's AUDIO_SHA256."""
+    import hashlib
+
+    from pakdata._datasets import pak_urdu_voice as voice
+
+    if not path:
+        raise SystemExit("publishing pak_urdu_voice needs --voice-audio path/to/pak_urdu_voice_audio.zip")
+    digest = hashlib.sha256(Path(path).read_bytes()).hexdigest()
+    if digest != voice.AUDIO_SHA256:
+        raise SystemExit(f"{path} has sha256 {digest}, but AUDIO_SHA256 in the loader is {voice.AUDIO_SHA256}")
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--publish", action="store_true", help="upload to the Hub (default: dry run)")
     ap.add_argument("--only", nargs="*", help="dataset names (default: all)")
     ap.add_argument("--out", default=str(ROOT / "hf_staging"), help="local staging folder")
+    ap.add_argument("--voice-audio", help="pak_urdu_voice_audio.zip from build_pak_urdu_voice.py --audio-out; "
+                    "uploaded next to pak_urdu_voice so fetch_pak_urdu_voice_audio() can download it")
     args = ap.parse_args()
 
     from huggingface_hub import HfApi
@@ -180,13 +239,20 @@ def main():
     api = HfApi()
     user = api.whoami()["name"]
     out = Path(args.out)
-    for name in args.only or sorted(_REGISTRY):
+    names = args.only or sorted(_REGISTRY)
+    if args.publish and "pak_urdu_voice" in names:
+        check_voice_audio(args.voice_audio)  # fail before anything is uploaded
+    for name in names:
         d = stage(name, user, out)
         repo = f"{user}/{name}"
         if not args.publish:
             print(f"[dry run] {repo}: staged {d}")
             continue
         api.create_repo(repo, repo_type="dataset", exist_ok=True)
+        if name == "pak_urdu_voice":
+            api.upload_file(path_or_fileobj=args.voice_audio, path_in_repo="pak_urdu_voice_audio.zip",
+                            repo_id=repo, repo_type="dataset",
+                            commit_message=f"pakdata {pakdata.__version__}: pak_urdu_voice audio")
         api.upload_folder(repo_id=repo, repo_type="dataset", folder_path=str(d),
                           commit_message=f"pakdata {pakdata.__version__}: {name}")
         print(f"{name}: https://huggingface.co/datasets/{repo}")

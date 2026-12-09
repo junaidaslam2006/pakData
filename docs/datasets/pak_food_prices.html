@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pakistan monthly retail food and fuel prices (WFP), 18 commodities in 5 cities, 2004-01 to 2026-10 | pakdata</title><meta name="description" content="Pakistan monthly retail food and fuel prices (WFP), 18 commodities in 5 cities, 2004-01 to 2026-10. 14,430 rows. Free download, CC BY 3.0 IGO.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&family=IBM+Plex+Sans:wght@400;600&family=IBM+Plex+Mono&display=swap"><style>
+:root{--bg:#f6f7f4;--surface:#fff;--sunk:#eef0ea;--fg:#18201b;--muted:#5b665e;--line:#dde1d8;--accent:#0b6b3a;--accent-soft:#e2efe6}
+@media (prefers-color-scheme:dark){:root{--bg:#0f1411;--surface:#161d18;--sunk:#1c2520;--fg:#e6ece7;--muted:#9aa79e;--line:#2a352e;--accent:#4cc98a;--accent-soft:#19352a;color-scheme:dark}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 "IBM Plex Sans","Segoe UI",system-ui,sans-serif}
+.wrap{max-width:980px;margin:0 auto;padding:28px max(16px,env(safe-area-inset-left)) 56px}
+h1,h2{font-family:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;letter-spacing:-.01em;line-height:1.2;text-wrap:balance}
+h1{font-size:2.2rem;margin:.2em 0}h1 span{color:var(--accent)}
+a{color:var(--accent)}code,pre{font-family:"IBM Plex Mono",Consolas,monospace;font-size:.86rem}
+pre{background:var(--sunk);border:1px solid var(--line);border-radius:8px;padding:12px;overflow-x:auto}
+.lead{color:var(--muted);max-width:62ch}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:14px;margin-top:18px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px;display:flex;flex-direction:column;gap:6px}
+.card h3{margin:0;font-size:1rem}.meta{color:var(--muted);font-size:.85rem}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}.chip{font-size:.8rem;padding:2px 10px;border-radius:999px;background:var(--accent-soft)}
+table{border-collapse:collapse;font-size:.9rem}td,th{border-bottom:1px solid var(--line);padding:6px 10px;text-align:left;vertical-align:top}
+.descr{white-space:pre-wrap;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px;font-size:.82rem;overflow-x:auto}
+</style><script type="application/ld+json">{
+  "@context": "https://schema.org/",
+  "@type": "Dataset",
+  "name": "Pakistan monthly retail food and fuel prices (WFP), 18 commodities in 5 cities, 2004-01 to 2026-10",
+  "description": ".. _pak_food_prices_dataset:\n\nPakistan monthly retail food and fuel prices (WFP), 5 cities, 2004-2026\n-----------------------------------------------------------------------\n\nThe World Food Programme (WFP) tracks what staple foods cost in local markets around\nthe world. For Pakistan, its price database holds monthly retail prices for wheat,\nwheat flour, rice, pulses, cooking oil, ghee, sugar, milk, eggs, chicken, diesel and\npetrol, plus the daily wage of an unskilled labourer, in five large cities: Karachi,\nLahore, Multan, Peshawar and Quetta. The figures come from the Pakistan Bureau of\nStatistics, partly via FAO's food price monitoring (FPMA/GIEWS). Wheat flour and\nbasmati rice go back to January 2004; most other items start in 2013-2015. One row is\none price: a commodity in a city in a month.\n\n**Data Set Characteristics:**\n\n:Number of Instances: 14,430 monthly price observations (every row of WFP's file)\n:Number of Attributes: 9 features (5 categorical, 4 numeric) + target; the frame has 12 columns\n:Default target: ``price_pkr`` (retail price in Pakistani rupees per ``unit``)\n:Time coverage: monthly, 2004-01 to 2026-10 (WFP dates every month on the 15th); the start year differs by commodity, see below\n:Geographic coverage: 5 cities in 4 provinces: Karachi (Sindh), Lahore and Multan (Punjab), Peshawar (Khyber Pakhtunkhwa), Quetta (Balochistan). No Islamabad Capital Territory, Gilgit-Baltistan or Azad Jammu and Kashmir markets.\n:Source: World Food Programme (WFP), VAM food price database, dataset \"Pakistan - Food Prices\", published by WFP on the Humanitarian Data Exchange: https://data.humdata.org/dataset/wfp-food-prices-for-pakistan, file ``wfp_food_prices_pak.csv`` (https://data.humdata.org/dataset/125455ff-c8a8-4f4b-9190-bf0e84559dc7/resource/8cf7a8a2-58a1-4c3f-bafe-f38af68d971b/download/wfp_food_prices_pak.csv). HDX lists the underlying sources as FPMA, Pakistan Bureau of Statistics, and Pakistan Bureau of Statistics via FAO GIEWS.\n:License: Creative Commons Attribution for Intergovernmental Organisations 3.0 (CC BY-IGO 3.0), http://creativecommons.org/licenses/by/3.0/igo/legalcode (licence returned by the HDX CKAN API for this dataset). Attribution to WFP is required; no share-alike obligation.\n:Snapshot: 2026.12 (retrieved 2026-12-08; HDX resource last modified 2026-11-22)\n\n**Columns:**\n\n- ``date`` (datetime): month of the observation, always the 15th as in the source (raw date, so not a feature)\n- ``year`` (int): calendar year of ``date``\n- ``month`` (int, 1-12): calendar month of ``date``\n- ``province`` (category): province of the city. WFP spells these in capitals; mapping:\n  ``BALOCHISTAN`` -> Balochistan, ``KHYBER PAKHTUNKHWA`` -> Khyber Pakhtunkhwa,\n  ``PUNJAB`` -> Punjab, ``SINDH`` -> Sindh\n- ``city`` (category): market name (WFP's ``market``; the same as its ``admin2``)\n- ``latitude_deg``, ``longitude_deg`` (decimal degrees): market coordinates given by WFP (one point per city)\n- ``category`` (category): WFP commodity group, e.g. \"cereals and tubers\", \"pulses and nuts\", \"non-food\"\n- ``commodity`` (category): item name as spelled by WFP, e.g. \"Wheat flour\", \"Rice (coarse)\", \"Fuel (diesel)\"\n- ``unit`` (category): unit the price refers to: ``KG``, ``L`` (litre), ``Dozen`` (eggs) or ``Day`` (wage). Each commodity has exactly one unit.\n- ``price_pkr`` (PKR per unit): retail price, as published\n- ``price_usd`` (USD per unit): WFP's conversion of ``price_pkr`` to US dollars, rounded to cents. It is the target divided by an exchange rate, so it is excluded from the features.\n\nRows per commodity (all 5 cities together) and first month:\n\n- Wheat flour 1,370 and Rice (basmati, broken) 1,370, from 2004-01 (complete: 274 months x 5 cities)\n- Rice (coarse) 1,248 and Wheat 1,147, from 2006-01 (Quetta wheat has only 147 months)\n- Ghee (artificial) 810, Oil (cooking) 812, Poultry 812, Sugar 812, from 2013-01\n- Eggs 718, Lentils (masur) 733, Wage (non-qualified labour, non-agricultural) 733, from 2013-09\n- Beans(mash) 745 and Fuel (diesel) 770, from 2014-01\n- Fuel (petrol-gasoline) 715 and Milk 685, from 2014-12; Lentils (moong) 695, from 2015-04\n- Salt 205, 2014-12 to 2018-04 only (discontinued)\n- Lentils (gram) 50, from 2026-01 only\n\n**Default task and leakage guard:** regression of ``price_pkr`` from the commodity,\nits unit and category, the city (and its province and coordinates), the year and the\nmonth. Two columns are kept in ``frame`` but left out of ``X``:\n\n- ``date`` is the raw date; ``year`` and ``month`` carry the same information as numbers.\n- ``price_usd`` is the target converted to dollars.\n\nSanity check, run on this snapshot with one-hot-encoded features:\n\n- Shuffled 5-fold cross-validation: R^2 about 0.82 for LinearRegression and 0.998 for\n  RandomForestRegressor (200 trees). A naive baseline that predicts each commodity's",
+  "url": "https://junaidaslam2006.github.io/pakData/datasets/pak_food_prices.html",
+  "sameAs": [
+    "https://huggingface.co/datasets/junaid008/pak_food_prices",
+    "https://www.kaggle.com/datasets/junaidaslam00/pakistan-food-prices-2004-2026"
+  ],
+  "keywords": [
+    "Pakistan",
+    "machine learning",
+    "open data",
+    "food-prices",
+    "inflation",
+    "time-series",
+    "wfp",
+    "food-security"
+  ],
+  "license": "https://creativecommons.org/licenses/by/3.0/igo/",
+  "isAccessibleForFree": true,
+  "creator": {
+    "@type": "Organization",
+    "name": "World Food Programme"
+  },
+  "citation": "World Food Programme (WFP). Pakistan - Food Prices (WFP VAM food price database; sources: FAO FPMA/GIEWS, Pakistan Bureau of Statistics). Humanitarian Data Exchange: https://data.humdata.org/dataset/wfp-food-prices-for-pakistan, retrieved 2026-12-08. Licence: Creative Commons Attribution for Intergovernmental Organisations 3.0 (CC BY-IGO 3.0), http://creativecommons.org/licenses/by/3.0/igo/legalcode. Changes: province names standardised, columns renamed, year/month added, constant and identifier columns dropped (pakdata snapshot 2026.12). WFP does not endorse this version.",
+  "version": "2026.12",
+  "spatialCoverage": {
+    "@type": "Place",
+    "name": "Pakistan"
+  },
+  "includedInDataCatalog": {
+    "@type": "DataCatalog",
+    "name": "pakdata",
+    "url": "https://junaidaslam2006.github.io/pakData"
+  },
+  "isPartOf": {
+    "@type": "SoftwareSourceCode",
+    "name": "pakdata",
+    "codeRepository": "https://github.com/junaidaslam2006/pakData",
+    "identifier": "https://doi.org/10.5281/zenodo.24662545"
+  },
+  "distribution": [
+    {
+      "@type": "DataDownload",
+      "encodingFormat": "text/csv",
+      "contentUrl": "https://huggingface.co/datasets/junaid008/pak_food_prices/resolve/main/csv/pak_food_prices.csv"
+    },
+    {
+      "@type": "DataDownload",
+      "encodingFormat": "application/vnd.apache.parquet",
+      "contentUrl": "https://huggingface.co/datasets/junaid008/pak_food_prices/resolve/main/data/train.parquet"
+    },
+    {
+      "@type": "DataDownload",
+      "encodingFormat": "application/gzip",
+      "contentUrl": "https://raw.githubusercontent.com/junaidaslam2006/pakData/main/pakdata/data/pak_food_prices.csv.gz"
+    }
+  ],
+  "temporalCoverage": "2004-01-15/2026-10-15"
+}</script></head>
+<body><div class="wrap">
+<p><a href="../index.html">← pakdata</a></p>
+<h1>Pakistan monthly retail food and fuel prices (WFP), 18 commodities in 5 cities, 2004-01 to 2026-10</h1>
+<div class="chips"><span class="chip">14,430 rows</span><span class="chip">target: price_pkr</span>
+<span class="chip">CC BY 3.0 IGO</span><span class="chip">snapshot 2026.12</span></div>
+<p class="lead">Source: World Food Programme (WFP) VAM food price database, &#x27;Pakistan - Food Prices&#x27;, via HDX (underlying sources: FAO FPMA/GIEWS and Pakistan Bureau of Statistics)</p>
+<p>Get it: <a href="https://github.com/junaidaslam2006/pakData#datasets">pakdata (Python)</a> · <a href="https://huggingface.co/datasets/junaid008/pak_food_prices">Hugging Face</a> · <a href="https://www.kaggle.com/datasets/junaidaslam00/pakistan-food-prices-2004-2026">Kaggle</a> · <a href="https://huggingface.co/datasets/junaid008/pak_food_prices/resolve/main/csv/pak_food_prices.csv">CSV</a></p>
+<h2>Load it</h2>
+<pre>pip install pakdata
+
+from pakdata import load_pak_food_prices
+X, y = load_pak_food_prices(return_X_y=True)</pre>
+<p>More ways (pandas, Polars, DuckDB, PyTorch, R, Excel, JavaScript): <a href="https://github.com/junaidaslam2006/pakData/blob/main/docs/USING.md">usage guide</a>.</p>
+<h2>Data card</h2>
+<div class="descr">.. _pak_food_prices_dataset:
+
+Pakistan monthly retail food and fuel prices (WFP), 5 cities, 2004-2026
+-----------------------------------------------------------------------
+
+The World Food Programme (WFP) tracks what staple foods cost in local markets around
+the world. For Pakistan, its price database holds monthly retail prices for wheat,
+wheat flour, rice, pulses, cooking oil, ghee, sugar, milk, eggs, chicken, diesel and
+petrol, plus the daily wage of an unskilled labourer, in five large cities: Karachi,
+Lahore, Multan, Peshawar and Quetta. The figures come from the Pakistan Bureau of
+Statistics, partly via FAO&#x27;s food price monitoring (FPMA/GIEWS). Wheat flour and
+basmati rice go back to January 2004; most other items start in 2013-2015. One row is
+one price: a commodity in a city in a month.
+
+**Data Set Characteristics:**
+
+:Number of Instances: 14,430 monthly price observations (every row of WFP&#x27;s file)
+:Number of Attributes: 9 features (5 categorical, 4 numeric) + target; the frame has 12 columns
+:Default target: ``price_pkr`` (retail price in Pakistani rupees per ``unit``)
+:Time coverage: monthly, 2004-01 to 2026-10 (WFP dates every month on the 15th); the start year differs by commodity, see below
+:Geographic coverage: 5 cities in 4 provinces: Karachi (Sindh), Lahore and Multan (Punjab), Peshawar (Khyber Pakhtunkhwa), Quetta (Balochistan). No Islamabad Capital Territory, Gilgit-Baltistan or Azad Jammu and Kashmir markets.
+:Source: World Food Programme (WFP), VAM food price database, dataset &quot;Pakistan - Food Prices&quot;, published by WFP on the Humanitarian Data Exchange: https://data.humdata.org/dataset/wfp-food-prices-for-pakistan, file ``wfp_food_prices_pak.csv`` (https://data.humdata.org/dataset/125455ff-c8a8-4f4b-9190-bf0e84559dc7/resource/8cf7a8a2-58a1-4c3f-bafe-f38af68d971b/download/wfp_food_prices_pak.csv). HDX lists the underlying sources as FPMA, Pakistan Bureau of Statistics, and Pakistan Bureau of Statistics via FAO GIEWS.
+:License: Creative Commons Attribution for Intergovernmental Organisations 3.0 (CC BY-IGO 3.0), http://creativecommons.org/licenses/by/3.0/igo/legalcode (licence returned by the HDX CKAN API for this dataset). Attribution to WFP is required; no share-alike obligation.
+:Snapshot: 2026.12 (retrieved 2026-12-08; HDX resource last modified 2026-11-22)
+
+**Columns:**
+
+- ``date`` (datetime): month of the observation, always the 15th as in the source (raw date, so not a feature)
+- ``year`` (int): calendar year of ``date``
+- ``month`` (int, 1-12): calendar month of ``date``
+- ``province`` (category): province of the city. WFP spells these in capitals; mapping:
+  ``BALOCHISTAN`` -&gt; Balochistan, ``KHYBER PAKHTUNKHWA`` -&gt; Khyber Pakhtunkhwa,
+  ``PUNJAB`` -&gt; Punjab, ``SINDH`` -&gt; Sindh
+- ``city`` (category): market name (WFP&#x27;s ``market``; the same as its ``admin2``)
+- ``latitude_deg``, ``longitude_deg`` (decimal degrees): market coordinates given by WFP (one point per city)
+- ``category`` (category): WFP commodity group, e.g. &quot;cereals and tubers&quot;, &quot;pulses and nuts&quot;, &quot;non-food&quot;
+- ``commodity`` (category): item name as spelled by WFP, e.g. &quot;Wheat flour&quot;, &quot;Rice (coarse)&quot;, &quot;Fuel (diesel)&quot;
+- ``unit`` (category): unit the price refers to: ``KG``, ``L`` (litre), ``Dozen`` (eggs) or ``Day`` (wage). Each commodity has exactly one unit.
+- ``price_pkr`` (PKR per unit): retail price, as published
+- ``price_usd`` (USD per unit): WFP&#x27;s conversion of ``price_pkr`` to US dollars, rounded to cents. It is the target divided by an exchange rate, so it is excluded from the features.
+
+Rows per commodity (all 5 cities together) and first month:
+
+- Wheat flour 1,370 and Rice (basmati, broken) 1,370, from 2004-01 (complete: 274 months x 5 cities)
+- Rice (coarse) 1,248 and Wheat 1,147, from 2006-01 (Quetta wheat has only 147 months)
+- Ghee (artificial) 810, Oil (cooking) 812, Poultry 812, Sugar 812, from 2013-01
+- Eggs 718, Lentils (masur) 733, Wage (non-qualified labour, non-agricultural) 733, from 2013-09
+- Beans(mash) 745 and Fuel (diesel) 770, from 2014-01
+- Fuel (petrol-gasoline) 715 and Milk 685, from 2014-12; Lentils (moong) 695, from 2015-04
+- Salt 205, 2014-12 to 2018-04 only (discontinued)
+- Lentils (gram) 50, from 2026-01 only
+
+**Default task and leakage guard:** regression of ``price_pkr`` from the commodity,
+its unit and category, the city (and its province and coordinates), the year and the
+month. Two columns are kept in ``frame`` but left out of ``X``:
+
+- ``date`` is the raw date; ``year`` and ``month`` carry the same information as numbers.
+- ``price_usd`` is the target converted to dollars.
+
+Sanity check, run on this snapshot with one-hot-encoded features:
+
+- Shuffled 5-fold cross-validation: R^2 about 0.82 for LinearRegression and 0.998 for
+  RandomForestRegressor (200 trees). A naive baseline that predicts each commodity&#x27;s
+  mean price reaches R^2 about 0.72. The shuffled score is optimistic: the forest
+  interpolates between neighbouring months of the same series.
+- Honest time split (train 2004-2023, test 2024-01 to 2026-10, 2,770 rows):
+  RandomForestRegressor R^2 = 0.93, MAE = 50 PKR. The commodity-mean baseline
+  gets R^2 = 0.39.
+- The naive persistence forecast (last month&#x27;s price for the same city and commodity)
+  reaches R^2 = 0.994 and MAE = 10.5 PKR on the 2,765 rows of 2024-2026 that follow a
+  directly preceding month. Any forecasting model has to beat it.
+
+If you pick ``target=&quot;price_usd&quot;``, remove ``price_pkr`` from the features yourself,
+because it is in ``X`` in that case.
+
+**How it was built:** ``scripts/build_pak_food_prices.py`` takes these steps:
+
+1. Read the dataset record from the HDX CKAN API and check that its licence is still
+   ``cc-by-igo`` and that the publisher is the WFP organisation.
+2. Download the &quot;Pakistan - Food Prices&quot; CSV from HDX (WFP&#x27;s own release channel).
+3. Check the 16 column names. Drop the HXL hashtag row if present (the 2026-11 file has
+   none). Check that ``priceflag`` is always &quot;actual&quot;, ``pricetype`` always &quot;Retail&quot;,
+   ``currency`` always &quot;PKR&quot;, and ``admin2`` always equals ``market``; then drop these
+   four constant or duplicate columns and the numeric ``market_id`` and
+   ``commodity_id`` identifiers.
+4. Map the province spellings to the official names, rename the columns, and add
+   ``year`` and ``month``.
+5. Check that there are no duplicate (date, city, commodity, unit) rows and no missing
+   or non-positive prices, then sort by commodity, city and date.
+
+No row is added, dropped, imputed or recomputed. Prices are as published.
+
+**Caveats and known biases:**
+
+- **Measured prices, but few markets.** These are reported retail prices, not modelled
+  ones, but only for five large cities. Rural, small-town and northern prices are not
+  covered, and Punjab has two of the five cities.
+- **Unbalanced panel, not missing values.** The frame has no NaN. Gaps show up as
+  absent rows instead: most commodities start in 2013-2015, Salt stops in 2018-04,
+  Lentils (gram) starts in 2026-01, Quetta wheat has only 147 months, and 71 gaps of
+  one or more months occur inside series. Before using lags, check that the previous row really is the
+  previous month.
+- **Prices are nominal.** They are not adjusted for inflation. Pakistan&#x27;s rupee lost
+  about four fifths of its dollar value over the period (implied rate about 58 PKR per
+  USD in 2004, about 280 since 2023), so much of the long-run rise is general
+  inflation. The 2023 wheat flour spike is real.
+- **Administered prices.** Diesel, petrol, cooking oil and ghee are nearly identical
+  across cities because they are set nationally or by a few large suppliers.
+- **Not all food.** ``Wage (non-qualified labour, non-agricultural)`` is a daily wage in
+  PKR, and the two fuels are non-food items, as WFP publishes them. Filter on
+  ``category`` if you only want food.
+- **Units differ.** A price per kg, per litre, per dozen and per day are not
+  comparable. Pooled metrics are dominated by the wage and the dearer items; consider
+  a log target or one model per commodity.
+- **Source of the series.** WFP compiles the prices from Pakistan Bureau of Statistics
+  releases, partly via FAO. pakdata did not check them against PBS&#x27;s own bulletins.
+- **Exchange rate.** ``price_usd`` uses WFP&#x27;s monthly exchange rate, which is not
+  documented in the file.
+
+**Suggested tasks:**
+
+1. Forecasting: predict next month&#x27;s wheat flour price in each city from its own
+   past values. Beat the persistence baseline (R^2 0.994 on 2024-2026) with a
+   time-ordered split.
+2. Regression with a time split: train on 2004-2023 and test on 2024-2026; compare a
+   random forest (which cannot extrapolate beyond the training prices) with a linear
+   model on ``log(price_pkr)``.
+3. Spatial price gaps: for each commodity and month, compute each city&#x27;s premium over
+   the five-city median. Which city is dearest for which item, and does Quetta&#x27;s
+   premium on wheat flour follow the harvest calendar?
+4. Shock analysis: measure how fast the 2022-2023 food price surge passed from wheat
+   to wheat flour, and from diesel to food prices, with lagged correlations.
+5. Real wages: divide the daily wage by the wheat flour price to get kg of flour per
+   day of work, and plot it per city over time.
+
+**Citation / attribution:**
+
+World Food Programme (WFP). Pakistan - Food Prices (WFP VAM food price database;
+sources: FAO FPMA/GIEWS, Pakistan Bureau of Statistics). Humanitarian Data Exchange:
+https://data.humdata.org/dataset/wfp-food-prices-for-pakistan, retrieved 2026-12-08.
+Licence: Creative Commons Attribution for Intergovernmental Organisations 3.0
+(CC BY-IGO 3.0), http://creativecommons.org/licenses/by/3.0/igo/legalcode. Changes
+made by pakdata: province names standardised, columns renamed, year and month added,
+constant and identifier columns dropped (snapshot 2026.12). WFP does not endorse this
+version.</div>
+<h2>Cite</h2>
+<p>World Food Programme (WFP). Pakistan - Food Prices (WFP VAM food price database; sources: FAO FPMA/GIEWS, Pakistan Bureau of Statistics). Humanitarian Data Exchange: https://data.humdata.org/dataset/wfp-food-prices-for-pakistan, retrieved 2026-12-08. Licence: Creative Commons Attribution for Intergovernmental Organisations 3.0 (CC BY-IGO 3.0), http://creativecommons.org/licenses/by/3.0/igo/legalcode. Changes: province names standardised, columns renamed, year/month added, constant and identifier columns dropped (pakdata snapshot 2026.12). WFP does not endorse this version.<br>Packaged by pakdata, DOI <a href="https://doi.org/10.5281/zenodo.24662545">10.5281/zenodo.24662545</a>.</p>
+</div></body></html>

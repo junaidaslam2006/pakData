@@ -1,5 +1,33 @@
 # Changelog
 
+## 0.2.0 (2026-12-09)
+
+25 new datasets: pakdata grows from 8 to 33, grouped by subject in the README.
+
+- **Climate, environment and energy:** `pak_solar_radiation` (World Bank/ESMAP ground
+  stations), `pak_river_discharge` (GloFAS, 12 Indus system sites), `pak_emission_sources`
+  (Climate TRACE), `pak_electricity_mix` (Ember).
+- **Disasters and hazards:** `pak_glof_events` (glacial lake outburst floods, HMAGLOFDB),
+  `pak_disaster_displacement` (IDMC).
+- **Health:** `pak_dengue` (OpenDengue), `pak_health_indicators` (WHO GHO),
+  `pak_child_women_indicators` (UNICEF).
+- **Population, gender and society:** `pak_urban_centres` (GHSL), `pak_population_projections`
+  (UN WPP 2024), `pak_gender_indicators` (World Bank), `pak_hdi_gender_panel` (UNDP),
+  `pak_subnational_poverty` (World Bank SPID), `pak_conflict_events` (UCDP GED).
+- **Economy:** `pak_macro_monthly` (World Bank GEM), `pak_food_prices` (WFP),
+  `pak_trade_partners` (Harvard Growth Lab / UN Comtrade).
+- **Language and speech:** `pak_roman_urdu_sentiment` (UCI), `pak_roman_urdu_hate_speech`
+  (RUHSOLD), `pak_topic_3lang` (Urdu, Pashto, Sindhi; SIB-200), `pak_pashto_roman` and
+  `pak_urdu_voice` (contributed by the author; audio features per recorded sentence, with
+  `fetch_pak_urdu_voice_audio()` to download the clips).
+- **Sports and culture:** `pak_cricket_matches` (Cricsheet, incl. PSL), `pak_films` (Wikidata).
+- Every new dataset has a data card with source, licence, leakage guard, a sanity-check
+  baseline and caveats, a build script, and tests. The build scripts re-download the data from
+  the original source, except for the two author-contributed datasets, which are built from
+  the author's own files.
+- New licences are listed in DATA_LICENSES.md (CC BY 3.0 IGO, ODC-BY, CC0, MIT, CEMS-FLOODS).
+- Data explorer: new "count" chart for text and label datasets.
+
 ## 0.1.2 (2026-12-02)
 
 Fixes found after launch: the datasets now fit together. No measured value changed.

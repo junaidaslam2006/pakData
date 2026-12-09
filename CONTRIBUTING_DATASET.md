@@ -1,7 +1,8 @@
 # Adding a dataset to pakdata
 
-Every dataset is **real data from a named public source**. Never invent, interpolate
-silently, or AI-generate values. If a value is missing at the source, leave it missing
+Every dataset is **real data from a named source**: a public publisher, or (for data the
+author contributes) a clearly described own collection, with any AI assistance stated in the
+data card. Never invent values or interpolate silently. If a value is missing at the source, leave it missing
 (empty cell) and say so in the data card.
 
 For a dataset called `<name>` (always prefixed `pak_`, e.g. `pak_weather`) add exactly these files:

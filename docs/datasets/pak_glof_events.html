@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pakistan glacial lake outburst floods (GLOFs): 151 documented events, 1661-2025, Gilgit-Baltistan and Chitral (HMAGLOFDB v1.3.0) | pakdata</title><meta name="description" content="Pakistan glacial lake outburst floods (GLOFs): 151 documented events, 1661-2025, Gilgit-Baltistan and Chitral (HMAGLOFDB v1.3.0). 151 rows. Free download, CC BY 4.0.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&family=IBM+Plex+Sans:wght@400;600&family=IBM+Plex+Mono&display=swap"><style>
+:root{--bg:#f6f7f4;--surface:#fff;--sunk:#eef0ea;--fg:#18201b;--muted:#5b665e;--line:#dde1d8;--accent:#0b6b3a;--accent-soft:#e2efe6}
+@media (prefers-color-scheme:dark){:root{--bg:#0f1411;--surface:#161d18;--sunk:#1c2520;--fg:#e6ece7;--muted:#9aa79e;--line:#2a352e;--accent:#4cc98a;--accent-soft:#19352a;color-scheme:dark}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 "IBM Plex Sans","Segoe UI",system-ui,sans-serif}
+.wrap{max-width:980px;margin:0 auto;padding:28px max(16px,env(safe-area-inset-left)) 56px}
+h1,h2{font-family:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;letter-spacing:-.01em;line-height:1.2;text-wrap:balance}
+h1{font-size:2.2rem;margin:.2em 0}h1 span{color:var(--accent)}
+a{color:var(--accent)}code,pre{font-family:"IBM Plex Mono",Consolas,monospace;font-size:.86rem}
+pre{background:var(--sunk);border:1px solid var(--line);border-radius:8px;padding:12px;overflow-x:auto}
+.lead{color:var(--muted);max-width:62ch}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:14px;margin-top:18px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px;display:flex;flex-direction:column;gap:6px}
+.card h3{margin:0;font-size:1rem}.meta{color:var(--muted);font-size:.85rem}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}.chip{font-size:.8rem;padding:2px 10px;border-radius:999px;background:var(--accent-soft)}
+table{border-collapse:collapse;font-size:.9rem}td,th{border-bottom:1px solid var(--line);padding:6px 10px;text-align:left;vertical-align:top}
+.descr{white-space:pre-wrap;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px;font-size:.82rem;overflow-x:auto}
+</style><script type="application/ld+json">{
+  "@context": "https://schema.org/",
+  "@type": "Dataset",
+  "name": "Pakistan glacial lake outburst floods (GLOFs): 151 documented events, 1661-2025, Gilgit-Baltistan and Chitral (HMAGLOFDB v1.3.0)",
+  "description": ".. _pak_glof_events_dataset:\n\nPakistan glacial lake outburst floods (GLOFs), 1661-2025\n---------------------------------------------------------\n\nA glacial lake outburst flood (GLOF) happens when water held back by a glacier, a\nmoraine or a landslide breaks out suddenly and rushes down the valley. In northern\nPakistan the classic case is a surging glacier that blocks a river (Khurdopin in the\nShimshal valley, Shisper above Hassanabad), fills a lake and then drains through a\ntunnel under the ice. HMAGLOFDB is a peer-reviewed, version-controlled inventory of\nevery GLOF its authors could document in High Mountain Asia, from historical\ntravellers' accounts, scientific papers, satellite images and news reports. This\ndataset is its Pakistan part: one row per documented outburst event.\n\n**Data Set Characteristics:**\n\n:Number of Instances: 151 GLOF events (every HMAGLOFDB v1.3.0 row with Country = \"Pakistan\")\n:Number of Attributes: 30 features (6 categorical, 3 boolean, 21 numeric) + target; the frame has 45 columns\n:Default target: ``lake_type`` (7 classes: type of the lake that drained, e.g. \"Ice dammed\", \"Moraine dammed\", \"Supraglacial\")\n:Time coverage: 1661-2025 (22 events before 1900, 79 in 1900-1999, 48 since 2000; 2 events have no exact year). HMAGLOFDB says the database is quality controlled up to 31 Dec 2025.\n:Geographic coverage: Pakistan: Gilgit-Baltistan (140 events) and Khyber Pakhtunkhwa (11, all in or near Chitral). No events are recorded elsewhere in Pakistan; the Hunza basin alone has 79.\n:Source: Steiner, J. and Shrestha, F., HMAGLOFDB v1.3.0, Zenodo, 15 January 2026, https://doi.org/10.5281/zenodo.18257243 (file ``fidelsteiner/HMAGLOFDB-v1.3.0.zip``, table ``Database/GLOFs/HMAGLOFDB.csv``; all versions: https://doi.org/10.5281/zenodo.7271187; GitHub: https://github.com/fidelsteiner/HMAGLOFDB/tree/v1.3.0). Paper: Shrestha et al. (2023), Earth System Science Data 15, 3941, https://doi.org/10.5194/essd-15-3941-2023. The authors' file ``HMAGLOFDB_removed.csv`` (events dropped for lack of evidence) is not used.\n:License: Creative Commons Attribution 4.0 (CC BY 4.0), https://creativecommons.org/licenses/by/4.0/, as stated in the HMAGLOFDB README and ``HMAGLOFDB_Metadata.yml``. The Zenodo record and the repository ``LICENSE`` file say CC0 1.0 (public domain). pakdata follows the stricter CC BY 4.0: credit the authors as in the citation below. There is no share-alike obligation.\n:Snapshot: 2026.12 (HMAGLOFDB v1.3.0, retrieved 2026-12-08)\n\n**Columns:**\n\nIdentifiers, names and dates (kept in ``frame``, not features):\n\n- ``gf_id`` (int): HMAGLOFDB event id (unique across High Mountain Asia)\n- ``year_approx`` (str): the source's approximate year, which differs from ``year`` only for \"May to August 2003\" (GF 404) and \"2002-2004\" (GF 522)\n- ``date`` (datetime): event date, only where year, month and day are all known (45 events); otherwise missing. If a GLOF lasted several days, the source gives the last day.\n- ``lake_name``, ``glacier_name`` (str): local names; \"Unnamed\" and \"Unknown\" kept as in the source\n- ``lake_id`` (str): lake id in the ICIMOD lake inventory, or \"Ephemeral\", \"Not mapped\", \"No lake\"\n- ``glacier_id`` (str): GLIMS glacier id of the glacier upstream of the lake\n\nTime and place (features):\n\n- ``year``, ``month``, ``day`` (numbers; month 89 and day 106 missing)\n- ``province`` (category): \"Gilgit-Baltistan\" or \"Khyber Pakhtunkhwa\" (official pakdata names)\n- ``river_basin`` (category): highest-order basin the flood drained into (Hunza, Gilgit, Bagrot, Chitral, Indus, ...)\n- ``region_rgi`` (category): Randolph Glacier Inventory region code (14_1 Hindu Kush, 14_2 Karakoram, 14_3 western Himalaya)\n- ``region_himap`` (category): HiMAP region number\n- ``lake_lat``, ``lake_lon`` (degrees, WGS 84), ``lake_elevation_m`` (m a.s.l.): source lake location\n- ``impact_lat``, ``impact_lon`` (degrees), ``impact_elevation_m`` (m a.s.l.): furthest observed impact downstream (71 missing)\n- ``impact_type`` (category): how that impact was recorded (\"Observation\" or \"Deposit\")\n- ``transboundary`` (bool): the lake drains into another country somewhere downstream (11 events)\n- ``repeat_event`` (bool): the same lake also drained in another event (124 events)\n- ``driver_glof`` (category): trigger of the outburst (\"Intense rainfall\", \"High temperatures\", ...; 131 \"Unknown\")\n\nLake and flood size (features, very sparse):\n\n- ``lake_area_m2`` (m2): lake area before drainage (12 events)\n- ``flood_volume_m3`` (m3): released volume (9 events)\n- ``peak_discharge_m3s`` (m3/s): water discharge (3 events)\n\nImpacts (features, very sparse; missing means \"not reported\", not zero):\n\n- ``lives_lost`` (people, 5 events), ``people_displaced`` (2), ``livestock_killed`` (1)\n- ``houses_destroyed`` (13), ``commercial_buildings_destroyed`` (4), ``houses_damaged`` (3)",
+  "url": "https://junaidaslam2006.github.io/pakData/datasets/pak_glof_events.html",
+  "sameAs": [
+    "https://huggingface.co/datasets/junaid008/pak_glof_events",
+    "https://www.kaggle.com/datasets/junaidaslam00/pakistan-glacial-lake-outburst-floods"
+  ],
+  "keywords": [
+    "Pakistan",
+    "machine learning",
+    "open data",
+    "glaciers",
+    "floods",
+    "natural-hazards",
+    "climate",
+    "geoscience"
+  ],
+  "license": "https://creativecommons.org/licenses/by/4.0/",
+  "isAccessibleForFree": true,
+  "creator": {
+    "@type": "Organization",
+    "name": "Steiner, J. and Shrestha, F.: HMAGLOFDB, High Mountain Asia Glacial Lake Outburst Flood Database, release v1.3.0"
+  },
+  "citation": "Steiner, J. and Shrestha, F. (2026): fidelsteiner/HMAGLOFDB: HMAGLOFDB v1.3.0 - Database of GLOFs in High Mountain Asia. Zenodo. https://doi.org/10.5281/zenodo.18257243 (all versions: https://doi.org/10.5281/zenodo.7271187). Shrestha, F., Steiner, J. F., Shrestha, R., Dhungel, Y., Joshi, S. P., Inglis, S., Ashraf, A., Wali, S., Walizada, K. M., and Zhang, T. (2023): A comprehensive and version-controlled database of glacial lake outburst floods in High Mountain Asia, Earth System Science Data 15, 3941, https://doi.org/10.5194/essd-15-3941-2023. Licence: CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/) as stated in the HMAGLOFDB README and metadata (the Zenodo record and repository LICENSE say CC0 1.0). Changes: Pakistan rows only, columns renamed and partly dropped, province spellings standardised, '+' entries set to missing with a damage_reported flag, date assembled (pakdata snapshot 2026.12).",
+  "version": "2026.12",
+  "spatialCoverage": {
+    "@type": "Place",
+    "name": "Pakistan"
+  },
+  "includedInDataCatalog": {
+    "@type": "DataCatalog",
+    "name": "pakdata",
+    "url": "https://junaidaslam2006.github.io/pakData"
+  },
+  "isPartOf": {
+    "@type": "SoftwareSourceCode",
+    "name": "pakdata",
+    "codeRepository": "https://github.com/junaidaslam2006/pakData",
+    "identifier": "https://doi.org/10.5281/zenodo.24662545"
+  },
+  "distribution": [
+    {
+      "@type": "DataDownload",
+      "encodingFormat": "text/csv",
+      "contentUrl": "https://huggingface.co/datasets/junaid008/pak_glof_events/resolve/main/csv/pak_glof_events.csv"
+    },
+    {
+      "@type": "DataDownload",
+      "encodingFormat": "application/vnd.apache.parquet",
+      "contentUrl": "https://huggingface.co/datasets/junaid008/pak_glof_events/resolve/main/data/train.parquet"
+    },
+    {
+      "@type": "DataDownload",
+      "encodingFormat": "application/gzip",
+      "contentUrl": "https://raw.githubusercontent.com/junaidaslam2006/pakData/main/pakdata/data/pak_glof_events.csv.gz"
+    }
+  ],
+  "temporalCoverage": "1661/2025"
+}</script></head>
+<body><div class="wrap">
+<p><a href="../index.html">← pakdata</a></p>
+<h1>Pakistan glacial lake outburst floods (GLOFs): 151 documented events, 1661-2025, Gilgit-Baltistan and Chitral (HMAGLOFDB v1.3.0)</h1>
+<div class="chips"><span class="chip">151 rows</span><span class="chip">target: lake_type</span>
+<span class="chip">CC BY 4.0</span><span class="chip">snapshot 2026.12</span></div>
+<p class="lead">Source: Steiner, J. and Shrestha, F.: HMAGLOFDB, High Mountain Asia Glacial Lake Outburst Flood Database, release v1.3.0 (Zenodo, 2026), Pakistan rows; described in Shrestha et al. (2023), ESSD 15, 3941</p>
+<p>Get it: <a href="https://github.com/junaidaslam2006/pakData#datasets">pakdata (Python)</a> · <a href="https://huggingface.co/datasets/junaid008/pak_glof_events">Hugging Face</a> · <a href="https://www.kaggle.com/datasets/junaidaslam00/pakistan-glacial-lake-outburst-floods">Kaggle</a> · <a href="https://huggingface.co/datasets/junaid008/pak_glof_events/resolve/main/csv/pak_glof_events.csv">CSV</a></p>
+<h2>Load it</h2>
+<pre>pip install pakdata
+
+from pakdata import load_pak_glof_events
+X, y = load_pak_glof_events(return_X_y=True)</pre>
+<p>More ways (pandas, Polars, DuckDB, PyTorch, R, Excel, JavaScript): <a href="https://github.com/junaidaslam2006/pakData/blob/main/docs/USING.md">usage guide</a>.</p>
+<h2>Data card</h2>
+<div class="descr">.. _pak_glof_events_dataset:
+
+Pakistan glacial lake outburst floods (GLOFs), 1661-2025
+---------------------------------------------------------
+
+A glacial lake outburst flood (GLOF) happens when water held back by a glacier, a
+moraine or a landslide breaks out suddenly and rushes down the valley. In northern
+Pakistan the classic case is a surging glacier that blocks a river (Khurdopin in the
+Shimshal valley, Shisper above Hassanabad), fills a lake and then drains through a
+tunnel under the ice. HMAGLOFDB is a peer-reviewed, version-controlled inventory of
+every GLOF its authors could document in High Mountain Asia, from historical
+travellers&#x27; accounts, scientific papers, satellite images and news reports. This
+dataset is its Pakistan part: one row per documented outburst event.
+
+**Data Set Characteristics:**
+
+:Number of Instances: 151 GLOF events (every HMAGLOFDB v1.3.0 row with Country = &quot;Pakistan&quot;)
+:Number of Attributes: 30 features (6 categorical, 3 boolean, 21 numeric) + target; the frame has 45 columns
+:Default target: ``lake_type`` (7 classes: type of the lake that drained, e.g. &quot;Ice dammed&quot;, &quot;Moraine dammed&quot;, &quot;Supraglacial&quot;)
+:Time coverage: 1661-2025 (22 events before 1900, 79 in 1900-1999, 48 since 2000; 2 events have no exact year). HMAGLOFDB says the database is quality controlled up to 31 Dec 2025.
+:Geographic coverage: Pakistan: Gilgit-Baltistan (140 events) and Khyber Pakhtunkhwa (11, all in or near Chitral). No events are recorded elsewhere in Pakistan; the Hunza basin alone has 79.
+:Source: Steiner, J. and Shrestha, F., HMAGLOFDB v1.3.0, Zenodo, 15 January 2026, https://doi.org/10.5281/zenodo.18257243 (file ``fidelsteiner/HMAGLOFDB-v1.3.0.zip``, table ``Database/GLOFs/HMAGLOFDB.csv``; all versions: https://doi.org/10.5281/zenodo.7271187; GitHub: https://github.com/fidelsteiner/HMAGLOFDB/tree/v1.3.0). Paper: Shrestha et al. (2023), Earth System Science Data 15, 3941, https://doi.org/10.5194/essd-15-3941-2023. The authors&#x27; file ``HMAGLOFDB_removed.csv`` (events dropped for lack of evidence) is not used.
+:License: Creative Commons Attribution 4.0 (CC BY 4.0), https://creativecommons.org/licenses/by/4.0/, as stated in the HMAGLOFDB README and ``HMAGLOFDB_Metadata.yml``. The Zenodo record and the repository ``LICENSE`` file say CC0 1.0 (public domain). pakdata follows the stricter CC BY 4.0: credit the authors as in the citation below. There is no share-alike obligation.
+:Snapshot: 2026.12 (HMAGLOFDB v1.3.0, retrieved 2026-12-08)
+
+**Columns:**
+
+Identifiers, names and dates (kept in ``frame``, not features):
+
+- ``gf_id`` (int): HMAGLOFDB event id (unique across High Mountain Asia)
+- ``year_approx`` (str): the source&#x27;s approximate year, which differs from ``year`` only for &quot;May to August 2003&quot; (GF 404) and &quot;2002-2004&quot; (GF 522)
+- ``date`` (datetime): event date, only where year, month and day are all known (45 events); otherwise missing. If a GLOF lasted several days, the source gives the last day.
+- ``lake_name``, ``glacier_name`` (str): local names; &quot;Unnamed&quot; and &quot;Unknown&quot; kept as in the source
+- ``lake_id`` (str): lake id in the ICIMOD lake inventory, or &quot;Ephemeral&quot;, &quot;Not mapped&quot;, &quot;No lake&quot;
+- ``glacier_id`` (str): GLIMS glacier id of the glacier upstream of the lake
+
+Time and place (features):
+
+- ``year``, ``month``, ``day`` (numbers; month 89 and day 106 missing)
+- ``province`` (category): &quot;Gilgit-Baltistan&quot; or &quot;Khyber Pakhtunkhwa&quot; (official pakdata names)
+- ``river_basin`` (category): highest-order basin the flood drained into (Hunza, Gilgit, Bagrot, Chitral, Indus, ...)
+- ``region_rgi`` (category): Randolph Glacier Inventory region code (14_1 Hindu Kush, 14_2 Karakoram, 14_3 western Himalaya)
+- ``region_himap`` (category): HiMAP region number
+- ``lake_lat``, ``lake_lon`` (degrees, WGS 84), ``lake_elevation_m`` (m a.s.l.): source lake location
+- ``impact_lat``, ``impact_lon`` (degrees), ``impact_elevation_m`` (m a.s.l.): furthest observed impact downstream (71 missing)
+- ``impact_type`` (category): how that impact was recorded (&quot;Observation&quot; or &quot;Deposit&quot;)
+- ``transboundary`` (bool): the lake drains into another country somewhere downstream (11 events)
+- ``repeat_event`` (bool): the same lake also drained in another event (124 events)
+- ``driver_glof`` (category): trigger of the outburst (&quot;Intense rainfall&quot;, &quot;High temperatures&quot;, ...; 131 &quot;Unknown&quot;)
+
+Lake and flood size (features, very sparse):
+
+- ``lake_area_m2`` (m2): lake area before drainage (12 events)
+- ``flood_volume_m3`` (m3): released volume (9 events)
+- ``peak_discharge_m3s`` (m3/s): water discharge (3 events)
+
+Impacts (features, very sparse; missing means &quot;not reported&quot;, not zero):
+
+- ``lives_lost`` (people, 5 events), ``people_displaced`` (2), ``livestock_killed`` (1)
+- ``houses_destroyed`` (13), ``commercial_buildings_destroyed`` (4), ``houses_damaged`` (3)
+- ``agricultural_land_lost_m2`` (m2, 2), ``hydropower_destroyed_mw`` (MW of installed capacity, 1), ``economic_damage_usd`` (USD, 2)
+- ``damage_reported`` (bool, added by pakdata): True when any impact field in the source is filled, including the source&#x27;s &quot;+&quot; (meaning &quot;impact &gt; 0 but no number&quot;) and text notes (67 events)
+
+Process and free text (kept in ``frame``, not features):
+
+- ``lake_type`` (category): the default target. &quot;Ice dammed&quot; 76, &quot;Supraglacial&quot; 29, &quot;Unknown&quot; 20, &quot;Moraine dammed&quot; 17, &quot;Water pocket&quot; 5, &quot;Landslide dammed&quot; 3, &quot;Thermokarst&quot; 1
+- ``driver_lake`` (category): what formed the lake (&quot;Surging glacier&quot;, &quot;Glacier advance&quot;, ...)
+- ``mechanism`` (category): how it drained (&quot;Subglacial tunnel&quot;, &quot;Supraglacial lake drainage&quot;, &quot;Moraine collapse&quot;, ...)
+- ``impact_description``, ``infrastructure_damage``, ``remarks`` (str): source notes
+- ``ref_scientific``, ``ref_other`` (str): short scientific reference and other sources (links, &quot;reporting by local villagers&quot;)
+
+**Default task and leakage guard:** classify ``lake_type`` from where and when the event
+happened (coordinates, elevation, basin, region, year, month), whether the lake drains
+repeatedly, the trigger and the recorded impacts. Fourteen columns are kept in ``frame``
+but left out of ``X``:
+
+- ``gf_id``, ``lake_name``, ``glacier_name``, ``glacier_id`` and ``lake_id`` are identifiers.
+  ``lake_id`` also gives the answer away (&quot;Ephemeral&quot; almost always means an ice-dammed lake).
+- ``year_approx`` and ``date`` repeat ``year``/``month``/``day``.
+- ``driver_lake`` and ``mechanism`` are recorded together with the lake type and nearly
+  determine it (&quot;Surging glacier&quot; and &quot;Subglacial tunnel&quot; mean ice dammed,
+  &quot;Supraglacial lake drainage&quot; means supraglacial).
+- The five free-text and reference columns.
+
+The same lake often drains again and again (151 events from about 52 distinct lake
+locations; Khurdopin alone has 37), so a random split puts the same lake in train and
+test. Sanity check, run on this snapshot (RandomForestClassifier, 500 trees, one-hot
+categories, median imputation for missing numbers):
+
+- stratified 5-fold, random: accuracy 0.89; the majority-class baseline (&quot;Ice dammed&quot;) reaches 0.50.
+- ``GroupKFold(5)`` grouped by lake location (``lake_lat``/``lake_lon`` rounded to 0.01 degrees):
+  accuracy 0.57 against 0.47 for the majority class; balanced accuracy 0.54.
+
+The honest number is the grouped one: the model mostly memorises known lakes.
+&quot;Unknown&quot; is kept as a class because that is what the source says; drop those 20 rows if
+you want a cleaner task. If you choose another target with ``target=...``, remove the
+columns derived from it yourself. For example, with ``target=&quot;damage_reported&quot;`` drop
+every impact column, and with ``target=&quot;lives_lost&quot;`` drop ``damage_reported``.
+
+**How it was built:** ``scripts/build_pak_glof_events.py`` takes these steps:
+
+1. Read the Zenodo record of HMAGLOFDB v1.3.0 (record 18257243) and check its version
+   and licence.
+2. Download the release zip from Zenodo and check its MD5 against the record.
+3. Check that the release README still states CC BY 4.0, then read
+   ``Database/GLOFs/HMAGLOFDB.csv`` (Windows-1252 encoded, 768 events) and check every
+   column header. ``HMAGLOFDB_removed.csv`` is never read.
+4. Keep the 151 rows with Country &quot;Pakistan&quot;. Strip spaces and non-breaking spaces;
+   &quot;NA&quot; and blank cells become missing.
+5. Map provinces: &quot;Gilgit - Baltistan&quot; to &quot;Gilgit-Baltistan&quot;; &quot;Khyber Pakhtunkhwa&quot; and
+   &quot;Chitral&quot; (one row, GF 443, which names the district) to &quot;Khyber Pakhtunkhwa&quot;.
+6. Parse numbers. Text in number columns becomes missing: &quot;+&quot; in ``houses_destroyed``
+   (20), ``commercial_buildings_destroyed`` (1) and ``agricultural_land_lost_m2`` (17),
+   and one note (&quot;Damage at Hassanabad and Aliabad villages&quot;, GF 37, 1894). ``damage_reported``
+   records that something was reported. &quot;Y&quot;/&quot;N&quot; becomes True/False.
+7. Assemble ``date`` where year, month and day are all known, rename the columns and
+   sort by ``gf_id``.
+8. Drop 16 source columns: ``Country`` (constant), 12 columns that are empty for every
+   Pakistan row (solid discharge, injured, sex- and disability-split counts,
+   commercial damaged), ``LakeDB_ID`` (lake-inventory numbers), ``Sat_evidence`` (one
+   Landsat scene pair) and ``Ref_scientific_full`` (long reference strings; the short
+   form is kept in ``ref_scientific``). ``Lives_female`` has one value (1 of the 3 deaths
+   in GF 471, Bindo Gol 2015) and is also dropped.
+
+No value is imputed, recomputed or invented.
+
+**Caveats and known biases:**
+
+- **A record of documented events, not of all events.** Remote, unpopulated valleys and
+  the centuries before satellites are under-recorded. Events cluster in the Hunza and
+  Shimshal valleys because these were visited and studied, and a few lakes (Khurdopin,
+  Karambar, Shisper) account for many rows. Absence of events in a valley is not
+  evidence of safety.
+- **Mixed evidence quality.** Pre-1900 events come from travellers and colonial reports;
+  recent ones from satellite images and news. 38 Pakistan events cite only
+  the HMAGLOFDB authors themselves (&quot;This study&quot;) as the scientific source.
+- **Impact figures are sparse and partial.** Only 5 events have a death toll (11 deaths
+  in total) and 2 have an economic damage figure. A missing value means &quot;not
+  reported&quot;, not zero. ``hydropower_destroyed_mw`` is the installed capacity of the
+  damaged plant (108 MW Golen Gol, Rogheli 2019), not lost output.
+- **Sizes are estimates.** Lake area, volume and discharge are estimated from imagery
+  or reports; see the ESSD paper for their uncertainties.
+- **Dates.** 89 events have no month and 106 no day. GF 518 has no year at all and
+  GF 522 only &quot;2002-2004&quot;.
+- **Source anomalies, kept as published:** GF 518 (Upper Indus) is labelled
+  Gilgit-Baltistan, but its lake coordinates (35.83 N, 72.12 E) lie on the Swat/Dir side
+  of the Hindu Kush and its ``glacier_id`` points about 100 km east of the lake; GF 734
+  nearby is labelled Khyber Pakhtunkhwa. GF 734 has no river basin. GF 758 has no lake
+  name. The newer GitHub version (commit 18d9d33, November 2026) changes the month of
+  GF 732 (Dih, 2024) from 8 to 6; this snapshot keeps the v1.3.0 value.
+- **Small and imbalanced.** 151 rows, 7 classes, 4 of them with 5 or fewer events.
+  Use stratified or grouped cross-validation and report balanced accuracy.
+
+**Suggested tasks:**
+
+1. Beginner classification: predict ``lake_type`` with a decision tree and a random
+   forest; compare random and lake-grouped cross-validation and explain the gap.
+2. Binary classification: drop the &quot;Unknown&quot; rows and separate ice-dammed lakes from
+   all others using elevation, coordinates, basin and month.
+3. Impact classification: predict ``damage_reported`` (drop every impact column from the
+   features) and discuss whether reporting bias, not hazard, drives the labels.
+4. Time series / counting: count events per decade and per basin, and discuss how much
+   of the trend reflects better observation rather than more floods.
+5. Mapping: plot ``lake_*`` and ``impact_*`` coordinates and measure how far floods
+   travelled (runout distance and elevation drop) where both are known.
+
+**Citation / attribution:**
+
+Steiner, J. and Shrestha, F. (2026): fidelsteiner/HMAGLOFDB: HMAGLOFDB v1.3.0 -
+Database of GLOFs in High Mountain Asia. Zenodo. https://doi.org/10.5281/zenodo.18257243
+(all versions: https://doi.org/10.5281/zenodo.7271187).
+
+Shrestha, F., Steiner, J. F., Shrestha, R., Dhungel, Y., Joshi, S. P., Inglis, S.,
+Ashraf, A., Wali, S., Walizada, K. M., and Zhang, T. (2023): A comprehensive and
+version-controlled database of glacial lake outburst floods in High Mountain Asia,
+Earth System Science Data 15, 3941, https://doi.org/10.5194/essd-15-3941-2023.
+
+Licence: CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Changes made by
+pakdata: Pakistan rows only, columns renamed and partly dropped, province spellings
+standardised, &quot;+&quot; entries set to missing with a ``damage_reported`` flag, ``date``
+assembled (snapshot 2026.12). Individual events cite their own original sources in
+``ref_scientific`` and ``ref_other``.</div>
+<h2>Cite</h2>
+<p>Steiner, J. and Shrestha, F. (2026): fidelsteiner/HMAGLOFDB: HMAGLOFDB v1.3.0 - Database of GLOFs in High Mountain Asia. Zenodo. https://doi.org/10.5281/zenodo.18257243 (all versions: https://doi.org/10.5281/zenodo.7271187). Shrestha, F., Steiner, J. F., Shrestha, R., Dhungel, Y., Joshi, S. P., Inglis, S., Ashraf, A., Wali, S., Walizada, K. M., and Zhang, T. (2023): A comprehensive and version-controlled database of glacial lake outburst floods in High Mountain Asia, Earth System Science Data 15, 3941, https://doi.org/10.5194/essd-15-3941-2023. Licence: CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/) as stated in the HMAGLOFDB README and metadata (the Zenodo record and repository LICENSE say CC0 1.0). Changes: Pakistan rows only, columns renamed and partly dropped, province spellings standardised, &#x27;+&#x27; entries set to missing with a damage_reported flag, date assembled (pakdata snapshot 2026.12).<br>Packaged by pakdata, DOI <a href="https://doi.org/10.5281/zenodo.24662545">10.5281/zenodo.24662545</a>.</p>
+</div></body></html>

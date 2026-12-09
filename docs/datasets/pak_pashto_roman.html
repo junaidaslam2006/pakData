@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Roman Pashto spellings paired with Pashto script (2,685 pairs, 2,174 words; not yet proofread) | pakdata</title><meta name="description" content="Roman Pashto spellings paired with Pashto script (2,685 pairs, 2,174 words; not yet proofread). 2,685 rows. Free download, CC BY 4.0.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&family=IBM+Plex+Sans:wght@400;600&family=IBM+Plex+Mono&display=swap"><style>
+:root{--bg:#f6f7f4;--surface:#fff;--sunk:#eef0ea;--fg:#18201b;--muted:#5b665e;--line:#dde1d8;--accent:#0b6b3a;--accent-soft:#e2efe6}
+@media (prefers-color-scheme:dark){:root{--bg:#0f1411;--surface:#161d18;--sunk:#1c2520;--fg:#e6ece7;--muted:#9aa79e;--line:#2a352e;--accent:#4cc98a;--accent-soft:#19352a;color-scheme:dark}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 "IBM Plex Sans","Segoe UI",system-ui,sans-serif}
+.wrap{max-width:980px;margin:0 auto;padding:28px max(16px,env(safe-area-inset-left)) 56px}
+h1,h2{font-family:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;letter-spacing:-.01em;line-height:1.2;text-wrap:balance}
+h1{font-size:2.2rem;margin:.2em 0}h1 span{color:var(--accent)}
+a{color:var(--accent)}code,pre{font-family:"IBM Plex Mono",Consolas,monospace;font-size:.86rem}
+pre{background:var(--sunk);border:1px solid var(--line);border-radius:8px;padding:12px;overflow-x:auto}
+.lead{color:var(--muted);max-width:62ch}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:14px;margin-top:18px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px;display:flex;flex-direction:column;gap:6px}
+.card h3{margin:0;font-size:1rem}.meta{color:var(--muted);font-size:.85rem}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}.chip{font-size:.8rem;padding:2px 10px;border-radius:999px;background:var(--accent-soft)}
+table{border-collapse:collapse;font-size:.9rem}td,th{border-bottom:1px solid var(--line);padding:6px 10px;text-align:left;vertical-align:top}
+.descr{white-space:pre-wrap;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px;font-size:.82rem;overflow-x:auto}
+</style><script type="application/ld+json">{
+  "@context": "https://schema.org/",
+  "@type": "Dataset",
+  "name": "Roman Pashto spellings paired with Pashto script (2,685 pairs, 2,174 words; not yet proofread)",
+  "description": ".. _pak_pashto_roman_dataset:\n\nRoman Pashto spellings paired with Pashto script\n------------------------------------------------\n\nMost Pashto speakers chat in Roman letters, not in Pashto script, and there is no\nstandard spelling: the same word \"زموږ\" (our) is typed \"zamoong\", \"zmong\", \"zmunga\" and\nmore. This dataset pairs 2,685 Roman spellings with the Pashto-script word they stand\nfor, from the transliteration list of the project author's own Roman-Pashto typing\napp. Next to each pair is ``roman_rule``, a spelling produced from the Pashto letters\nby a fixed character table, so you can see how far everyday Roman spellings drift\nfrom a letter-by-letter rule. The list has not yet been proofread by a\nsecond Pashto speaker.\n\n**Data Set Characteristics:**\n\n:Number of Instances: 2,685 pairs (rows) covering 2,174 distinct Pashto-script words; each Roman spelling appears once\n:Number of Attributes: 6 features (2 text, 2 numeric, 1 boolean, 1 categorical) + target; the frame has 7 columns\n:Default target: ``roman`` (text: the Roman spelling listed for ``pashto``)\n:Time coverage: list as of 13 November 2026 (date of the source file); the start date and per-entry dates were not recorded\n:Geographic coverage: one author from Peshawar, Khyber Pakhtunkhwa; place names in the list (Peshawar, Swat, Malakand, Batkhela, Hayatabad) are from northern Khyber Pakhtunkhwa\n:Source: Junaid Ahmad (pakdata author), the \"map\" section of ``translit.json`` (2,748 entries, file dated 2026-11-13) from the author's Roman-Pashto typing app. Entries prepared by the author with AI assistance and reviewed by the author. The file has no public URL; it is the author's own data, contributed to pakdata. The file's \"english\" section is not used.\n:License: Creative Commons Attribution 4.0 (CC BY 4.0), https://creativecommons.org/licenses/by/4.0/, granted by the author, who prepared the list and owns it. Credit \"Junaid Ahmad\" when you redistribute or adapt it (see Citation). No share-alike obligation.\n:Snapshot: 2026.12 (source file of 2026-11-13, built 2026-12-08)\n\n**Columns:**\n\n- ``pashto`` (str): the word in Perso-Arabic script as stored in the app, trimmed of\n  punctuation. 41 rows are two or three words (e.g. \"اسلام آباد\", Urdu \"کریں گے\").\n- ``roman`` (str, default target): the Roman spelling, lower case, a-z and\n  apostrophe. Every value is unique.\n- ``roman_rule`` (str): a deterministic transliteration of ``pashto`` with the fixed\n  table below. Generated by a rule, not by AI and not by a person.\n- ``n_chars`` (characters): letters in ``pashto``, spaces and vowel marks not counted (2-11)\n- ``is_multiword`` (bool): True if ``pashto`` or ``roman`` contains a space (in this\n  snapshot no ``roman`` value has a space, so it is True exactly for the 41 multi-word ``pashto`` rows)\n- ``n_spellings_for_word`` (count, 1-7): number of rows (Roman spellings) that share this\n  ``pashto`` word. 1,797 rows have a single spelling; \"کوم\" has 7, \"بس\" and \"وکړم\" have 6.\n- ``script_letters`` (category): which letters the ``pashto`` spelling uses, by a fixed rule:\n\n  - ``pashto`` (594 rows): has letters only Pashto uses (ټ ډ ړ ږ ښ ګ ځ څ ڼ ې ۍ) and none of the Urdu-only ones\n  - ``urdu`` (664 rows): has letters only Urdu uses (ٹ ڈ ڑ گ ں ھ ہ ے ۓ) and none of the Pashto-only ones\n  - ``mixed`` (7 rows): both kinds\n  - ``shared`` (1,420 rows): only letters common to both scripts, so the spelling alone cannot tell\n\nThe ``roman_rule`` table. Pashto script does not write short vowels, so the rule cannot\nadd them; it spells only the letters present. Word = text between spaces.\n\n- ا a, آ aa, أ a, إ i, ع a, ب b, پ p, ت/ټ/ٹ/ط t, ث/س/ص s, ج j, چ ch, ح/ھ h, خ kh,\n  د/ډ/ڈ d, ذ/ز/ض/ظ z, ر/ړ/ڑ r, ژ zh, ش sh, غ gh, ف f, ق q, ک/ك k, ګ/گ g, ل l, م m,\n  ن/ڼ/ں n, ۀ/ة a, ء and tatweel dropped, vowel marks dropped\n- Pashto letters, with one dialect choice each: ښ kh (northern/Yusufzai; southern\n  speakers say sh), ږ zh (southern; northern speakers say g), ځ dz, څ ts, ې e, ۍ ai,\n  ئ ey; and ے e, ۓ e, ؤ o\n- و: w at the start of a word or after a vowel letter, otherwise o\n- ی / ي / ى: y at the start of a word or after a vowel letter, otherwise i\n- ه / ہ: a at the end of a word, otherwise h\n\n**Default task and leakage guard:** produce ``roman`` (the Roman spelling listed for the word) from\n``pashto``. It is a text-to-text task, best scored with exact-match accuracy and\ncharacter error rate (CER, edit distance divided by the length of ``roman``). Every\n``roman`` is unique, so the target has 2,685 \"classes\", and a classifier cannot predict\nan unseen spelling: treat it as sequence-to-sequence. No column is excluded from the\nfeatures: ``roman_rule``, ``n_chars``, ``is_multiword``, ``n_spellings_for_word`` and\n``script_letters`` are all computed from ``pashto`` alone (``is_multiword`` also checks\n``roman`` for a space, but no ``roman`` value contains one). Split by word",
+  "url": "https://junaidaslam2006.github.io/pakData/datasets/pak_pashto_roman.html",
+  "sameAs": [
+    "https://huggingface.co/datasets/junaid008/pak_pashto_roman",
+    "https://www.kaggle.com/datasets/junaidaslam00/pakistan-roman-pashto-transliteration"
+  ],
+  "keywords": [
+    "Pakistan",
+    "machine learning",
+    "open data",
+    "pashto",
+    "transliteration",
+    "roman-script",
+    "nlp",
+    "low-resource"
+  ],
+  "license": "https://creativecommons.org/licenses/by/4.0/",
+  "isAccessibleForFree": true,
+  "creator": {
+    "@type": "Organization",
+    "name": "Junaid Ahmad, transliteration map"
+  },
+  "citation": "Ahmad, Junaid (2026). Roman Pashto transliteration pairs (translit.json \"map\", file of 2026-11-13) from the author's Roman-Pashto typing app (entries prepared by the author with AI assistance). Licence: CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Changes made by pakdata: punctuation trimmed, non-words and personal names removed, roman_rule, n_chars, is_multiword, n_spellings_for_word and script_letters added by fixed rules (pakdata snapshot 2026.12).",
+  "version": "2026.12",
+  "spatialCoverage": {
+    "@type": "Place",
+    "name": "Pakistan"
+  },
+  "includedInDataCatalog": {
+    "@type": "DataCatalog",
+    "name": "pakdata",
+    "url": "https://junaidaslam2006.github.io/pakData"
+  },
+  "isPartOf": {
+    "@type": "SoftwareSourceCode",
+    "name": "pakdata",
+    "codeRepository": "https://github.com/junaidaslam2006/pakData",
+    "identifier": "https://doi.org/10.5281/zenodo.24662545"
+  },
+  "distribution": [
+    {
+      "@type": "DataDownload",
+      "encodingFormat": "text/csv",
+      "contentUrl": "https://huggingface.co/datasets/junaid008/pak_pashto_roman/resolve/main/csv/pak_pashto_roman.csv"
+    },
+    {
+      "@type": "DataDownload",
+      "encodingFormat": "application/vnd.apache.parquet",
+      "contentUrl": "https://huggingface.co/datasets/junaid008/pak_pashto_roman/resolve/main/data/train.parquet"
+    },
+    {
+      "@type": "DataDownload",
+      "encodingFormat": "application/gzip",
+      "contentUrl": "https://raw.githubusercontent.com/junaidaslam2006/pakData/main/pakdata/data/pak_pashto_roman.csv.gz"
+    }
+  ]
+}</script></head>
+<body><div class="wrap">
+<p><a href="../index.html">← pakdata</a></p>
+<h1>Roman Pashto spellings paired with Pashto script (2,685 pairs, 2,174 words; not yet proofread)</h1>
+<div class="chips"><span class="chip">2,685 rows</span><span class="chip">target: roman</span>
+<span class="chip">CC BY 4.0</span><span class="chip">snapshot 2026.12</span></div>
+<p class="lead">Source: Junaid Ahmad, transliteration map (translit.json) from the author&#x27;s own Roman-Pashto typing app; prepared by the author with AI assistance</p>
+<p>Get it: <a href="https://github.com/junaidaslam2006/pakData#datasets">pakdata (Python)</a> · <a href="https://huggingface.co/datasets/junaid008/pak_pashto_roman">Hugging Face</a> · <a href="https://www.kaggle.com/datasets/junaidaslam00/pakistan-roman-pashto-transliteration">Kaggle</a> · <a href="https://huggingface.co/datasets/junaid008/pak_pashto_roman/resolve/main/csv/pak_pashto_roman.csv">CSV</a></p>
+<h2>Load it</h2>
+<pre>pip install pakdata
+
+from pakdata import load_pak_pashto_roman
+X, y = load_pak_pashto_roman(return_X_y=True)</pre>
+<p>More ways (pandas, Polars, DuckDB, PyTorch, R, Excel, JavaScript): <a href="https://github.com/junaidaslam2006/pakData/blob/main/docs/USING.md">usage guide</a>.</p>
+<h2>Data card</h2>
+<div class="descr">.. _pak_pashto_roman_dataset:
+
+Roman Pashto spellings paired with Pashto script
+------------------------------------------------
+
+Most Pashto speakers chat in Roman letters, not in Pashto script, and there is no
+standard spelling: the same word &quot;زموږ&quot; (our) is typed &quot;zamoong&quot;, &quot;zmong&quot;, &quot;zmunga&quot; and
+more. This dataset pairs 2,685 Roman spellings with the Pashto-script word they stand
+for, from the transliteration list of the project author&#x27;s own Roman-Pashto typing
+app. Next to each pair is ``roman_rule``, a spelling produced from the Pashto letters
+by a fixed character table, so you can see how far everyday Roman spellings drift
+from a letter-by-letter rule. The list has not yet been proofread by a
+second Pashto speaker.
+
+**Data Set Characteristics:**
+
+:Number of Instances: 2,685 pairs (rows) covering 2,174 distinct Pashto-script words; each Roman spelling appears once
+:Number of Attributes: 6 features (2 text, 2 numeric, 1 boolean, 1 categorical) + target; the frame has 7 columns
+:Default target: ``roman`` (text: the Roman spelling listed for ``pashto``)
+:Time coverage: list as of 13 November 2026 (date of the source file); the start date and per-entry dates were not recorded
+:Geographic coverage: one author from Peshawar, Khyber Pakhtunkhwa; place names in the list (Peshawar, Swat, Malakand, Batkhela, Hayatabad) are from northern Khyber Pakhtunkhwa
+:Source: Junaid Ahmad (pakdata author), the &quot;map&quot; section of ``translit.json`` (2,748 entries, file dated 2026-11-13) from the author&#x27;s Roman-Pashto typing app. Entries prepared by the author with AI assistance and reviewed by the author. The file has no public URL; it is the author&#x27;s own data, contributed to pakdata. The file&#x27;s &quot;english&quot; section is not used.
+:License: Creative Commons Attribution 4.0 (CC BY 4.0), https://creativecommons.org/licenses/by/4.0/, granted by the author, who prepared the list and owns it. Credit &quot;Junaid Ahmad&quot; when you redistribute or adapt it (see Citation). No share-alike obligation.
+:Snapshot: 2026.12 (source file of 2026-11-13, built 2026-12-08)
+
+**Columns:**
+
+- ``pashto`` (str): the word in Perso-Arabic script as stored in the app, trimmed of
+  punctuation. 41 rows are two or three words (e.g. &quot;اسلام آباد&quot;, Urdu &quot;کریں گے&quot;).
+- ``roman`` (str, default target): the Roman spelling, lower case, a-z and
+  apostrophe. Every value is unique.
+- ``roman_rule`` (str): a deterministic transliteration of ``pashto`` with the fixed
+  table below. Generated by a rule, not by AI and not by a person.
+- ``n_chars`` (characters): letters in ``pashto``, spaces and vowel marks not counted (2-11)
+- ``is_multiword`` (bool): True if ``pashto`` or ``roman`` contains a space (in this
+  snapshot no ``roman`` value has a space, so it is True exactly for the 41 multi-word ``pashto`` rows)
+- ``n_spellings_for_word`` (count, 1-7): number of rows (Roman spellings) that share this
+  ``pashto`` word. 1,797 rows have a single spelling; &quot;کوم&quot; has 7, &quot;بس&quot; and &quot;وکړم&quot; have 6.
+- ``script_letters`` (category): which letters the ``pashto`` spelling uses, by a fixed rule:
+
+  - ``pashto`` (594 rows): has letters only Pashto uses (ټ ډ ړ ږ ښ ګ ځ څ ڼ ې ۍ) and none of the Urdu-only ones
+  - ``urdu`` (664 rows): has letters only Urdu uses (ٹ ڈ ڑ گ ں ھ ہ ے ۓ) and none of the Pashto-only ones
+  - ``mixed`` (7 rows): both kinds
+  - ``shared`` (1,420 rows): only letters common to both scripts, so the spelling alone cannot tell
+
+The ``roman_rule`` table. Pashto script does not write short vowels, so the rule cannot
+add them; it spells only the letters present. Word = text between spaces.
+
+- ا a, آ aa, أ a, إ i, ع a, ب b, پ p, ت/ټ/ٹ/ط t, ث/س/ص s, ج j, چ ch, ح/ھ h, خ kh,
+  د/ډ/ڈ d, ذ/ز/ض/ظ z, ر/ړ/ڑ r, ژ zh, ش sh, غ gh, ف f, ق q, ک/ك k, ګ/گ g, ل l, م m,
+  ن/ڼ/ں n, ۀ/ة a, ء and tatweel dropped, vowel marks dropped
+- Pashto letters, with one dialect choice each: ښ kh (northern/Yusufzai; southern
+  speakers say sh), ږ zh (southern; northern speakers say g), ځ dz, څ ts, ې e, ۍ ai,
+  ئ ey; and ے e, ۓ e, ؤ o
+- و: w at the start of a word or after a vowel letter, otherwise o
+- ی / ي / ى: y at the start of a word or after a vowel letter, otherwise i
+- ه / ہ: a at the end of a word, otherwise h
+
+**Default task and leakage guard:** produce ``roman`` (the Roman spelling listed for the word) from
+``pashto``. It is a text-to-text task, best scored with exact-match accuracy and
+character error rate (CER, edit distance divided by the length of ``roman``). Every
+``roman`` is unique, so the target has 2,685 &quot;classes&quot;, and a classifier cannot predict
+an unseen spelling: treat it as sequence-to-sequence. No column is excluded from the
+features: ``roman_rule``, ``n_chars``, ``is_multiword``, ``n_spellings_for_word`` and
+``script_letters`` are all computed from ``pashto`` alone (``is_multiword`` also checks
+``roman`` for a space, but no ``roman`` value contains one). Split by word
+(``GroupKFold(groups=pashto)``) so that spellings of the same word are not in both
+train and test.
+
+Sanity check, run on this snapshot:
+
+- Naive baseline (predict the most common training spelling for every word, 5-fold
+  grouped CV): exact match 0 %, CER 0.995.
+- Nearest-neighbour lookup (TF-IDF character 1-3-grams of ``pashto``, copy the ``roman``
+  of the most similar training word, 5-fold grouped CV): exact match 0 % (a training
+  spelling can never equal a test one, since every spelling is unique), CER 0.53.
+- ``roman_rule`` used directly as the prediction (no training): exact match 22.5 %,
+  CER 0.27. A learned character model has to beat this.
+
+If you pick another target with ``target=...``, remove columns that leak it yourself:
+for example, ``target=&quot;script_letters&quot;`` with ``pashto`` as a feature is trivial.
+
+**How it was built:** ``scripts/build_pak_pashto_roman.py`` takes these steps:
+
+1. Read ``translit.json`` from the author&#x27;s disk (path set by ``--source`` or the
+   ``PAKDATA_PASHTO_TRANSLIT`` variable; no network access) and take its &quot;map&quot; object:
+   2,748 Roman spelling -&gt; Pashto-script entries.
+2. Trim whitespace; strip the punctuation typed with the word (، ؟ ۔ . , ? !) from the
+   Pashto side; normalise Unicode to NFC; lower-case the Roman side.
+3. Drop 1 entry with a digit (&quot;eighty&quot; -&gt; &quot;۸۰&quot;). No URLs, e-mail addresses, emoji or
+   phone numbers were present; the script would drop them too.
+4. Drop 14 entries that are not words: single letters (&quot;k&quot; -&gt; &quot;ک&quot;, &quot;t&quot; -&gt; &quot;ت&quot; ...) and
+   drawn-out hesitation sounds (&quot;ااا&quot;, &quot;مم&quot;, &quot;ممم&quot;).
+5. Drop 47 entries (45 Pashto spellings) that are personal given names of private people
+   (the author&#x27;s friends, classmates, teachers, family), found by reading the whole list
+   by hand. The script matches them by a SHA-256 hash of the Pashto spelling, so it does
+   not publish the names. Place names, public figures and cartoon characters are kept.
+6. Drop 1 entry, &quot;nan&quot; -&gt; &quot;نن&quot; (today), because ``pandas.read_csv`` reads the string
+   &quot;nan&quot; as a missing value.
+7. Add ``roman_rule``, ``n_chars``, ``is_multiword``, ``n_spellings_for_word`` and
+   ``script_letters`` by the fixed rules above, sort by ``pashto`` then ``roman``, and
+   write the gzipped CSV.
+
+The build script does not impute, correct or generate any value (the entries themselves were prepared by the author with AI assistance); there are no missing values.
+2,748 - 1 - 14 - 47 - 1 = 2,685 rows.
+
+**Caveats and known biases:**
+
+- **Not yet proofread.** The pairs have not been checked by a second Pashto speaker. Some pairs are translations rather than transliterations
+  (&quot;pehla&quot;, Urdu for &quot;first&quot;, -&gt; Pashto &quot;اوله&quot;) and some look wrong (&quot;gonna&quot; -&gt; &quot;کبا&quot;,
+  &quot;drkre&quot; -&gt; &quot;ضرورے&quot;).
+- **Not only Pashto.** Everyday chat code-switches, so the list mixes Pashto, Urdu and
+  English: about a quarter of the rows use Urdu-only letters (``script_letters ==
+  &quot;urdu&quot;``), e.g. &quot;kyun&quot; -&gt; &quot;کیوں&quot;, and English loans are written in Urdu style, e.g.
+  &quot;true&quot; -&gt; &quot;ٹرو&quot;. Filter on ``script_letters`` if you want Pashto only; ``shared`` rows
+  can be either language.
+- **One source.** The whole list comes from one author&#x27;s app, so the spelling
+  variation shown is not a survey of how many Pashto speakers write. The file does
+  not record how often each spelling is used: a rare spelling counts the same as a
+  common one.
+- **Homographs are merged.** Pashto script without vowel marks can stand for several
+  words: &quot;کوم&quot; covers both &quot;kom&quot; (which) and &quot;kawam&quot; (I do), and all 7 spellings sit on
+  one ``pashto`` value.
+- **Dialect.** ``roman_rule`` makes one choice per dialect-dependent letter (ښ -&gt; kh,
+  ږ -&gt; zh). The list uses both: &quot;mung&quot;/&quot;zmong&quot; for ږ shows the northern g and the
+  southern zh side by side. Rule mismatches are not typing errors.
+- **Small and uneven.** 2,174 words is a small vocabulary, weighted to everyday chat
+  (pronouns, verbs of saying and doing, school and family words) and to the author&#x27;s
+  own life and social circle. Names of private people were removed, so person names are almost absent.
+
+**Suggested tasks:**
+
+1. Transliteration (beginner): score ``roman_rule`` against ``roman`` with exact match
+   and CER, then write your own improved rule table and compare.
+2. Sequence-to-sequence: train a character-level model (n-gram, CRF or a small
+   seq2seq network) on ``pashto`` -&gt; ``roman`` with ``GroupKFold`` by ``pashto`` and try
+   to beat the rule&#x27;s CER of 0.27.
+3. Reverse direction for input methods: predict ``pashto`` from ``roman``
+   (``target=&quot;pashto&quot;``) and measure top-k accuracy, the task a Roman-Pashto keyboard solves.
+4. Spelling variation: for words with ``n_spellings_for_word &gt;= 3``, study which letters
+   vary (ښ as kh/x/sh, ږ as g/zh, dropped vowels) and cluster spellings.
+5. Language identification: classify ``script_letters`` ``pashto`` vs ``urdu`` from the
+   Roman spelling alone (``target=&quot;script_letters&quot;``, drop ``pashto`` and
+   ``roman_rule`` from X).
+
+**Citation / attribution:**
+
+Ahmad, Junaid (2026). Roman Pashto transliteration pairs (translit.json &quot;map&quot;, file of
+2026-11-13) from the author&#x27;s Roman-Pashto typing app (entries prepared by the author with
+AI assistance). Licence: CC BY 4.0
+(https://creativecommons.org/licenses/by/4.0/). Changes made by pakdata: punctuation
+trimmed, non-words and personal names removed, roman_rule, n_chars, is_multiword,
+n_spellings_for_word and script_letters added by fixed rules (snapshot 2026.12).</div>
+<h2>Cite</h2>
+<p>Ahmad, Junaid (2026). Roman Pashto transliteration pairs (translit.json &quot;map&quot;, file of 2026-11-13) from the author&#x27;s Roman-Pashto typing app (entries prepared by the author with AI assistance). Licence: CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Changes made by pakdata: punctuation trimmed, non-words and personal names removed, roman_rule, n_chars, is_multiword, n_spellings_for_word and script_letters added by fixed rules (pakdata snapshot 2026.12).<br>Packaged by pakdata, DOI <a href="https://doi.org/10.5281/zenodo.24662545">10.5281/zenodo.24662545</a>.</p>
+</div></body></html>

@@ -1,0 +1,291 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pakistan and South Asia gender indicators: annual World Bank Gender Statistics for 8 countries, 1960-2025 | pakdata</title><meta name="description" content="Pakistan and South Asia gender indicators: annual World Bank Gender Statistics for 8 countries, 1960-2025. 528 rows. Free download, CC BY 4.0.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&family=IBM+Plex+Sans:wght@400;600&family=IBM+Plex+Mono&display=swap"><style>
+:root{--bg:#f6f7f4;--surface:#fff;--sunk:#eef0ea;--fg:#18201b;--muted:#5b665e;--line:#dde1d8;--accent:#0b6b3a;--accent-soft:#e2efe6}
+@media (prefers-color-scheme:dark){:root{--bg:#0f1411;--surface:#161d18;--sunk:#1c2520;--fg:#e6ece7;--muted:#9aa79e;--line:#2a352e;--accent:#4cc98a;--accent-soft:#19352a;color-scheme:dark}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 "IBM Plex Sans","Segoe UI",system-ui,sans-serif}
+.wrap{max-width:980px;margin:0 auto;padding:28px max(16px,env(safe-area-inset-left)) 56px}
+h1,h2{font-family:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;letter-spacing:-.01em;line-height:1.2;text-wrap:balance}
+h1{font-size:2.2rem;margin:.2em 0}h1 span{color:var(--accent)}
+a{color:var(--accent)}code,pre{font-family:"IBM Plex Mono",Consolas,monospace;font-size:.86rem}
+pre{background:var(--sunk);border:1px solid var(--line);border-radius:8px;padding:12px;overflow-x:auto}
+.lead{color:var(--muted);max-width:62ch}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:14px;margin-top:18px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px;display:flex;flex-direction:column;gap:6px}
+.card h3{margin:0;font-size:1rem}.meta{color:var(--muted);font-size:.85rem}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}.chip{font-size:.8rem;padding:2px 10px;border-radius:999px;background:var(--accent-soft)}
+table{border-collapse:collapse;font-size:.9rem}td,th{border-bottom:1px solid var(--line);padding:6px 10px;text-align:left;vertical-align:top}
+.descr{white-space:pre-wrap;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px;font-size:.82rem;overflow-x:auto}
+</style><script type="application/ld+json">{
+  "@context": "https://schema.org/",
+  "@type": "Dataset",
+  "name": "Pakistan and South Asia gender indicators: annual World Bank Gender Statistics for 8 countries, 1960-2025",
+  "description": ".. _pak_gender_indicators_dataset:\n\nPakistan and South Asia gender indicators: annual World Bank Gender Statistics, 1960-2025\n-------------------------------------------------------------------------------------------\n\nHow many women in Pakistan work outside the home, read and write, finish school, marry\nas children, or sit in parliament, and how does Pakistan compare with its neighbours?\nThis dataset collects 36 sex-disaggregated or women-specific indicators from the World\nBank's Gender Statistics database for Pakistan and the seven other South Asian (SAARC)\ncountries. One row is one country in one year. Pakistan alone would give only 66 rows,\nso the neighbours add the comparison and the sample size.\n\nThe economy-wide totals that ``pak_economy`` already ships (total labour-force\nparticipation, total literacy, total school enrolment, total fertility, total life\nexpectancy) are left out on purpose; here every series is split by sex or is about\nwomen and girls.\n\n**Data Set Characteristics:**\n\n:Number of Instances: 528 country-years (8 countries x 66 years, 1960-2025, a balanced panel; 288 rows, 1990-2025, have the default target)\n:Number of Attributes: 35 features (1 categorical, 34 numeric including ``year``) + target; the frame has 39 columns\n:Default target: ``female_labour_force_participation_pct`` (share of women aged 15+ who are in the labour force, ILO modelled estimate, %)\n:Time coverage: 1960-2025. ILO labour series cover 1990-2025 only; survey-based series (literacy, child marriage, contraception, skilled birth attendance) exist only in survey years\n:Geographic coverage: national level for 8 countries: Afghanistan (AFG), Bangladesh (BGD), Bhutan (BTN), India (IND), Sri Lanka (LKA), Maldives (MDV), Nepal (NPL), Pakistan (PAK). No provincial breakdown.\n:Source: World Bank, Gender Statistics database (GDS, World Bank API source 14), https://datacatalog.worldbank.org/search/dataset/0037654 , retrieved through the World Bank Indicators API v2: ``https://api.worldbank.org/v2/country/AFG;BGD;BTN;IND;LKA;MDV;NPL;PAK/indicator/<code>?source=14&format=json``. Series metadata (licence and original source): ``https://api.worldbank.org/v2/sources/14/series/<code>/metadata?format=json``\n:License: Creative Commons Attribution 4.0 (CC BY 4.0), https://datacatalog.worldbank.org/public-licenses#cc-by . Every one of the 36 series reports ``License_Type`` = \"CC BY-4.0\" in its World Bank metadata; the build script checks this and would drop any series that did not. Attribution is required: credit the World Bank and the original producers listed under Citation. No share-alike obligation.\n:Snapshot: 2026.12 (retrieved 2026-12-08; Gender Statistics last updated 2026-10-14)\n\n**Columns:**\n\nIdentifiers:\n\n- ``country_iso3`` (category): ISO 3166-1 alpha-3 code (AFG, BGD, BTN, IND, LKA, MDV, NPL, PAK). Kept as a feature, so a model can learn country effects.\n- ``country`` (category): World Bank short country name. It duplicates ``country_iso3``, so it is not a feature.\n- ``year`` (int): calendar year\n\nLabour market (ILO Modelled Estimates, 1990-2025; World Bank code in brackets):\n\n- ``female_labour_force_participation_pct`` (% of women 15+) [SL.TLF.CACT.FE.ZS]: **default target**\n- ``male_labour_force_participation_pct`` (% of men 15+) [SL.TLF.CACT.MA.ZS]\n- ``female_to_male_lfp_ratio_pct`` (%) [SL.TLF.CACT.FM.ZS]: female rate / male rate x 100 (leakage, not a feature)\n- ``female_share_of_labour_force_pct`` (% of the total labour force that is female) [SL.TLF.TOTL.FE.ZS] (leakage, not a feature)\n- ``female_unemployment_pct``, ``male_unemployment_pct`` (% of the female / male labour force) [SL.UEM.TOTL.FE.ZS, SL.UEM.TOTL.MA.ZS]\n- ``female_vulnerable_employment_pct``, ``male_vulnerable_employment_pct`` (% of female / male employment: own-account and contributing family workers) [SL.EMP.VULN.FE.ZS, SL.EMP.VULN.MA.ZS]\n- ``female_wage_salaried_workers_pct`` (% of female employment) [SL.EMP.WORK.FE.ZS]\n- ``female_employment_in_agriculture_pct``, ``male_employment_in_agriculture_pct`` (% of female / male employment) [SL.AGR.EMPL.FE.ZS, SL.AGR.EMPL.MA.ZS]\n\nLiteracy and education (UNESCO Institute for Statistics):\n\n- ``female_adult_literacy_pct``, ``male_adult_literacy_pct`` (% of women / men aged 15+ who can read and write) [SE.ADT.LITR.FE.ZS, SE.ADT.LITR.MA.ZS]\n- ``female_youth_literacy_pct``, ``male_youth_literacy_pct`` (% of ages 15-24) [SE.ADT.1524.LT.FE.ZS, SE.ADT.1524.LT.MA.ZS]\n- ``female_primary_enrolment_gross_pct``, ``male_primary_enrolment_gross_pct`` (gross enrolment ratio, %) [SE.PRM.ENRR.FE, SE.PRM.ENRR.MA]\n- ``female_secondary_enrolment_gross_pct``, ``male_secondary_enrolment_gross_pct`` (%) [SE.SEC.ENRR.FE, SE.SEC.ENRR.MA]\n- ``female_tertiary_enrolment_gross_pct``, ``male_tertiary_enrolment_gross_pct`` (%) [SE.TER.ENRR.FE, SE.TER.ENRR.MA]",
+  "url": "https://junaidaslam2006.github.io/pakData/datasets/pak_gender_indicators.html",
+  "sameAs": [
+    "https://huggingface.co/datasets/junaid008/pak_gender_indicators",
+    "https://www.kaggle.com/datasets/junaidaslam00/pakistan-south-asia-gender-indicators"
+  ],
+  "keywords": [
+    "Pakistan",
+    "machine learning",
+    "open data",
+    "gender",
+    "world-bank",
+    "south-asia",
+    "panel-data",
+    "time-series"
+  ],
+  "license": "https://creativecommons.org/licenses/by/4.0/",
+  "isAccessibleForFree": true,
+  "creator": {
+    "@type": "Organization",
+    "name": "World Bank, Gender Statistics database"
+  },
+  "citation": "World Bank, Gender Statistics (GDS), https://datacatalog.worldbank.org/search/dataset/0037654 , retrieved 2026-12-08 via https://api.worldbank.org/v2 (source 14, last updated 2026-10-14). Licensed under CC BY 4.0 (https://datacatalog.worldbank.org/public-licenses#cc-by). Original sources as credited by the World Bank: ILO Modelled Estimates database (ILOEST) for labour-market series; UNESCO Institute for Statistics (UIS) for literacy, enrolment, completion and gender parity; UN Population Division, World Population Prospects for adolescent fertility, life expectancy and female population share; WHO, UNICEF, UNFPA, World Bank Group and UNDESA/Population Division, Trends in Maternal Mortality for maternal mortality; UN Inter-agency Group for Child Mortality Estimation (UN IGME) for infant mortality; UNICEF for skilled birth attendance and child marriage; UN Population Division household surveys for contraceptive prevalence; Inter-Parliamentary Union (IPU) for women in parliament. Changes: 36 series selected for Pakistan and 7 South Asian countries, renamed to snake_case and pivoted to one row per country-year by pakdata (snapshot 2026.12).",
+  "version": "2026.12",
+  "spatialCoverage": {
+    "@type": "Place",
+    "name": "Pakistan"
+  },
+  "includedInDataCatalog": {
+    "@type": "DataCatalog",
+    "name": "pakdata",
+    "url": "https://junaidaslam2006.github.io/pakData"
+  },
+  "isPartOf": {
+    "@type": "SoftwareSourceCode",
+    "name": "pakdata",
+    "codeRepository": "https://github.com/junaidaslam2006/pakData",
+    "identifier": "https://doi.org/10.5281/zenodo.24662545"
+  },
+  "distribution": [
+    {
+      "@type": "DataDownload",
+      "encodingFormat": "text/csv",
+      "contentUrl": "https://huggingface.co/datasets/junaid008/pak_gender_indicators/resolve/main/csv/pak_gender_indicators.csv"
+    },
+    {
+      "@type": "DataDownload",
+      "encodingFormat": "application/vnd.apache.parquet",
+      "contentUrl": "https://huggingface.co/datasets/junaid008/pak_gender_indicators/resolve/main/data/train.parquet"
+    },
+    {
+      "@type": "DataDownload",
+      "encodingFormat": "application/gzip",
+      "contentUrl": "https://raw.githubusercontent.com/junaidaslam2006/pakData/main/pakdata/data/pak_gender_indicators.csv.gz"
+    }
+  ],
+  "temporalCoverage": "1960/2025"
+}</script></head>
+<body><div class="wrap">
+<p><a href="../index.html">← pakdata</a></p>
+<h1>Pakistan and South Asia gender indicators: annual World Bank Gender Statistics for 8 countries, 1960-2025</h1>
+<div class="chips"><span class="chip">528 rows</span><span class="chip">target: female_labour_force_participation_pct</span>
+<span class="chip">CC BY 4.0</span><span class="chip">snapshot 2026.12</span></div>
+<p class="lead">Source: World Bank, Gender Statistics database (API source 14)</p>
+<p>Get it: <a href="https://github.com/junaidaslam2006/pakData#datasets">pakdata (Python)</a> · <a href="https://huggingface.co/datasets/junaid008/pak_gender_indicators">Hugging Face</a> · <a href="https://www.kaggle.com/datasets/junaidaslam00/pakistan-south-asia-gender-indicators">Kaggle</a> · <a href="https://huggingface.co/datasets/junaid008/pak_gender_indicators/resolve/main/csv/pak_gender_indicators.csv">CSV</a></p>
+<h2>Load it</h2>
+<pre>pip install pakdata
+
+from pakdata import load_pak_gender_indicators
+X, y = load_pak_gender_indicators(return_X_y=True)</pre>
+<p>More ways (pandas, Polars, DuckDB, PyTorch, R, Excel, JavaScript): <a href="https://github.com/junaidaslam2006/pakData/blob/main/docs/USING.md">usage guide</a>.</p>
+<h2>Data card</h2>
+<div class="descr">.. _pak_gender_indicators_dataset:
+
+Pakistan and South Asia gender indicators: annual World Bank Gender Statistics, 1960-2025
+-------------------------------------------------------------------------------------------
+
+How many women in Pakistan work outside the home, read and write, finish school, marry
+as children, or sit in parliament, and how does Pakistan compare with its neighbours?
+This dataset collects 36 sex-disaggregated or women-specific indicators from the World
+Bank&#x27;s Gender Statistics database for Pakistan and the seven other South Asian (SAARC)
+countries. One row is one country in one year. Pakistan alone would give only 66 rows,
+so the neighbours add the comparison and the sample size.
+
+The economy-wide totals that ``pak_economy`` already ships (total labour-force
+participation, total literacy, total school enrolment, total fertility, total life
+expectancy) are left out on purpose; here every series is split by sex or is about
+women and girls.
+
+**Data Set Characteristics:**
+
+:Number of Instances: 528 country-years (8 countries x 66 years, 1960-2025, a balanced panel; 288 rows, 1990-2025, have the default target)
+:Number of Attributes: 35 features (1 categorical, 34 numeric including ``year``) + target; the frame has 39 columns
+:Default target: ``female_labour_force_participation_pct`` (share of women aged 15+ who are in the labour force, ILO modelled estimate, %)
+:Time coverage: 1960-2025. ILO labour series cover 1990-2025 only; survey-based series (literacy, child marriage, contraception, skilled birth attendance) exist only in survey years
+:Geographic coverage: national level for 8 countries: Afghanistan (AFG), Bangladesh (BGD), Bhutan (BTN), India (IND), Sri Lanka (LKA), Maldives (MDV), Nepal (NPL), Pakistan (PAK). No provincial breakdown.
+:Source: World Bank, Gender Statistics database (GDS, World Bank API source 14), https://datacatalog.worldbank.org/search/dataset/0037654 , retrieved through the World Bank Indicators API v2: ``https://api.worldbank.org/v2/country/AFG;BGD;BTN;IND;LKA;MDV;NPL;PAK/indicator/&lt;code&gt;?source=14&amp;format=json``. Series metadata (licence and original source): ``https://api.worldbank.org/v2/sources/14/series/&lt;code&gt;/metadata?format=json``
+:License: Creative Commons Attribution 4.0 (CC BY 4.0), https://datacatalog.worldbank.org/public-licenses#cc-by . Every one of the 36 series reports ``License_Type`` = &quot;CC BY-4.0&quot; in its World Bank metadata; the build script checks this and would drop any series that did not. Attribution is required: credit the World Bank and the original producers listed under Citation. No share-alike obligation.
+:Snapshot: 2026.12 (retrieved 2026-12-08; Gender Statistics last updated 2026-10-14)
+
+**Columns:**
+
+Identifiers:
+
+- ``country_iso3`` (category): ISO 3166-1 alpha-3 code (AFG, BGD, BTN, IND, LKA, MDV, NPL, PAK). Kept as a feature, so a model can learn country effects.
+- ``country`` (category): World Bank short country name. It duplicates ``country_iso3``, so it is not a feature.
+- ``year`` (int): calendar year
+
+Labour market (ILO Modelled Estimates, 1990-2025; World Bank code in brackets):
+
+- ``female_labour_force_participation_pct`` (% of women 15+) [SL.TLF.CACT.FE.ZS]: **default target**
+- ``male_labour_force_participation_pct`` (% of men 15+) [SL.TLF.CACT.MA.ZS]
+- ``female_to_male_lfp_ratio_pct`` (%) [SL.TLF.CACT.FM.ZS]: female rate / male rate x 100 (leakage, not a feature)
+- ``female_share_of_labour_force_pct`` (% of the total labour force that is female) [SL.TLF.TOTL.FE.ZS] (leakage, not a feature)
+- ``female_unemployment_pct``, ``male_unemployment_pct`` (% of the female / male labour force) [SL.UEM.TOTL.FE.ZS, SL.UEM.TOTL.MA.ZS]
+- ``female_vulnerable_employment_pct``, ``male_vulnerable_employment_pct`` (% of female / male employment: own-account and contributing family workers) [SL.EMP.VULN.FE.ZS, SL.EMP.VULN.MA.ZS]
+- ``female_wage_salaried_workers_pct`` (% of female employment) [SL.EMP.WORK.FE.ZS]
+- ``female_employment_in_agriculture_pct``, ``male_employment_in_agriculture_pct`` (% of female / male employment) [SL.AGR.EMPL.FE.ZS, SL.AGR.EMPL.MA.ZS]
+
+Literacy and education (UNESCO Institute for Statistics):
+
+- ``female_adult_literacy_pct``, ``male_adult_literacy_pct`` (% of women / men aged 15+ who can read and write) [SE.ADT.LITR.FE.ZS, SE.ADT.LITR.MA.ZS]
+- ``female_youth_literacy_pct``, ``male_youth_literacy_pct`` (% of ages 15-24) [SE.ADT.1524.LT.FE.ZS, SE.ADT.1524.LT.MA.ZS]
+- ``female_primary_enrolment_gross_pct``, ``male_primary_enrolment_gross_pct`` (gross enrolment ratio, %) [SE.PRM.ENRR.FE, SE.PRM.ENRR.MA]
+- ``female_secondary_enrolment_gross_pct``, ``male_secondary_enrolment_gross_pct`` (%) [SE.SEC.ENRR.FE, SE.SEC.ENRR.MA]
+- ``female_tertiary_enrolment_gross_pct``, ``male_tertiary_enrolment_gross_pct`` (%) [SE.TER.ENRR.FE, SE.TER.ENRR.MA]
+- ``gender_parity_index_primary_secondary`` (ratio, 1 = parity): girls&#x27; gross enrolment / boys&#x27;, primary and secondary combined [SE.ENR.PRSC.FM.ZS]
+- ``female_primary_completion_pct``, ``male_primary_completion_pct`` (% of the relevant age group) [SE.PRM.CMPT.FE.ZS, SE.PRM.CMPT.MA.ZS]
+
+Gross enrolment and completion ratios can exceed 100 when over-age or repeating pupils are counted.
+
+Health, marriage and demography:
+
+- ``adolescent_fertility_per_1000_women_15_19`` (births per 1,000 women aged 15-19) [SP.ADO.TFRT], UN World Population Prospects
+- ``maternal_mortality_per_100k_live_births`` (modelled estimate) [SH.STA.MMRT], UN Maternal Mortality Estimation Inter-Agency Group
+- ``births_attended_by_skilled_staff_pct`` (% of births) [SH.STA.BRTC.ZS], UNICEF, survey years only
+- ``contraceptive_prevalence_any_method_pct`` (% of married women 15-49) [SP.DYN.CONU.ZS], UN Population Division, survey years only
+- ``women_married_by_18_pct_of_20_24``, ``women_married_by_15_pct_of_20_24`` (% of women aged 20-24 first married before 18 / 15) [SP.M18.2024.FE.ZS, SP.M15.2024.FE.ZS], UNICEF, survey years only
+- ``female_life_expectancy_years``, ``male_life_expectancy_years`` (years at birth) [SP.DYN.LE00.FE.IN, SP.DYN.LE00.MA.IN], UN World Population Prospects
+- ``female_infant_mortality_per_1000_live_births``, ``male_infant_mortality_per_1000_live_births`` [SP.DYN.IMRT.FE.IN, SP.DYN.IMRT.MA.IN], UN IGME
+- ``female_population_pct`` (% of the total population) [SP.POP.TOTL.FE.ZS], UN World Population Prospects
+
+Political voice:
+
+- ``women_in_parliament_pct_seats`` (% of seats in the lower or single house held by women) [SG.GEN.PARL.ZS], Inter-Parliamentary Union
+
+**Default task and leakage guard:** regression of ``female_labour_force_participation_pct``
+from the education, health, demographic and other labour indicators of the same
+country and year. Three columns are kept in ``frame`` but left out of ``X``:
+
+- ``country`` duplicates the ``country_iso3`` identifier.
+- ``female_to_male_lfp_ratio_pct`` is the target divided by
+  ``male_labour_force_participation_pct`` (times 100). Together with the male rate, which
+  is a feature, it gives back the target exactly.
+- ``female_share_of_labour_force_pct`` is computed from the same ILO female and male
+  labour-force estimates as the target.
+
+The target is missing before 1990, so drop those rows (``y.notna()``) before fitting.
+Sanity check, run on this snapshot with ``HistGradientBoostingRegressor`` (it accepts
+the missing values) on the 288 rows that have a target:
+
+- Shuffled 5-fold cross-validation, ``country_iso3`` one-hot encoded: R^2 = 0.95. This
+  number is too optimistic: neighbouring years of the same country land in both train
+  and test folds.
+- Leave-one-country-out (``GroupKFold`` by country, 8 folds): pooled R^2 = -0.53,
+  MAE = 13.4 points. Predicting the training-fold mean does better (R^2 = -0.28,
+  MAE = 11.4). Eight countries are too few to learn how female participation depends
+  on the other indicators *across* countries. Bhutan (53-66 %) and Afghanistan (5-21 %)
+  lie far from the others.
+- Time split (train 1990-2015, test 2016-2025, 80 rows): R^2 = 0.75, MAE = 4.7 points.
+  Simply carrying each country&#x27;s 2015 value forward does better: R^2 = 0.87, MAE = 2.9.
+- Naive persistence (predict last year&#x27;s value for the same country): R^2 = 0.99,
+  MAE = 0.81 points. The ILO series are smooth model outputs, so this is the baseline
+  any forecasting model has to beat.
+
+In short, the dataset is better for panel and time-series questions, and for teaching
+why random cross-validation misleads on panel data, than for a high cross-country
+R^2. If you pick another target with ``target=...``, remove the columns derived from
+it yourself. For example, with ``target=&quot;female_adult_literacy_pct&quot;`` drop
+``female_youth_literacy_pct``; with ``target=&quot;gender_parity_index_primary_secondary&quot;``
+drop the female and male primary and secondary enrolment columns.
+
+**How it was built:** ``scripts/build_pak_gender_indicators.py`` takes these steps:
+
+1. For each of the 36 series, read its World Bank metadata
+   (``/v2/sources/14/series/&lt;code&gt;/metadata``) and check that ``License_Type`` is
+   CC BY 4.0. A series without it is dropped (none were).
+2. Download the series for the 8 countries and the years 1960-2030 from the World Bank
+   Indicators API v2 (source 14, JSON), pausing 0.5 s between requests and retrying
+   with back-off on errors.
+3. Check that the API returned the requested indicator and only the requested countries.
+4. Pivot to one row per country and year. Values are stored exactly as the API returns
+   them; nothing is imputed, interpolated or recomputed.
+5. Keep the years up to the last year with any value (2025), add the country name, sort
+   by country and year, and check that the panel is balanced (66 years per country)
+   with no duplicate country-years.
+
+**Caveats and known biases:**
+
+- **Modelled, not measured.** Every labour series is an ILO *modelled* estimate. Where a
+  country has no recent labour force survey, the ILO fills the gap with a model, and
+  the most recent years (2025 in this snapshot) are projections. Maternal mortality is
+  a modelled estimate with wide uncertainty intervals that are not included here. Life
+  expectancy, adolescent fertility and female population share come from the UN World
+  Population Prospects models. Treat them as estimates, not observations.
+- **Survey years only.** Literacy (88-95 values in total), contraceptive prevalence (89),
+  skilled birth attendance (105) and child marriage (32) exist only in the years of a
+  census or a household survey (DHS, MICS, PSLM and others). Most cells are empty:
+  9,370 of the 20,592 cells in the frame (45 %) are missing, and they stay missing
+  (NaN). Pakistan has child-marriage figures for 1991, 2007, 2013 and 2018 only.
+- **Different definitions over time.** Gross enrolment ratios can exceed 100. Survey
+  methods and definitions of literacy change between rounds, so year-to-year jumps in
+  survey series can reflect a new survey rather than real change.
+- **Source values kept as published**, even when they look extreme:
+
+  - Afghanistan&#x27;s female primary enrolment is 0 % in 2000 and 2001, its female secondary
+    enrolment and gender parity index are 0 in 2001 (the Taliban ban on girls&#x27;
+    schooling).
+  - Bangladesh&#x27;s male life expectancy is 22.8 years in 1971 (the Liberation War).
+  - The Maldives has a female population share as low as 37.8 % (2022), because of
+    its large male migrant workforce, and female tertiary enrolment far above male.
+
+- **Small panel.** Eight countries, highly autocorrelated years. Rows are not
+  independent; use grouped or time-based cross-validation.
+- **National averages only.** The figures hide large gaps between provinces, between
+  rural and urban areas and between income groups, which are very large in Pakistan.
+- **Borders and statehood.** Bangladesh appears before 1971 as the World Bank reports
+  it; country boundaries follow World Bank conventions, which imply no judgement on the
+  legal status of any territory.
+
+**Suggested tasks:**
+
+1. Panel regression: predict ``female_labour_force_participation_pct`` with
+   ``HistGradientBoostingRegressor``. Compare shuffled ``KFold``, ``GroupKFold`` by
+   country and a time split, and explain why the scores differ so much.
+2. Forecasting: forecast Pakistan&#x27;s female labour force participation or adolescent
+   fertility for 2021-2025 from 1990-2020 and beat the naive persistence baseline.
+3. Gender gaps: compute female-minus-male gaps in literacy, enrolment and life
+   expectancy, and plot how Pakistan&#x27;s gaps closed (or did not) compared with
+   Bangladesh and India.
+4. Missing data: count missing cells per series and country, compare listwise deletion
+   with model-based handling, and discuss why survey series should not be naively
+   interpolated.
+5. Correlation and causation: relate adolescent fertility to girls&#x27; secondary
+   enrolment across country-years, and discuss confounding by income and time trends.
+
+**Citation / attribution:**
+
+World Bank, Gender Statistics (GDS), https://datacatalog.worldbank.org/search/dataset/0037654 ,
+retrieved 2026-12-08 through https://api.worldbank.org/v2 (source 14, last updated
+2026-10-14). Licensed under CC BY 4.0 (https://datacatalog.worldbank.org/public-licenses#cc-by).
+
+Original sources as credited by the World Bank: International Labour Organization, ILO
+Modelled Estimates database (ILOEST) (labour series); UNESCO Institute for Statistics
+(literacy, enrolment, completion, gender parity); United Nations Population Division,
+World Population Prospects (adolescent fertility, life expectancy, female population
+share) and household surveys (contraceptive prevalence); WHO, UNICEF, UNFPA, World Bank
+Group and UNDESA/Population Division, Trends in Maternal Mortality (maternal
+mortality); UN Inter-agency Group for Child Mortality Estimation (infant mortality);
+UNICEF (skilled birth attendance, child marriage); Inter-Parliamentary Union (women in
+parliament). UNESCO UIS publishes its own data under CC BY-SA 3.0 IGO; this snapshot
+uses the World Bank&#x27;s CC BY 4.0 redistribution of it.
+
+Changes made by pakdata: 36 series selected for 8 countries, renamed to snake_case and
+pivoted to one row per country-year (snapshot 2026.12).</div>
+<h2>Cite</h2>
+<p>World Bank, Gender Statistics (GDS), https://datacatalog.worldbank.org/search/dataset/0037654 , retrieved 2026-12-08 via https://api.worldbank.org/v2 (source 14, last updated 2026-10-14). Licensed under CC BY 4.0 (https://datacatalog.worldbank.org/public-licenses#cc-by). Original sources as credited by the World Bank: ILO Modelled Estimates database (ILOEST) for labour-market series; UNESCO Institute for Statistics (UIS) for literacy, enrolment, completion and gender parity; UN Population Division, World Population Prospects for adolescent fertility, life expectancy and female population share; WHO, UNICEF, UNFPA, World Bank Group and UNDESA/Population Division, Trends in Maternal Mortality for maternal mortality; UN Inter-agency Group for Child Mortality Estimation (UN IGME) for infant mortality; UNICEF for skilled birth attendance and child marriage; UN Population Division household surveys for contraceptive prevalence; Inter-Parliamentary Union (IPU) for women in parliament. Changes: 36 series selected for Pakistan and 7 South Asian countries, renamed to snake_case and pivoted to one row per country-year by pakdata (snapshot 2026.12).<br>Packaged by pakdata, DOI <a href="https://doi.org/10.5281/zenodo.24662545">10.5281/zenodo.24662545</a>.</p>
+</div></body></html>

@@ -133,7 +133,7 @@ pre.descr { font-family: var(--mono); font-size: 0.8rem; white-space: pre-wrap; 
   <div class="wrap">
     <div class="brand">
       <h1>pak<span>data</span> explorer</h1>
-      <p>Eight real, openly licensed Pakistani datasets for machine learning. Every row here is exactly what <code>pakdata</code> loads.</p>
+      <p>Real, openly licensed Pakistani datasets for machine learning. Every row here is exactly what <code>pakdata</code> loads.</p>
     </div>
     <div class="pip" id="pipline">pip install pakdata</div>
   </div>
@@ -324,11 +324,26 @@ X, y = load_${d.name}(return_X_y=True)`;
       const top = data.rows.filter(r => r[iy] !== null).sort((a, b) => b[iy] - a[iy]).slice(0, cfg.top || 15);
       labels = top.map(r => r[ix]);
       datasets = [{ label: cfg.y, data: top.map(r => r[iy]), backgroundColor: P[0], borderRadius: 4 }];
+    } else if (cfg.kind === "count") {
+      // number of rows per value of x, one bar per series value (for text / label datasets)
+      const ix = col(cfg.x), counts = new Map(), xs = new Map();
+      for (const r of data.rows) {
+        const x = r[ix]; if (x === null) continue;
+        const g = is >= 0 ? String(r[is]) : "rows";
+        if (cfg.pick && !cfg.pick.includes(g)) continue;
+        xs.set(String(x), (xs.get(String(x)) || 0) + 1);
+        if (!counts.has(g)) counts.set(g, new Map());
+        const m = counts.get(g); m.set(String(x), (m.get(String(x)) || 0) + 1);
+      }
+      labels = [...xs.keys()].sort((a, b) => xs.get(b) - xs.get(a));
+      const order = cfg.pick ? cfg.pick.filter(g => counts.has(g)) : [...counts.keys()].sort();
+      datasets = order.map((g, i) => ({ label: g, data: labels.map(x => counts.get(g).get(x) || 0), backgroundColor: P[i % P.length], borderRadius: 3 }));
+      type = "bar";
     }
 
     const axisTitle = t => ({ display: true, text: t, color: fg, font: { family: "IBM Plex Mono", size: 11 } });
     chart = new Chart($("#cv"), {
-      type: type === "bubble" ? "bubble" : type,
+      type: type,
       data: { labels, datasets },
       options: {
         responsive: true, maintainAspectRatio: false, animation: false,
@@ -339,8 +354,8 @@ X, y = load_${d.name}(return_X_y=True)`;
           tooltip: { callbacks: { label: c => `${c.dataset.label}: ${type === "bubble" ? `${fmt(c.raw.x)}, ${fmt(c.raw.y)}` : fmt(c.parsed[cfg.kind === "bar" ? "x" : "y"])}` } },
         },
         scales: {
-          x: { type: (type === "bubble") ? "linear" : (cfg.kind === "bar" ? "linear" : "category"), ticks: { color: fg, maxTicksLimit: 12, callback: function (v) { return cfg.kind === "line" ? this.getLabelForValue(v) : short(v); } }, grid: { color: grid }, title: axisTitle(cfg.kind === "bar" ? cfg.y : cfg.x === "date:ym" ? "month" : cfg.x) },
-          y: { type: cfg.kind === "bar" ? "category" : "linear", ticks: { color: fg, callback: function (v) { return cfg.kind === "bar" ? this.getLabelForValue(v) : short(v); } }, grid: { color: grid }, title: axisTitle(cfg.kind === "bar" ? cfg.x : cfg.y) },
+          x: { type: (type === "bubble") ? "linear" : (cfg.kind === "bar" ? "linear" : "category"), ticks: { color: fg, maxTicksLimit: 12, callback: function (v) { return (cfg.kind === "line" || cfg.kind === "count") ? this.getLabelForValue(v) : short(v); } }, grid: { color: grid }, title: axisTitle(cfg.kind === "bar" ? cfg.y : cfg.x === "date:ym" ? "month" : cfg.x) },
+          y: { type: cfg.kind === "bar" ? "category" : "linear", ticks: { color: fg, callback: function (v) { return cfg.kind === "bar" ? this.getLabelForValue(v) : short(v); } }, grid: { color: grid }, title: axisTitle(cfg.kind === "bar" ? cfg.x : cfg.kind === "count" ? "rows" : cfg.y) },
         },
       },
     });

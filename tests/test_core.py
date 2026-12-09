@@ -32,8 +32,11 @@ def test_bunch_contract(name):
     info = _REGISTRY[name]
     assert isinstance(b.frame, pd.DataFrame) and len(b.frame) > 0
     assert list(b.data.columns) == b.feature_names
-    assert b.target_names == [info.default_target]
     assert b.target_column == info.default_target
+    if pd.api.types.is_numeric_dtype(b.frame[info.default_target]):
+        assert b.target_names == [info.default_target]
+    else:  # classification default target: target_names lists the classes
+        assert set(b.target.dropna().astype(str)) == set(b.target_names)
     assert info.default_target not in b.feature_names
     for col in info.exclude_from_features:
         assert col not in b.feature_names

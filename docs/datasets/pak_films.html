@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pakistani films in Wikidata: 733 feature films (1948-2025) with release year, original language, genres, director and duration, one row per film | pakdata</title><meta name="description" content="Pakistani films in Wikidata: 733 feature films (1948-2025) with release year, original language, genres, director and duration, one row per film. 733 rows. Free download, CC0 1.0.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&family=IBM+Plex+Sans:wght@400;600&family=IBM+Plex+Mono&display=swap"><style>
+:root{--bg:#f6f7f4;--surface:#fff;--sunk:#eef0ea;--fg:#18201b;--muted:#5b665e;--line:#dde1d8;--accent:#0b6b3a;--accent-soft:#e2efe6}
+@media (prefers-color-scheme:dark){:root{--bg:#0f1411;--surface:#161d18;--sunk:#1c2520;--fg:#e6ece7;--muted:#9aa79e;--line:#2a352e;--accent:#4cc98a;--accent-soft:#19352a;color-scheme:dark}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 "IBM Plex Sans","Segoe UI",system-ui,sans-serif}
+.wrap{max-width:980px;margin:0 auto;padding:28px max(16px,env(safe-area-inset-left)) 56px}
+h1,h2{font-family:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;letter-spacing:-.01em;line-height:1.2;text-wrap:balance}
+h1{font-size:2.2rem;margin:.2em 0}h1 span{color:var(--accent)}
+a{color:var(--accent)}code,pre{font-family:"IBM Plex Mono",Consolas,monospace;font-size:.86rem}
+pre{background:var(--sunk);border:1px solid var(--line);border-radius:8px;padding:12px;overflow-x:auto}
+.lead{color:var(--muted);max-width:62ch}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:14px;margin-top:18px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px;display:flex;flex-direction:column;gap:6px}
+.card h3{margin:0;font-size:1rem}.meta{color:var(--muted);font-size:.85rem}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}.chip{font-size:.8rem;padding:2px 10px;border-radius:999px;background:var(--accent-soft)}
+table{border-collapse:collapse;font-size:.9rem}td,th{border-bottom:1px solid var(--line);padding:6px 10px;text-align:left;vertical-align:top}
+.descr{white-space:pre-wrap;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px;font-size:.82rem;overflow-x:auto}
+</style><script type="application/ld+json">{
+  "@context": "https://schema.org/",
+  "@type": "Dataset",
+  "name": "Pakistani films in Wikidata: 733 feature films (1948-2025) with release year, original language, genres, director and duration, one row per film",
+  "description": ".. _pak_films_dataset:\n\nPakistani films in Wikidata: release year, language, genres, director and duration\n-----------------------------------------------------------------------------------\n\nPakistan's film industry began in 1948 with *Teri Yaad*. It grew into Urdu-language\n\"Lollywood\" in Lahore, a large Punjabi-language action cinema, smaller Pashto and Sindhi\ncinemas, and, until 1971, Bangla-language films made in East Pakistan. Wikidata, the free\nknowledge base behind Wikipedia, records many of these films as structured data, entered by\nvolunteers. This dataset is a snapshot of every Wikidata item that is a film with\ncountry of origin Pakistan: one row per film, with its release year and date, original\nlanguage(s), genre(s), director(s), running time, and a few counts that describe how well the\nfilm is documented.\n\n**Data Set Characteristics:**\n\n:Number of Instances: 733 films (every Wikidata item with instance of (P31) film (Q11424) and country of origin (P495) Pakistan (Q843) on 2026-12-08)\n:Number of Attributes: 9 features (2 categorical, 7 numeric) + target; the frame has 20 columns\n:Default target: ``release_year`` (year of the film's earliest publication date; missing for 149 films)\n:Time coverage: release years 1948-2025 (584 films have a release year; 270 have an exact release date)\n:Geographic coverage: films with Pakistan as a country of origin, including 34 international co-productions and pre-1971 East Pakistan (now Bangladesh) productions. There is no province column: Wikidata does not record where a film was made consistently.\n:Source: Wikidata (https://www.wikidata.org/), Wikimedia Foundation. Film list from the Wikidata Query Service (https://query.wikidata.org/sparql) with the query ``SELECT DISTINCT ?film WHERE { ?film wdt:P31 wd:Q11424 ; wdt:P495 wd:Q843 . }``; statements, labels and sitelinks of each film from the Wikidata API, ``action=wbgetentities`` (https://www.wikidata.org/w/api.php)\n:License: Creative Commons CC0 1.0 Universal public domain dedication, https://creativecommons.org/publicdomain/zero/1.0/ (all structured data in Wikidata's main namespace, see https://www.wikidata.org/wiki/Wikidata:Licensing). No attribution or share-alike obligation; pakdata credits Wikidata and its contributors anyway.\n:Snapshot: 2026.12 (retrieved 2026-12-08). Wikidata changes daily; each row's ``wikidata_revision_id`` names the exact item revision that was read (highest: 2579175162).\n\n**Columns:**\n\nIdentifiers and text (kept in ``frame``, not features):\n\n- ``wikidata_qid`` (str): Wikidata item id, e.g. ``Q7702400``; the item page is https://www.wikidata.org/wiki/<qid>\n- ``wikidata_revision_id`` (int): revision of the item that was read; view it at https://www.wikidata.org/w/index.php?oldid=<id>\n- ``title`` (str): English label. Three films have no English label; they use the first label available (en-gb, en-ca, ur, pa, then any language).\n- ``title_ur`` (str): Urdu label, in Urdu script (missing for 261 films)\n- ``release_date`` (date): earliest publication date (P577) given to the day, kept only if it falls in ``release_year`` (missing for 463 films)\n- ``release_month`` (1-12): month of ``release_date`` (missing for 463 films)\n- ``original_languages`` (str): every original language (P364), English labels joined with `` | `` in Wikidata statement order (missing for 179 films)\n- ``genres`` (str): every genre (P136), joined with `` | `` in statement order (missing for 357 films)\n- ``directors`` (str): every director (P57), joined with `` | `` (missing for 319 films)\n- ``countries_of_origin`` (str): every country of origin (P495), joined with `` | ``; always contains Pakistan\n\nTarget:\n\n- ``release_year`` (year): year of the earliest publication date (P577) at year, month or day precision (missing for 149 films)\n\nFeatures:\n\n- ``original_language`` (category): the first original language in statement order, i.e. the one the editors listed first (missing for 179 films). Counts: Urdu 306, Punjabi 180, Bangla 26, English 17, Sindhi 8, Pashto 6, 11 other languages with one film each.\n- ``n_original_languages`` (count): number of original languages (0 when none is recorded)\n- ``primary_genre`` (category): the first genre in statement order (missing for 357 films). Most common: action film 116, drama film 66, romantic comedy 20.\n- ``n_genres`` (count): number of genres (0-4)\n- ``n_directors`` (count): number of directors recorded (0 when none is recorded)\n- ``duration_min`` (minutes): running time (P2047). Only 94 films have one; if a film has several (different cuts), the first is kept.\n- ``n_cast_members`` (count): number of cast member (P161) statements in Wikidata. This is how many actors volunteers have entered, not the real cast size (0 for 303 films).\n- ``n_countries_of_origin`` (count): number of countries of origin; above 1 for the 34 co-productions",
+  "url": "https://junaidaslam2006.github.io/pakData/datasets/pak_films.html",
+  "sameAs": [
+    "https://huggingface.co/datasets/junaid008/pak_films",
+    "https://www.kaggle.com/datasets/junaidaslam00/pakistan-films-wikidata-1948-2025"
+  ],
+  "keywords": [
+    "Pakistan",
+    "machine learning",
+    "open data",
+    "film",
+    "cinema",
+    "wikidata",
+    "culture"
+  ],
+  "license": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "isAccessibleForFree": true,
+  "creator": {
+    "@type": "Organization",
+    "name": "Wikidata"
+  },
+  "citation": "Wikidata contributors. Items with instance of (P31) film (Q11424) and country of origin (P495) Pakistan (Q843), retrieved 2026-12-08 from Wikidata (https://www.wikidata.org/) via the Wikidata Query Service (https://query.wikidata.org/) and the Wikidata API; per-film item revision ids are kept in the wikidata_revision_id column. Wikidata structured data is released under Creative Commons CC0 1.0 (https://creativecommons.org/publicdomain/zero/1.0/; https://www.wikidata.org/wiki/Wikidata:Licensing); no attribution is legally required, but credit is given. Changes: statements flattened to one row per film, multi-valued properties joined with ' | ', counts derived (pakdata snapshot 2026.12).",
+  "version": "2026.12",
+  "spatialCoverage": {
+    "@type": "Place",
+    "name": "Pakistan"
+  },
+  "includedInDataCatalog": {
+    "@type": "DataCatalog",
+    "name": "pakdata",
+    "url": "https://junaidaslam2006.github.io/pakData"
+  },
+  "isPartOf": {
+    "@type": "SoftwareSourceCode",
+    "name": "pakdata",
+    "codeRepository": "https://github.com/junaidaslam2006/pakData",
+    "identifier": "https://doi.org/10.5281/zenodo.24662545"
+  },
+  "distribution": [
+    {
+      "@type": "DataDownload",
+      "encodingFormat": "text/csv",
+      "contentUrl": "https://huggingface.co/datasets/junaid008/pak_films/resolve/main/csv/pak_films.csv"
+    },
+    {
+      "@type": "DataDownload",
+      "encodingFormat": "application/vnd.apache.parquet",
+      "contentUrl": "https://huggingface.co/datasets/junaid008/pak_films/resolve/main/data/train.parquet"
+    },
+    {
+      "@type": "DataDownload",
+      "encodingFormat": "application/gzip",
+      "contentUrl": "https://raw.githubusercontent.com/junaidaslam2006/pakData/main/pakdata/data/pak_films.csv.gz"
+    }
+  ]
+}</script></head>
+<body><div class="wrap">
+<p><a href="../index.html">← pakdata</a></p>
+<h1>Pakistani films in Wikidata: 733 feature films (1948-2025) with release year, original language, genres, director and duration, one row per film</h1>
+<div class="chips"><span class="chip">733 rows</span><span class="chip">target: release_year</span>
+<span class="chip">CC0 1.0</span><span class="chip">snapshot 2026.12</span></div>
+<p class="lead">Source: Wikidata (Wikimedia Foundation): items that are an instance of film (Q11424) with country of origin Pakistan (Q843), via the Wikidata Query Service and API</p>
+<p>Get it: <a href="https://github.com/junaidaslam2006/pakData#datasets">pakdata (Python)</a> · <a href="https://huggingface.co/datasets/junaid008/pak_films">Hugging Face</a> · <a href="https://www.kaggle.com/datasets/junaidaslam00/pakistan-films-wikidata-1948-2025">Kaggle</a> · <a href="https://huggingface.co/datasets/junaid008/pak_films/resolve/main/csv/pak_films.csv">CSV</a></p>
+<h2>Load it</h2>
+<pre>pip install pakdata
+
+from pakdata import load_pak_films
+X, y = load_pak_films(return_X_y=True)</pre>
+<p>More ways (pandas, Polars, DuckDB, PyTorch, R, Excel, JavaScript): <a href="https://github.com/junaidaslam2006/pakData/blob/main/docs/USING.md">usage guide</a>.</p>
+<h2>Data card</h2>
+<div class="descr">.. _pak_films_dataset:
+
+Pakistani films in Wikidata: release year, language, genres, director and duration
+-----------------------------------------------------------------------------------
+
+Pakistan&#x27;s film industry began in 1948 with *Teri Yaad*. It grew into Urdu-language
+&quot;Lollywood&quot; in Lahore, a large Punjabi-language action cinema, smaller Pashto and Sindhi
+cinemas, and, until 1971, Bangla-language films made in East Pakistan. Wikidata, the free
+knowledge base behind Wikipedia, records many of these films as structured data, entered by
+volunteers. This dataset is a snapshot of every Wikidata item that is a film with
+country of origin Pakistan: one row per film, with its release year and date, original
+language(s), genre(s), director(s), running time, and a few counts that describe how well the
+film is documented.
+
+**Data Set Characteristics:**
+
+:Number of Instances: 733 films (every Wikidata item with instance of (P31) film (Q11424) and country of origin (P495) Pakistan (Q843) on 2026-12-08)
+:Number of Attributes: 9 features (2 categorical, 7 numeric) + target; the frame has 20 columns
+:Default target: ``release_year`` (year of the film&#x27;s earliest publication date; missing for 149 films)
+:Time coverage: release years 1948-2025 (584 films have a release year; 270 have an exact release date)
+:Geographic coverage: films with Pakistan as a country of origin, including 34 international co-productions and pre-1971 East Pakistan (now Bangladesh) productions. There is no province column: Wikidata does not record where a film was made consistently.
+:Source: Wikidata (https://www.wikidata.org/), Wikimedia Foundation. Film list from the Wikidata Query Service (https://query.wikidata.org/sparql) with the query ``SELECT DISTINCT ?film WHERE { ?film wdt:P31 wd:Q11424 ; wdt:P495 wd:Q843 . }``; statements, labels and sitelinks of each film from the Wikidata API, ``action=wbgetentities`` (https://www.wikidata.org/w/api.php)
+:License: Creative Commons CC0 1.0 Universal public domain dedication, https://creativecommons.org/publicdomain/zero/1.0/ (all structured data in Wikidata&#x27;s main namespace, see https://www.wikidata.org/wiki/Wikidata:Licensing). No attribution or share-alike obligation; pakdata credits Wikidata and its contributors anyway.
+:Snapshot: 2026.12 (retrieved 2026-12-08). Wikidata changes daily; each row&#x27;s ``wikidata_revision_id`` names the exact item revision that was read (highest: 2579175162).
+
+**Columns:**
+
+Identifiers and text (kept in ``frame``, not features):
+
+- ``wikidata_qid`` (str): Wikidata item id, e.g. ``Q7702400``; the item page is https://www.wikidata.org/wiki/&lt;qid&gt;
+- ``wikidata_revision_id`` (int): revision of the item that was read; view it at https://www.wikidata.org/w/index.php?oldid=&lt;id&gt;
+- ``title`` (str): English label. Three films have no English label; they use the first label available (en-gb, en-ca, ur, pa, then any language).
+- ``title_ur`` (str): Urdu label, in Urdu script (missing for 261 films)
+- ``release_date`` (date): earliest publication date (P577) given to the day, kept only if it falls in ``release_year`` (missing for 463 films)
+- ``release_month`` (1-12): month of ``release_date`` (missing for 463 films)
+- ``original_languages`` (str): every original language (P364), English labels joined with `` | `` in Wikidata statement order (missing for 179 films)
+- ``genres`` (str): every genre (P136), joined with `` | `` in statement order (missing for 357 films)
+- ``directors`` (str): every director (P57), joined with `` | `` (missing for 319 films)
+- ``countries_of_origin`` (str): every country of origin (P495), joined with `` | ``; always contains Pakistan
+
+Target:
+
+- ``release_year`` (year): year of the earliest publication date (P577) at year, month or day precision (missing for 149 films)
+
+Features:
+
+- ``original_language`` (category): the first original language in statement order, i.e. the one the editors listed first (missing for 179 films). Counts: Urdu 306, Punjabi 180, Bangla 26, English 17, Sindhi 8, Pashto 6, 11 other languages with one film each.
+- ``n_original_languages`` (count): number of original languages (0 when none is recorded)
+- ``primary_genre`` (category): the first genre in statement order (missing for 357 films). Most common: action film 116, drama film 66, romantic comedy 20.
+- ``n_genres`` (count): number of genres (0-4)
+- ``n_directors`` (count): number of directors recorded (0 when none is recorded)
+- ``duration_min`` (minutes): running time (P2047). Only 94 films have one; if a film has several (different cuts), the first is kept.
+- ``n_cast_members`` (count): number of cast member (P161) statements in Wikidata. This is how many actors volunteers have entered, not the real cast size (0 for 303 films).
+- ``n_countries_of_origin`` (count): number of countries of origin; above 1 for the 34 co-productions
+- ``n_wikipedia_articles`` (count): number of Wikipedia language editions with an article about the film on the retrieval date (0-19)
+
+**Default task and leakage guard:** regression of ``release_year``: estimate when a film was
+released from its language, genre, running time and how well it is documented. Drop the 149
+rows with a missing target first. Ten columns are kept in ``frame`` but left out of ``X``:
+
+- ``wikidata_qid``, ``wikidata_revision_id``, ``title``, ``title_ur`` and ``directors`` are identifiers, names or free text.
+  The QID and the revision id also leak the target indirectly, because newer films tend to get newer items.
+- ``release_date`` and ``release_month`` come from the same publication-date statement as the target.
+- ``original_languages``, ``genres`` and ``countries_of_origin`` are `` | ``-separated lists.
+  Turn them into features yourself, for example
+  ``frame[&quot;genres&quot;].str.get_dummies(sep=&quot; | &quot;)``.
+
+As a sanity check, 5-fold cross-validated HistGradientBoostingRegressor (native categorical
+support) on the 9 features of the 584 dated films reaches a mean absolute error of 12.8 years
+(R^2 = 0.28). The naive baseline, always predicting the median year, has a mean absolute error
+of 18.2 years (R^2 = -0.01). Adding one-hot genres (genres used by 10 or more films) barely
+helps (MAE 12.7). The signal is real but weak: language separates the eras (Bangla and
+Sindhi films are all before 1972, Punjabi films peak in the 1970s-1990s), and recent films
+have more Wikipedia articles, durations and cast entries.
+
+Other targets with ``target=...``:
+
+- ``target=&quot;original_language&quot;`` gives a classification task. ``target_names`` lists the 17
+  languages. Keep only the films with a known language, and probably only Urdu and Punjabi
+  (486 films); the other classes are tiny. On that two-class subset the same
+  gradient-boosting setup reaches 0.85 accuracy (0.83 balanced accuracy), against 0.63 for
+  always predicting Urdu. ``n_original_languages`` stays a feature; it is 0 exactly when the
+  language is missing, so it only helps if you keep rows with a missing target.
+- ``target=&quot;n_wikipedia_articles&quot;`` is a regression of how widely a film is covered.
+  ``release_year`` then stays among the features.
+- ``target=&quot;duration_min&quot;`` has only 94 labelled rows.
+
+**How it was built:** ``scripts/build_pak_films.py`` takes these steps:
+
+1. Ask the Wikidata API for its licence statement (``meta=siteinfo``, ``siprop=rightsinfo``) and stop if it no longer says CC0.
+2. Run the SPARQL query above on the Wikidata Query Service to get the 733 film QIDs.
+3. Download the labels, statements, sitelinks and revision ids of the films with ``wbgetentities``, 50 items per request. The script pauses 1 second between requests and retries with back-off when the server rate-limits it.
+4. Download the English labels of the 314 languages, genres, directors and countries that the films refer to.
+5. Drop deprecated statements and &quot;unknown value&quot; / &quot;no value&quot; statements. Put &quot;preferred&quot; statements first (no film in this snapshot has one), then keep Wikidata&#x27;s statement order.
+6. Flatten each film to one row. List columns are joined with `` | ``. The primary language and genre are the first value. ``release_year`` is the earliest publication date; ``release_date`` is the earliest day-precision date. Durations must be in minutes (checked). Wikipedia articles are counted from sitelinks.
+7. Check that QIDs are unique and that every film has Pakistan as a country of origin. Sort by release year and QID, and write the gzipped CSV.
+
+No value is imputed, corrected or added. Everything missing in Wikidata is missing here.
+
+**Caveats and known biases:**
+
+- **Crowd-sourced and incomplete.** Wikidata records only some Pakistani films, mostly
+  films with a Wikipedia article. Pakistan has produced several thousand feature films,
+  so these 733 are a small sample, and not a random one. Recent films (2013-2019) and
+  famous classics are over-represented. The many Punjabi and Pashto films of the
+  1970s-1990s are under-represented, and 2020-2021 (COVID-19 cinema closures) has only
+  3 films.
+- **Many missing values.** release year: 149 missing; original language: 179; genre: 357;
+  director: 319; duration: 639. Missingness is not random. Films without a release year
+  are mostly also without a language (95 of 149), so dropping rows changes the sample.
+- **The &quot;primary&quot; values are an editing convention.** &quot;Primary&quot; means listed first by
+  Wikidata editors, not the dominant language or genre of the film. Some entries are
+  questionable. For example, *Khuda Kay Liye* (2007) is listed only as English, although
+  much of it is in Urdu, and *Aaina aur Soorat* (1974) lists Haryanvi first. Values are
+  kept as published.
+- **Genre labels are uneven.** Similar genres appear under several labels (``romantic
+  comedy`` and ``romantic comedy film``; ``History`` with a capital letter). Some items are
+  documentaries or short films; the shortest running time is 2 minutes (*The Land of
+  Skulls*).
+- **&quot;Pakistan&quot; includes East Pakistan before 1971.** The 26 Bangla-language films
+  (1956-1971) are East Pakistan productions, made in what is now Bangladesh; some Urdu
+  films of that era were made there too. Co-productions with India, Bangladesh, Iran,
+  Turkey, the United States and others are included when Pakistan is one of the
+  countries of origin.
+- **Counts measure documentation, not the film.** ``n_cast_members`` and
+  ``n_wikipedia_articles`` describe how much volunteers have written. They reflect the
+  retrieval date, not the release date, so they carry information from after release.
+- **Scope of &quot;film&quot;.** Only items typed directly as film (Q11424) are included. A few
+  Pakistani items typed only as a subclass (for example 5 television films and 4 short
+  films in the snapshot) are not.
+
+**Suggested tasks:**
+
+1. Beginner regression: predict ``release_year`` with a gradient-boosting model, compare it
+   with the median baseline, and look at which features matter (language, Wikipedia
+   coverage).
+2. Classification: ``target=&quot;original_language&quot;`` restricted to Urdu vs Punjabi, with
+   one-hot genres from ``genres``. Discuss class imbalance and why ``title`` is excluded
+   (Punjabi titles such as &quot;Jatt&quot; give the answer away).
+3. Multi-label classification: predict the set of genres
+   (``genres.str.get_dummies(sep=&quot; | &quot;)``) from language, year and duration, and compare it
+   with predicting only ``primary_genre``.
+4. Missing-data analysis: model whether a film has a known director or duration from its
+   year and Wikipedia coverage, and discuss how missing-not-at-random data biases the other
+   tasks.
+5. Exploratory: plot films per year by language to show the Bangla era ending in 1971 and
+   the post-2013 revival.
+
+**Citation / attribution:**
+
+Wikidata contributors. Items with instance of (P31) film (Q11424) and country of origin
+(P495) Pakistan (Q843), retrieved 2026-12-08 from Wikidata (https://www.wikidata.org/) via
+the Wikidata Query Service (https://query.wikidata.org/) and the Wikidata API; per-film item
+revision ids are kept in the ``wikidata_revision_id`` column. Wikidata structured data is
+released under Creative Commons CC0 1.0
+(https://creativecommons.org/publicdomain/zero/1.0/;
+https://www.wikidata.org/wiki/Wikidata:Licensing). No attribution is legally required.
+Changes made by pakdata: statements flattened to one row per film, multi-valued properties
+joined with &quot; | &quot;, counts derived (snapshot 2026.12).</div>
+<h2>Cite</h2>
+<p>Wikidata contributors. Items with instance of (P31) film (Q11424) and country of origin (P495) Pakistan (Q843), retrieved 2026-12-08 from Wikidata (https://www.wikidata.org/) via the Wikidata Query Service (https://query.wikidata.org/) and the Wikidata API; per-film item revision ids are kept in the wikidata_revision_id column. Wikidata structured data is released under Creative Commons CC0 1.0 (https://creativecommons.org/publicdomain/zero/1.0/; https://www.wikidata.org/wiki/Wikidata:Licensing); no attribution is legally required, but credit is given. Changes: statements flattened to one row per film, multi-valued properties joined with &#x27; | &#x27;, counts derived (pakdata snapshot 2026.12).<br>Packaged by pakdata, DOI <a href="https://doi.org/10.5281/zenodo.24662545">10.5281/zenodo.24662545</a>.</p>
+</div></body></html>

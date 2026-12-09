@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Topic classification of sentences in Urdu, Pashto and Sindhi: 1,004 parallel FLORES-200 sentences in 7 topics (SIB-200) | pakdata</title><meta name="description" content="Topic classification of sentences in Urdu, Pashto and Sindhi: 1,004 parallel FLORES-200 sentences in 7 topics (SIB-200). 3,012 rows. Free download, CC BY-SA 4.0.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&family=IBM+Plex+Sans:wght@400;600&family=IBM+Plex+Mono&display=swap"><style>
+:root{--bg:#f6f7f4;--surface:#fff;--sunk:#eef0ea;--fg:#18201b;--muted:#5b665e;--line:#dde1d8;--accent:#0b6b3a;--accent-soft:#e2efe6}
+@media (prefers-color-scheme:dark){:root{--bg:#0f1411;--surface:#161d18;--sunk:#1c2520;--fg:#e6ece7;--muted:#9aa79e;--line:#2a352e;--accent:#4cc98a;--accent-soft:#19352a;color-scheme:dark}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 "IBM Plex Sans","Segoe UI",system-ui,sans-serif}
+.wrap{max-width:980px;margin:0 auto;padding:28px max(16px,env(safe-area-inset-left)) 56px}
+h1,h2{font-family:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;letter-spacing:-.01em;line-height:1.2;text-wrap:balance}
+h1{font-size:2.2rem;margin:.2em 0}h1 span{color:var(--accent)}
+a{color:var(--accent)}code,pre{font-family:"IBM Plex Mono",Consolas,monospace;font-size:.86rem}
+pre{background:var(--sunk);border:1px solid var(--line);border-radius:8px;padding:12px;overflow-x:auto}
+.lead{color:var(--muted);max-width:62ch}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:14px;margin-top:18px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px;display:flex;flex-direction:column;gap:6px}
+.card h3{margin:0;font-size:1rem}.meta{color:var(--muted);font-size:.85rem}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}.chip{font-size:.8rem;padding:2px 10px;border-radius:999px;background:var(--accent-soft)}
+table{border-collapse:collapse;font-size:.9rem}td,th{border-bottom:1px solid var(--line);padding:6px 10px;text-align:left;vertical-align:top}
+.descr{white-space:pre-wrap;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px;font-size:.82rem;overflow-x:auto}
+</style><script type="application/ld+json">{
+  "@context": "https://schema.org/",
+  "@type": "Dataset",
+  "name": "Topic classification of sentences in Urdu, Pashto and Sindhi: 1,004 parallel FLORES-200 sentences in 7 topics (SIB-200)",
+  "description": ".. _pak_topic_3lang_dataset:\n\nTopic classification in Urdu, Pashto and Sindhi (SIB-200)\n----------------------------------------------------------\n\nSIB-200 is a topic classification benchmark for more than 200 languages. Its authors took\n1,004 English sentences from the FLORES-200 machine translation benchmark (sentences\nfrom Wikinews, Wikijunior and Wikivoyage articles), labelled each one with one of seven\ntopics, and carried the label over to the professional human translations of the same\nsentence in every FLORES-200 language. This dataset keeps three major languages of\nPakistan: Urdu, Pashto and Sindhi. Each sentence appears once per language, so the\ntable has 3 x 1,004 rows and can be used for monolingual, multilingual or cross-lingual\ntext classification.\n\n**Data Set Characteristics:**\n\n:Number of Instances: 3,012 sentences (1,004 parallel sentences x 3 languages): 2,103 train, 297 dev, 612 test\n:Number of Attributes: 2 features (``language`` categorical, ``text`` free text) + target; the frame has 5 columns\n:Default target: ``topic`` (7 classes: science/technology, travel, politics, sports, health, entertainment, geography)\n:Time coverage: not time-stamped. The English source sentences come from Wikinews, Wikijunior and Wikivoyage articles collected for FLORES-101 (published 2021); FLORES-200 translations were published in 2022; SIB-200 labels in 2023.\n:Geographic coverage: language-based, not place-based. The languages are spoken mainly in Pakistan (and, for Pashto, Afghanistan; for Sindhi, also India). Sentence content is about the whole world, not about Pakistan.\n:Source: SIB-200, released by its first author on the Hugging Face Hub, https://huggingface.co/datasets/Davlan/sib200, revision ``38977a667f6fc264d5c26ec57a01e16db040b358`` (last commit 2024-02-19), files ``data/urd_Arab/``, ``data/pbt_Arab/`` and ``data/snd_Arab/`` ``{train,dev,test}.tsv`` and ``labels.txt``. Project page: https://github.com/dadelani/sib-200. Paper: https://arxiv.org/abs/2309.07445\n:License: Creative Commons Attribution-ShareAlike 4.0 (CC BY-SA 4.0), https://creativecommons.org/licenses/by-sa/4.0/ (``license: cc-by-sa-4.0`` in the dataset card metadata; the FLORES-200 sentences are CC BY-SA 4.0 too). Credit SIB-200 and FLORES-200 (see Citation). Share-alike: if you redistribute this table or a modified version of it, you must use the same licence. The card's free-text section says \"CC 4.0 Commercial\"; pakdata follows the machine-readable CC BY-SA 4.0 tag, which is also the FLORES-200 licence.\n:Snapshot: 2026.12 (retrieved 2026-12-08)\n\n**Columns:**\n\n- ``sentence_id`` (int): the sentence index in FLORES-200 (SIB-200's ``index_id``), 0-2004. The same id marks the three translations of one sentence (an identifier, so not a feature).\n- ``language`` (category): ``urdu`` (``urd_Arab``), ``pashto`` (``pbt_Arab``, Southern Pashto) or ``sindhi`` (``snd_Arab``, Arabic script)\n- ``split`` (category): ``train``, ``dev`` or ``test``, the official SIB-200 split. A sentence id has the same split in every language (metadata, so not a feature).\n- ``topic`` (category): the target, one of the seven SIB-200 topics. Labels were assigned to the English sentence and copied to its translations, so all three languages share the label of a sentence id.\n- ``text`` (str): the sentence in the given language and Perso-Arabic script, as published, with surrounding whitespace stripped. Lengths are 30-348 characters (mean about 117 for Sindhi, 124 for Pashto, 129 for Urdu).\n\n**Default task and leakage guard:** classify ``topic`` from ``text`` (and ``language``).\n``sentence_id`` and ``split`` are kept in ``frame`` but left out of ``X``.\n\nThe main leakage risk is not a column but the parallel rows: the three translations of\none sentence share a label, and names, numbers and Latin-script words often survive\ntranslation. A random row-level split puts a sentence in training in one language and\nin test in another. Use the official ``split`` column, or ``GroupKFold`` with\n``groups=frame[\"sentence_id\"]``.\n\nSanity check (actually run for this snapshot): character 1-4-gram TF-IDF\n(``analyzer=\"char_wb\"``, ``min_df=2``, sublinear tf) + LogisticRegression (``C=10``),\ntrained on the official train split of all three languages and scored on the test\nsplit:\n\n- accuracy 0.660, macro-F1 0.634 (Urdu 0.662 / 0.615, Pashto 0.637 / 0.610, Sindhi 0.681 / 0.670 accuracy / macro-F1)\n- naive baseline (always predict the majority class, ``science/technology``): accuracy 0.250, macro-F1 0.057\n- 5-fold ``GroupKFold`` by ``sentence_id`` over all rows: accuracy 0.688; plain shuffled ``KFold``: 0.764. The gap shows how much the parallel rows leak.\n\nMultilingual transformer models do better; the SIB-200 paper reports per-language\nresults for its baselines.\n\n**How it was built:** ``scripts/build_pak_topic_3lang.py`` takes these steps:\n",
+  "url": "https://junaidaslam2006.github.io/pakData/datasets/pak_topic_3lang.html",
+  "sameAs": [
+    "https://huggingface.co/datasets/junaid008/pak_topic_3lang",
+    "https://www.kaggle.com/datasets/junaidaslam00/pakistan-languages-topic-classification"
+  ],
+  "keywords": [
+    "Pakistan",
+    "machine learning",
+    "open data",
+    "nlp",
+    "text-classification",
+    "urdu",
+    "pashto",
+    "sindhi"
+  ],
+  "license": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "isAccessibleForFree": true,
+  "creator": {
+    "@type": "Organization",
+    "name": "SIB-200"
+  },
+  "citation": "Adelani, D. I., Liu, H., Shen, X., Vassilyev, N., Alabi, J. O., Mao, Y., Gao, H. and Lee, E.-S. A. (2024). SIB-200: A Simple, Inclusive, and Big Evaluation Dataset for Topic Classification in 200+ Languages and Dialects. Proceedings of the 18th Conference of the European Chapter of the Association for Computational Linguistics (EACL 2024). arXiv:2309.07445. Data: https://huggingface.co/datasets/Davlan/sib200 (revision 38977a667f6fc264d5c26ec57a01e16db040b358), subsets urd_Arab, pbt_Arab and snd_Arab. Sentences: NLLB Team et al. (2022), No Language Left Behind: Scaling Human-Centered Machine Translation, arXiv:2207.04672 (FLORES-200); Goyal, N. et al. (2022), The Flores-101 Evaluation Benchmark for Low-Resource and Multilingual Machine Translation, TACL 10. Licence: CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Changes: three language subsets combined into one long table, columns renamed, language and split columns added, whitespace stripped (pakdata snapshot 2026.12).",
+  "version": "2026.12",
+  "spatialCoverage": {
+    "@type": "Place",
+    "name": "Pakistan"
+  },
+  "includedInDataCatalog": {
+    "@type": "DataCatalog",
+    "name": "pakdata",
+    "url": "https://junaidaslam2006.github.io/pakData"
+  },
+  "isPartOf": {
+    "@type": "SoftwareSourceCode",
+    "name": "pakdata",
+    "codeRepository": "https://github.com/junaidaslam2006/pakData",
+    "identifier": "https://doi.org/10.5281/zenodo.24662545"
+  },
+  "distribution": [
+    {
+      "@type": "DataDownload",
+      "encodingFormat": "text/csv",
+      "contentUrl": "https://huggingface.co/datasets/junaid008/pak_topic_3lang/resolve/main/csv/pak_topic_3lang.csv"
+    },
+    {
+      "@type": "DataDownload",
+      "encodingFormat": "application/vnd.apache.parquet",
+      "contentUrl": "https://huggingface.co/datasets/junaid008/pak_topic_3lang/resolve/main/data/train.parquet"
+    },
+    {
+      "@type": "DataDownload",
+      "encodingFormat": "application/gzip",
+      "contentUrl": "https://raw.githubusercontent.com/junaidaslam2006/pakData/main/pakdata/data/pak_topic_3lang.csv.gz"
+    }
+  ]
+}</script></head>
+<body><div class="wrap">
+<p><a href="../index.html">← pakdata</a></p>
+<h1>Topic classification of sentences in Urdu, Pashto and Sindhi: 1,004 parallel FLORES-200 sentences in 7 topics (SIB-200)</h1>
+<div class="chips"><span class="chip">3,012 rows</span><span class="chip">target: topic</span>
+<span class="chip">CC BY-SA 4.0</span><span class="chip">snapshot 2026.12</span></div>
+<p class="lead">Source: SIB-200 (Adelani et al., EACL 2024), Hugging Face Hub Davlan/sib200, subsets urd_Arab, pbt_Arab, snd_Arab; sentences from FLORES-200 (NLLB Team, Meta AI)</p>
+<p>Get it: <a href="https://github.com/junaidaslam2006/pakData#datasets">pakdata (Python)</a> · <a href="https://huggingface.co/datasets/junaid008/pak_topic_3lang">Hugging Face</a> · <a href="https://www.kaggle.com/datasets/junaidaslam00/pakistan-languages-topic-classification">Kaggle</a> · <a href="https://huggingface.co/datasets/junaid008/pak_topic_3lang/resolve/main/csv/pak_topic_3lang.csv">CSV</a></p>
+<h2>Load it</h2>
+<pre>pip install pakdata
+
+from pakdata import load_pak_topic_3lang
+X, y = load_pak_topic_3lang(return_X_y=True)</pre>
+<p>More ways (pandas, Polars, DuckDB, PyTorch, R, Excel, JavaScript): <a href="https://github.com/junaidaslam2006/pakData/blob/main/docs/USING.md">usage guide</a>.</p>
+<h2>Data card</h2>
+<div class="descr">.. _pak_topic_3lang_dataset:
+
+Topic classification in Urdu, Pashto and Sindhi (SIB-200)
+----------------------------------------------------------
+
+SIB-200 is a topic classification benchmark for more than 200 languages. Its authors took
+1,004 English sentences from the FLORES-200 machine translation benchmark (sentences
+from Wikinews, Wikijunior and Wikivoyage articles), labelled each one with one of seven
+topics, and carried the label over to the professional human translations of the same
+sentence in every FLORES-200 language. This dataset keeps three major languages of
+Pakistan: Urdu, Pashto and Sindhi. Each sentence appears once per language, so the
+table has 3 x 1,004 rows and can be used for monolingual, multilingual or cross-lingual
+text classification.
+
+**Data Set Characteristics:**
+
+:Number of Instances: 3,012 sentences (1,004 parallel sentences x 3 languages): 2,103 train, 297 dev, 612 test
+:Number of Attributes: 2 features (``language`` categorical, ``text`` free text) + target; the frame has 5 columns
+:Default target: ``topic`` (7 classes: science/technology, travel, politics, sports, health, entertainment, geography)
+:Time coverage: not time-stamped. The English source sentences come from Wikinews, Wikijunior and Wikivoyage articles collected for FLORES-101 (published 2021); FLORES-200 translations were published in 2022; SIB-200 labels in 2023.
+:Geographic coverage: language-based, not place-based. The languages are spoken mainly in Pakistan (and, for Pashto, Afghanistan; for Sindhi, also India). Sentence content is about the whole world, not about Pakistan.
+:Source: SIB-200, released by its first author on the Hugging Face Hub, https://huggingface.co/datasets/Davlan/sib200, revision ``38977a667f6fc264d5c26ec57a01e16db040b358`` (last commit 2024-02-19), files ``data/urd_Arab/``, ``data/pbt_Arab/`` and ``data/snd_Arab/`` ``{train,dev,test}.tsv`` and ``labels.txt``. Project page: https://github.com/dadelani/sib-200. Paper: https://arxiv.org/abs/2309.07445
+:License: Creative Commons Attribution-ShareAlike 4.0 (CC BY-SA 4.0), https://creativecommons.org/licenses/by-sa/4.0/ (``license: cc-by-sa-4.0`` in the dataset card metadata; the FLORES-200 sentences are CC BY-SA 4.0 too). Credit SIB-200 and FLORES-200 (see Citation). Share-alike: if you redistribute this table or a modified version of it, you must use the same licence. The card&#x27;s free-text section says &quot;CC 4.0 Commercial&quot;; pakdata follows the machine-readable CC BY-SA 4.0 tag, which is also the FLORES-200 licence.
+:Snapshot: 2026.12 (retrieved 2026-12-08)
+
+**Columns:**
+
+- ``sentence_id`` (int): the sentence index in FLORES-200 (SIB-200&#x27;s ``index_id``), 0-2004. The same id marks the three translations of one sentence (an identifier, so not a feature).
+- ``language`` (category): ``urdu`` (``urd_Arab``), ``pashto`` (``pbt_Arab``, Southern Pashto) or ``sindhi`` (``snd_Arab``, Arabic script)
+- ``split`` (category): ``train``, ``dev`` or ``test``, the official SIB-200 split. A sentence id has the same split in every language (metadata, so not a feature).
+- ``topic`` (category): the target, one of the seven SIB-200 topics. Labels were assigned to the English sentence and copied to its translations, so all three languages share the label of a sentence id.
+- ``text`` (str): the sentence in the given language and Perso-Arabic script, as published, with surrounding whitespace stripped. Lengths are 30-348 characters (mean about 117 for Sindhi, 124 for Pashto, 129 for Urdu).
+
+**Default task and leakage guard:** classify ``topic`` from ``text`` (and ``language``).
+``sentence_id`` and ``split`` are kept in ``frame`` but left out of ``X``.
+
+The main leakage risk is not a column but the parallel rows: the three translations of
+one sentence share a label, and names, numbers and Latin-script words often survive
+translation. A random row-level split puts a sentence in training in one language and
+in test in another. Use the official ``split`` column, or ``GroupKFold`` with
+``groups=frame[&quot;sentence_id&quot;]``.
+
+Sanity check (actually run for this snapshot): character 1-4-gram TF-IDF
+(``analyzer=&quot;char_wb&quot;``, ``min_df=2``, sublinear tf) + LogisticRegression (``C=10``),
+trained on the official train split of all three languages and scored on the test
+split:
+
+- accuracy 0.660, macro-F1 0.634 (Urdu 0.662 / 0.615, Pashto 0.637 / 0.610, Sindhi 0.681 / 0.670 accuracy / macro-F1)
+- naive baseline (always predict the majority class, ``science/technology``): accuracy 0.250, macro-F1 0.057
+- 5-fold ``GroupKFold`` by ``sentence_id`` over all rows: accuracy 0.688; plain shuffled ``KFold``: 0.764. The gap shows how much the parallel rows leak.
+
+Multilingual transformer models do better; the SIB-200 paper reports per-language
+results for its baselines.
+
+**How it was built:** ``scripts/build_pak_topic_3lang.py`` takes these steps:
+
+1. Read the dataset record from the Hugging Face Hub API at a pinned revision and check that its licence tag is still ``cc-by-sa-4.0`` and that it is neither gated nor private.
+2. Download ``labels.txt`` and the ``train``, ``dev`` and ``test`` TSV files for ``urd_Arab``, ``pbt_Arab`` and ``snd_Arab`` (nine data files), pausing between requests.
+3. Parse each TSV with quoting turned off, check the header (``index_id``, ``category``, ``text``) and that every row has three fields.
+4. Rename ``index_id`` to ``sentence_id`` and ``category`` to ``topic``; add ``language`` and ``split``; strip surrounding whitespace from ``text``.
+5. Check that the labels are the seven SIB-200 topics, that no (language, sentence id) pair is repeated, that each language has the same number of rows, and that a sentence id has the same topic and split in all three languages.
+6. Sort by split, sentence id and language and write the gzipped CSV.
+
+No text or label is changed, translated, generated or added. There are no missing
+values. The topic counts per language (science/technology 252, travel 198, politics
+146, sports 122, health 110, entertainment 93, geography 83) match SIB-200&#x27;s English
+counts, and the split sizes (701 / 99 / 204 per language) match the dataset card.
+
+**Caveats and known biases:**
+
+- **Translated text, not native writing.** Every sentence is a translation of an English
+  Wikimedia sentence. The vocabulary, topics and style (&quot;translationese&quot;) differ from
+  text written in Urdu, Pashto or Sindhi, such as Pakistani news or social media. A
+  model that does well here may not transfer to native text.
+- **Labels come from English.** The topics were annotated on the English sentence and
+  projected to the translations; nobody labelled the Urdu, Pashto or Sindhi text
+  directly. Some sentences could fit more than one topic.
+- **Mixed script in Pashto.** About 22% of the Pashto sentences contain a Latin-script
+  word of three or more letters (for example English place names left in brackets),
+  against 7% for Sindhi and 4% for Urdu. Character models can pick up these English
+  words as clues.
+- **One duplicate text.** Two different Urdu sentences (ids 845 and 1859) have the
+  identical translation but different topics (entertainment and geography). Kept as
+  published.
+- **Small and imbalanced.** 1,004 sentences per language, and the largest class
+  (science/technology, 25%) is three times the smallest (geography, 8%). Report
+  macro-F1 as well as accuracy.
+- **Dialect and script coverage.** Pashto is FLORES-200&#x27;s Southern Pashto (``pbt``) and
+  Sindhi is the Arabic-script variant only. Other Pakistani languages (Punjabi in
+  Shahmukhi, Saraiki, Balochi, Brahui) are not in this dataset.
+- **Benchmark contamination (courtesy note).** FLORES-200 is a widely used evaluation
+  set for machine translation, and it is only useful while models have not been
+  trained on it. Training a small topic classifier
+  here, as SIB-200 intends, is fine; please do not add this text to pre-training or MT
+  training corpora, and keep in mind that large pre-trained models may already have
+  seen these sentences, which can inflate their scores.
+
+**Suggested tasks:**
+
+1. Beginner text classification: TF-IDF + LogisticRegression or a linear SVM on the
+   official split; compare word and character n-grams and report macro-F1 against the
+   majority-class baseline.
+2. Per-language comparison: train and test on each language separately and on all three
+   together. Does pooling the languages help the weaker one?
+3. Cross-lingual transfer: train on Urdu only and test on Sindhi or Pashto (all three use
+   Perso-Arabic script), then compare with a multilingual sentence-embedding model.
+4. Language identification: use ``target=&quot;language&quot;`` to predict the language from
+   ``text`` (drop ``topic`` from the features yourself) and inspect which characters
+   (for example letters used only in Sindhi, such as ڻ and ڪ) give it away.
+5. Parallel-data exercises: pair the rows by ``sentence_id`` to compare sentence
+   lengths across languages or to build a small evaluation set for translation.
+
+**Citation / attribution:**
+
+Adelani, D. I., Liu, H., Shen, X., Vassilyev, N., Alabi, J. O., Mao, Y., Gao, H. and
+Lee, E.-S. A. (2024). SIB-200: A Simple, Inclusive, and Big Evaluation Dataset for Topic
+Classification in 200+ Languages and Dialects. Proceedings of the 18th Conference of the
+European Chapter of the Association for Computational Linguistics (EACL 2024).
+arXiv:2309.07445. Data: https://huggingface.co/datasets/Davlan/sib200 (subsets
+urd_Arab, pbt_Arab, snd_Arab).
+
+Sentences: NLLB Team et al. (2022). No Language Left Behind: Scaling Human-Centered
+Machine Translation. arXiv:2207.04672 (FLORES-200). Goyal, N. et al. (2022). The
+Flores-101 Evaluation Benchmark for Low-Resource and Multilingual Machine Translation.
+Transactions of the ACL 10.
+
+Licence: CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Changes made
+by pakdata: three language subsets combined into one long table, columns renamed,
+``language`` and ``split`` columns added, whitespace stripped (snapshot 2026.12).</div>
+<h2>Cite</h2>
+<p>Adelani, D. I., Liu, H., Shen, X., Vassilyev, N., Alabi, J. O., Mao, Y., Gao, H. and Lee, E.-S. A. (2024). SIB-200: A Simple, Inclusive, and Big Evaluation Dataset for Topic Classification in 200+ Languages and Dialects. Proceedings of the 18th Conference of the European Chapter of the Association for Computational Linguistics (EACL 2024). arXiv:2309.07445. Data: https://huggingface.co/datasets/Davlan/sib200 (revision 38977a667f6fc264d5c26ec57a01e16db040b358), subsets urd_Arab, pbt_Arab and snd_Arab. Sentences: NLLB Team et al. (2022), No Language Left Behind: Scaling Human-Centered Machine Translation, arXiv:2207.04672 (FLORES-200); Goyal, N. et al. (2022), The Flores-101 Evaluation Benchmark for Low-Resource and Multilingual Machine Translation, TACL 10. Licence: CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Changes: three language subsets combined into one long table, columns renamed, language and split columns added, whitespace stripped (pakdata snapshot 2026.12).<br>Packaged by pakdata, DOI <a href="https://doi.org/10.5281/zenodo.24662545">10.5281/zenodo.24662545</a>.</p>
+</div></body></html>

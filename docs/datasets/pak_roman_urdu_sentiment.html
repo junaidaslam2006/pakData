@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Roman Urdu sentiment: about 30,000 human-labelled comments and reviews (positive/negative/neutral) from two UCI corpora, one row per unique text | pakdata</title><meta name="description" content="Roman Urdu sentiment: about 30,000 human-labelled comments and reviews (positive/negative/neutral) from two UCI corpora, one row per unique text. 30,512 rows. Free download, CC BY 4.0.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&family=IBM+Plex+Sans:wght@400;600&family=IBM+Plex+Mono&display=swap"><style>
+:root{--bg:#f6f7f4;--surface:#fff;--sunk:#eef0ea;--fg:#18201b;--muted:#5b665e;--line:#dde1d8;--accent:#0b6b3a;--accent-soft:#e2efe6}
+@media (prefers-color-scheme:dark){:root{--bg:#0f1411;--surface:#161d18;--sunk:#1c2520;--fg:#e6ece7;--muted:#9aa79e;--line:#2a352e;--accent:#4cc98a;--accent-soft:#19352a;color-scheme:dark}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 "IBM Plex Sans","Segoe UI",system-ui,sans-serif}
+.wrap{max-width:980px;margin:0 auto;padding:28px max(16px,env(safe-area-inset-left)) 56px}
+h1,h2{font-family:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;letter-spacing:-.01em;line-height:1.2;text-wrap:balance}
+h1{font-size:2.2rem;margin:.2em 0}h1 span{color:var(--accent)}
+a{color:var(--accent)}code,pre{font-family:"IBM Plex Mono",Consolas,monospace;font-size:.86rem}
+pre{background:var(--sunk);border:1px solid var(--line);border-radius:8px;padding:12px;overflow-x:auto}
+.lead{color:var(--muted);max-width:62ch}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:14px;margin-top:18px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px;display:flex;flex-direction:column;gap:6px}
+.card h3{margin:0;font-size:1rem}.meta{color:var(--muted);font-size:.85rem}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}.chip{font-size:.8rem;padding:2px 10px;border-radius:999px;background:var(--accent-soft)}
+table{border-collapse:collapse;font-size:.9rem}td,th{border-bottom:1px solid var(--line);padding:6px 10px;text-align:left;vertical-align:top}
+.descr{white-space:pre-wrap;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px;font-size:.82rem;overflow-x:auto}
+</style><script type="application/ld+json">{
+  "@context": "https://schema.org/",
+  "@type": "Dataset",
+  "name": "Roman Urdu sentiment: about 30,000 human-labelled comments and reviews (positive/negative/neutral) from two UCI corpora, one row per unique text",
+  "description": ".. _pak_roman_urdu_sentiment_dataset:\n\nRoman Urdu sentiment: human-labelled comments and reviews from two UCI corpora\n--------------------------------------------------------------------------------\n\nMost Pakistanis write Urdu online in the Latin alphabet (\"Roman Urdu\"): \"bohat acha\nhai\", \"bilkul bakwas\". There is no standard spelling, so the same word appears in many\nforms (nahi, nhi, nahin), and the text mixes in English words, emoji and slang. This\ndataset combines the two openly licensed Roman Urdu sentiment corpora in the UCI Machine\nLearning Repository. Each row is one short text (a social-media comment, a product or\ndrama review, a news comment) that a person labelled as positive, negative or neutral.\n\n**Data Set Characteristics:**\n\n:Number of Instances: 30,512 unique texts (19,560 from UCI 458, 10,952 from RUSAD), from 31,229 raw rows\n:Number of Attributes: 1 feature (``text``, free text) + target; the frame has 4 columns\n:Default target: ``sentiment`` (category: ``negative`` 10,513, ``neutral`` 8,497, ``positive`` 11,502)\n:Time coverage: texts collected around 2017-2018 (UCI 458 created 2017, published 2018; RUSAD gathered for a 2018 paper, published on UCI in 2023). No per-row dates.\n:Geographic coverage: Pakistan (Urdu written in Latin script by Pakistani internet users); no per-row location\n:Source: UCI Machine Learning Repository. (1) \"Roman Urdu Data Set\", id 458, Zareen Sharf, doi:10.24432/C58325, https://archive.ics.uci.edu/dataset/458/roman+urdu+data+set , file ``Roman Urdu DataSet.csv`` in https://archive.ics.uci.edu/static/public/458/roman+urdu+data+set.zip . (2) \"Roman Urdu Sentiment Analysis Dataset (RUSAD)\", id 854, Khawar Mehmood, Daryl Essam, Muhammad Kamran Malik, doi:10.24432/C59046, https://archive.ics.uci.edu/dataset/854/roman+urdu+sentiment+analysis+dataset+(rusad) , file ``Dataset 11000 Reviews.tsv`` in https://archive.ics.uci.edu/static/public/854/roman+urdu+sentiment+analysis+dataset+(rusad).zip\n:License: Creative Commons Attribution 4.0 International (CC BY 4.0), https://creativecommons.org/licenses/by/4.0/ , as stated on both UCI dataset pages. You must credit both sets of creators (see Citation) and say that pakdata changed the data. There is no share-alike obligation.\n:Snapshot: 2026.12 (retrieved 2026-12-08)\n\n**Columns:**\n\n- ``text`` (str): the comment or review, exactly as published apart from stripped\n  leading/trailing whitespace and telephone numbers replaced by ``<PHONE>`` (16 rows). 1 to 2,402 characters (median 58); median 10 words in\n  UCI 458 and 17 words in RUSAD. Mostly Roman Urdu, with some English, a few\n  Urdu-script words (6 rows), and 53 rows with no Latin letters at all (emoji only,\n  punctuation, a number).\n- ``sentiment`` (category): ``positive``, ``negative`` or ``neutral``, the human label from\n  the source. RUSAD only has positive and negative.\n- ``source_dataset`` (category): ``uci_458_roman_urdu`` or ``uci_854_rusad``. An identifier, so not a feature.\n- ``source_row`` (int): 1-based record (row) number in the original source file, as\n  parsed by a CSV reader, for tracing a row back to UCI. For UCI 458 this differs from\n  the physical line number, because 225 records contain embedded line breaks (for\n  example record 13,278 starts on line 13,592). For RUSAD, record and line numbers are\n  the same. An identifier, so not a feature.\n\nThere are no missing values.\n\n**Default task and leakage guard:** three-class text classification of ``sentiment``\nfrom ``text``. ``X`` is a one-column DataFrame holding the raw text; put a text\nvectoriser (for example ``TfidfVectorizer``) on that column. ``source_dataset`` and\n``source_row`` are kept in ``frame`` but left out of ``X``. ``source_dataset`` is also a\nlabel shortcut: every RUSAD row is positive or negative, so knowing the source rules\nout ``neutral``.\n\nAs a sanity check, 5-fold stratified cross-validation (shuffled, random_state=0) gives:\n\n- majority-class baseline (always ``positive``): accuracy 0.377, macro-F1 0.18\n- TF-IDF word 1-2-grams + LogisticRegression: accuracy 0.687, macro-F1 0.68\n- TF-IDF character 2-5-grams (``char_wb``) + LogisticRegression: accuracy 0.706, macro-F1 0.70\n\nCharacter n-grams help because Roman Urdu spelling varies so much. On each source alone, the character model\nreaches accuracy 0.66 on UCI 458 (3 classes, majority 0.43) and 0.83 on RUSAD (2\nclasses, majority 0.52). The ``neutral`` class in UCI 458 is the hardest part.\n\n**How it was built:** ``scripts/build_pak_roman_urdu_sentiment.py`` takes these steps:\n\n1. Fetch both UCI dataset pages and check that each still states the CC BY 4.0 licence.\n2. Download both zip files from UCI's own server (not a re-upload) and read the data file in each.\n3. Parse UCI 458 as a 3-field CSV (text, label, a stray third field) and RUSAD as\n   ``label<TAB>text`` lines. The third field in UCI 458 is empty except on 7 rows, where it holds",
+  "url": "https://junaidaslam2006.github.io/pakData/datasets/pak_roman_urdu_sentiment.html",
+  "sameAs": [
+    "https://huggingface.co/datasets/junaid008/pak_roman_urdu_sentiment",
+    "https://www.kaggle.com/datasets/junaidaslam00/pakistan-roman-urdu-sentiment"
+  ],
+  "keywords": [
+    "Pakistan",
+    "machine learning",
+    "open data",
+    "nlp",
+    "sentiment-analysis",
+    "roman-urdu",
+    "text-classification",
+    "uci"
+  ],
+  "license": "https://creativecommons.org/licenses/by/4.0/",
+  "isAccessibleForFree": true,
+  "creator": {
+    "@type": "Organization",
+    "name": "UCI Machine Learning Repository: Roman Urdu Data Set"
+  },
+  "citation": "Sharf, Z. (2018). Roman Urdu Data Set [Dataset]. UCI Machine Learning Repository. https://doi.org/10.24432/C58325. Mehmood, K., Essam, D. and Malik, M. K. (2023). Roman Urdu Sentiment Analysis Dataset (RUSAD) [Dataset]. UCI Machine Learning Repository. https://doi.org/10.24432/C59046 (introduced in Mehmood, K., Essam, D. and Shafi, K. (2018), 'Sentiment Analysis System for Roman Urdu', Advances in Intelligent Systems and Computing). Both licensed CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Changes: the two files combined, labels normalised to positive/negative/neutral (typo 'Neative' fixed), whitespace stripped, telephone numbers replaced by '<PHONE>', empty, unlabelled and duplicate texts removed (pakdata snapshot 2026.12).",
+  "version": "2026.12",
+  "spatialCoverage": {
+    "@type": "Place",
+    "name": "Pakistan"
+  },
+  "includedInDataCatalog": {
+    "@type": "DataCatalog",
+    "name": "pakdata",
+    "url": "https://junaidaslam2006.github.io/pakData"
+  },
+  "isPartOf": {
+    "@type": "SoftwareSourceCode",
+    "name": "pakdata",
+    "codeRepository": "https://github.com/junaidaslam2006/pakData",
+    "identifier": "https://doi.org/10.5281/zenodo.24662545"
+  },
+  "distribution": [
+    {
+      "@type": "DataDownload",
+      "encodingFormat": "text/csv",
+      "contentUrl": "https://huggingface.co/datasets/junaid008/pak_roman_urdu_sentiment/resolve/main/csv/pak_roman_urdu_sentiment.csv"
+    },
+    {
+      "@type": "DataDownload",
+      "encodingFormat": "application/vnd.apache.parquet",
+      "contentUrl": "https://huggingface.co/datasets/junaid008/pak_roman_urdu_sentiment/resolve/main/data/train.parquet"
+    },
+    {
+      "@type": "DataDownload",
+      "encodingFormat": "application/gzip",
+      "contentUrl": "https://raw.githubusercontent.com/junaidaslam2006/pakData/main/pakdata/data/pak_roman_urdu_sentiment.csv.gz"
+    }
+  ]
+}</script></head>
+<body><div class="wrap">
+<p><a href="../index.html">← pakdata</a></p>
+<h1>Roman Urdu sentiment: about 30,000 human-labelled comments and reviews (positive/negative/neutral) from two UCI corpora, one row per unique text</h1>
+<div class="chips"><span class="chip">30,512 rows</span><span class="chip">target: sentiment</span>
+<span class="chip">CC BY 4.0</span><span class="chip">snapshot 2026.12</span></div>
+<p class="lead">Source: UCI Machine Learning Repository: Roman Urdu Data Set (id 458, Zareen Sharf) and Roman Urdu Sentiment Analysis Dataset, RUSAD (id 854, Khawar Mehmood, Daryl Essam, Muhammad Kamran Malik)</p>
+<p>Get it: <a href="https://github.com/junaidaslam2006/pakData#datasets">pakdata (Python)</a> · <a href="https://huggingface.co/datasets/junaid008/pak_roman_urdu_sentiment">Hugging Face</a> · <a href="https://www.kaggle.com/datasets/junaidaslam00/pakistan-roman-urdu-sentiment">Kaggle</a> · <a href="https://huggingface.co/datasets/junaid008/pak_roman_urdu_sentiment/resolve/main/csv/pak_roman_urdu_sentiment.csv">CSV</a></p>
+<h2>Load it</h2>
+<pre>pip install pakdata
+
+from pakdata import load_pak_roman_urdu_sentiment
+X, y = load_pak_roman_urdu_sentiment(return_X_y=True)</pre>
+<p>More ways (pandas, Polars, DuckDB, PyTorch, R, Excel, JavaScript): <a href="https://github.com/junaidaslam2006/pakData/blob/main/docs/USING.md">usage guide</a>.</p>
+<h2>Data card</h2>
+<div class="descr">.. _pak_roman_urdu_sentiment_dataset:
+
+Roman Urdu sentiment: human-labelled comments and reviews from two UCI corpora
+--------------------------------------------------------------------------------
+
+Most Pakistanis write Urdu online in the Latin alphabet (&quot;Roman Urdu&quot;): &quot;bohat acha
+hai&quot;, &quot;bilkul bakwas&quot;. There is no standard spelling, so the same word appears in many
+forms (nahi, nhi, nahin), and the text mixes in English words, emoji and slang. This
+dataset combines the two openly licensed Roman Urdu sentiment corpora in the UCI Machine
+Learning Repository. Each row is one short text (a social-media comment, a product or
+drama review, a news comment) that a person labelled as positive, negative or neutral.
+
+**Data Set Characteristics:**
+
+:Number of Instances: 30,512 unique texts (19,560 from UCI 458, 10,952 from RUSAD), from 31,229 raw rows
+:Number of Attributes: 1 feature (``text``, free text) + target; the frame has 4 columns
+:Default target: ``sentiment`` (category: ``negative`` 10,513, ``neutral`` 8,497, ``positive`` 11,502)
+:Time coverage: texts collected around 2017-2018 (UCI 458 created 2017, published 2018; RUSAD gathered for a 2018 paper, published on UCI in 2023). No per-row dates.
+:Geographic coverage: Pakistan (Urdu written in Latin script by Pakistani internet users); no per-row location
+:Source: UCI Machine Learning Repository. (1) &quot;Roman Urdu Data Set&quot;, id 458, Zareen Sharf, doi:10.24432/C58325, https://archive.ics.uci.edu/dataset/458/roman+urdu+data+set , file ``Roman Urdu DataSet.csv`` in https://archive.ics.uci.edu/static/public/458/roman+urdu+data+set.zip . (2) &quot;Roman Urdu Sentiment Analysis Dataset (RUSAD)&quot;, id 854, Khawar Mehmood, Daryl Essam, Muhammad Kamran Malik, doi:10.24432/C59046, https://archive.ics.uci.edu/dataset/854/roman+urdu+sentiment+analysis+dataset+(rusad) , file ``Dataset 11000 Reviews.tsv`` in https://archive.ics.uci.edu/static/public/854/roman+urdu+sentiment+analysis+dataset+(rusad).zip
+:License: Creative Commons Attribution 4.0 International (CC BY 4.0), https://creativecommons.org/licenses/by/4.0/ , as stated on both UCI dataset pages. You must credit both sets of creators (see Citation) and say that pakdata changed the data. There is no share-alike obligation.
+:Snapshot: 2026.12 (retrieved 2026-12-08)
+
+**Columns:**
+
+- ``text`` (str): the comment or review, exactly as published apart from stripped
+  leading/trailing whitespace and telephone numbers replaced by ``&lt;PHONE&gt;`` (16 rows). 1 to 2,402 characters (median 58); median 10 words in
+  UCI 458 and 17 words in RUSAD. Mostly Roman Urdu, with some English, a few
+  Urdu-script words (6 rows), and 53 rows with no Latin letters at all (emoji only,
+  punctuation, a number).
+- ``sentiment`` (category): ``positive``, ``negative`` or ``neutral``, the human label from
+  the source. RUSAD only has positive and negative.
+- ``source_dataset`` (category): ``uci_458_roman_urdu`` or ``uci_854_rusad``. An identifier, so not a feature.
+- ``source_row`` (int): 1-based record (row) number in the original source file, as
+  parsed by a CSV reader, for tracing a row back to UCI. For UCI 458 this differs from
+  the physical line number, because 225 records contain embedded line breaks (for
+  example record 13,278 starts on line 13,592). For RUSAD, record and line numbers are
+  the same. An identifier, so not a feature.
+
+There are no missing values.
+
+**Default task and leakage guard:** three-class text classification of ``sentiment``
+from ``text``. ``X`` is a one-column DataFrame holding the raw text; put a text
+vectoriser (for example ``TfidfVectorizer``) on that column. ``source_dataset`` and
+``source_row`` are kept in ``frame`` but left out of ``X``. ``source_dataset`` is also a
+label shortcut: every RUSAD row is positive or negative, so knowing the source rules
+out ``neutral``.
+
+As a sanity check, 5-fold stratified cross-validation (shuffled, random_state=0) gives:
+
+- majority-class baseline (always ``positive``): accuracy 0.377, macro-F1 0.18
+- TF-IDF word 1-2-grams + LogisticRegression: accuracy 0.687, macro-F1 0.68
+- TF-IDF character 2-5-grams (``char_wb``) + LogisticRegression: accuracy 0.706, macro-F1 0.70
+
+Character n-grams help because Roman Urdu spelling varies so much. On each source alone, the character model
+reaches accuracy 0.66 on UCI 458 (3 classes, majority 0.43) and 0.83 on RUSAD (2
+classes, majority 0.52). The ``neutral`` class in UCI 458 is the hardest part.
+
+**How it was built:** ``scripts/build_pak_roman_urdu_sentiment.py`` takes these steps:
+
+1. Fetch both UCI dataset pages and check that each still states the CC BY 4.0 licence.
+2. Download both zip files from UCI&#x27;s own server (not a re-upload) and read the data file in each.
+3. Parse UCI 458 as a 3-field CSV (text, label, a stray third field) and RUSAD as
+   ``label&lt;TAB&gt;text`` lines. The third field in UCI 458 is empty except on 7 rows, where it holds
+   annotator notes (&quot;till here&quot;, &quot;-------&quot;, &quot;9090&quot;). It is discarded.
+4. Map the labels: Positive/pos to ``positive``, Negative/neg to ``negative``, Neutral to
+   ``neutral``. One UCI 458 row is labelled &quot;Neative&quot; and is mapped to ``negative``.
+5. Strip leading and trailing whitespace from the texts. Drop the 113 UCI 458 rows whose
+   text is empty or only spaces (all labelled Neutral, mostly around source records
+   7,947-8,330) and the one RUSAD row (record 473) whose label is blank.
+6. Replace complete telephone numbers in the texts with ``&lt;PHONE&gt;``: Pakistani mobile
+   numbers (``03xx-xxxxxxx``, ``03xx.xxxxxxx``, ``3xxxxxxxxx``, ``+92``/``0092`` forms,
+   several numbers glued together) and landlines (``042 - xxxxxxx``, ``(+ 92 - 21 ) ...``).
+   This affects 16 rows (12 UCI 458, 4 RUSAD). Several are private people&#x27;s numbers
+   posted with &quot;call me&quot; or &quot;this is my number&quot;, one next to a person&#x27;s name. Other long
+   digit runs (rupee amounts, counts, tweet ids, URL parameters) are not phone numbers
+   and are kept.
+7. Duplicates (exact text match after stripping, case-sensitive):
+
+   - 42 distinct texts appear with different labels (for example &quot;Lol&quot;, &quot;wow&quot; or &quot;:)&quot;). All
+     119 copies are dropped (88 from UCI 458, 31 from RUSAD), because their label is ambiguous.
+   - Of the remaining repeated texts, the first copy is kept (UCI 458 before RUSAD, file
+     order within each), and 484 repeated copies are dropped (468 within UCI 458 and 16 RUSAD
+     rows, 4 of which were already in UCI 458).
+
+No text is corrected, translated or generated apart from the ``&lt;PHONE&gt;`` placeholder in
+step 6. No label is changed except the typo fix in step 4.
+
+**Caveats and known biases:**
+
+- **Labels are one annotator&#x27;s judgement.** Neither source documents how many people
+  labelled each text or how much they agreed. The 42 texts that appear with conflicting
+  labels show the labelling is noisy. Expect a ceiling well below 100% accuracy.
+- **Two corpora, two label schemes.** UCI 458 has three classes. RUSAD has only two,
+  and its texts are longer (median 17 words against 10). A model can partly
+  learn &quot;which corpus&quot; instead of &quot;which sentiment&quot;. Report scores per source, or
+  train on one source and test on the other.
+- **Undocumented collection.** The UCI pages say only that the records are
+  comments/reviews collected for Roman Urdu sentiment research. From reading them, the UCI 458 texts look like
+  social-media comments on politics, cricket, TV dramas and celebrities, plus some
+  e-commerce reviews and a few passages from an Urdu literary biography (labelled
+  Positive). RUSAD looks like comments on news, politics and dramas. Topics, sites
+  and dates are not recorded, so the sample does not represent Pakistani online speech.
+- **Encoding damage kept as published.** 45 UCI 458 texts contain U+FFFD replacement
+  characters (for example ``�EEE€�EEE`` where curly quotes were lost
+  before the file reached UCI). They are left unchanged.
+- **Personal content.** The texts are public comments and may name politicians, celebrities
+  and occasionally private people. Some are abusive or contain slurs. Complete phone
+  numbers in 16 rows were replaced by ``&lt;PHONE&gt;`` (step 6); the rest is kept as
+  published for research on real data. Shorter digit runs and names remain. Do not use
+  the texts to identify or profile individuals.
+- **Exact-match deduplication only.** Near-duplicates (differing in case, punctuation or
+  one character) remain, so random CV splits slightly overstate generalisation.
+- **Short and very short texts.** About a quarter of texts have 7 words or fewer, and some
+  are a single emoji. These carry little signal.
+
+**Suggested tasks:**
+
+1. Beginner NLP: TF-IDF + LogisticRegression on ``text``. Compare word and character
+   n-grams against the majority baseline, and look at the most positive and negative
+   n-gram weights.
+2. Cross-corpus generalisation: train a positive-vs-negative model on UCI 458 (drop
+   ``neutral``) and test it on RUSAD, then the other way round. Discuss the drop.
+3. Spelling normalisation: cluster spelling variants (nahi/nhi/nahin, acha/achha) with
+   character n-gram similarity, and measure whether normalising them improves accuracy.
+4. Error analysis: inspect the ``neutral`` rows the model gets wrong and judge whether the
+   label or the model is at fault.
+5. Fine-tune a multilingual transformer (for example XLM-R) and compare it with the
+   TF-IDF baseline, using the same folds.
+
+**Citation / attribution:**
+
+Sharf, Z. (2018). Roman Urdu Data Set [Dataset]. UCI Machine Learning Repository.
+https://doi.org/10.24432/C58325.
+
+Mehmood, K., Essam, D. and Malik, M. K. (2023). Roman Urdu Sentiment Analysis Dataset
+(RUSAD) [Dataset]. UCI Machine Learning Repository. https://doi.org/10.24432/C59046.
+Introduced in: Mehmood, K., Essam, D. and Shafi, K. (2018). Sentiment Analysis System
+for Roman Urdu. Advances in Intelligent Systems and Computing.
+
+Both datasets are licensed CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/).
+Changes made by pakdata: the two files were combined, the labels were normalised to
+positive/negative/neutral (typo &quot;Neative&quot; fixed), whitespace was stripped, telephone
+numbers were replaced by &quot;&lt;PHONE&gt;&quot;, and empty, unlabelled and duplicate texts were
+removed (snapshot 2026.12).</div>
+<h2>Cite</h2>
+<p>Sharf, Z. (2018). Roman Urdu Data Set [Dataset]. UCI Machine Learning Repository. https://doi.org/10.24432/C58325. Mehmood, K., Essam, D. and Malik, M. K. (2023). Roman Urdu Sentiment Analysis Dataset (RUSAD) [Dataset]. UCI Machine Learning Repository. https://doi.org/10.24432/C59046 (introduced in Mehmood, K., Essam, D. and Shafi, K. (2018), &#x27;Sentiment Analysis System for Roman Urdu&#x27;, Advances in Intelligent Systems and Computing). Both licensed CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Changes: the two files combined, labels normalised to positive/negative/neutral (typo &#x27;Neative&#x27; fixed), whitespace stripped, telephone numbers replaced by &#x27;&lt;PHONE&gt;&#x27;, empty, unlabelled and duplicate texts removed (pakdata snapshot 2026.12).<br>Packaged by pakdata, DOI <a href="https://doi.org/10.5281/zenodo.24662545">10.5281/zenodo.24662545</a>.</p>
+</div></body></html>
