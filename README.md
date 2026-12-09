@@ -249,7 +249,7 @@ The scripts that call Open-Meteo use its free non-commercial tier. Run them one 
 ## Citing pakdata
 
 DOI (always the latest version): [10.5281/zenodo.24662545](https://doi.org/10.5281/zenodo.24662545).
-Version 0.1.2 specifically: [10.5281/zenodo.24758464](https://doi.org/10.5281/zenodo.24758464).
+Version 0.2.0 specifically: [10.5281/zenodo.25015887](https://doi.org/10.5281/zenodo.25015887).
 
 Use GitHub's **"Cite this repository"** button (from [`CITATION.cff`](CITATION.cff)), and also cite the
 original source of each dataset you use: `print(load_pak_weather().citation)`.
